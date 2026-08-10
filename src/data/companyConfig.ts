@@ -1,0 +1,28 @@
+export const COMPANY_CONFIG = {
+  name: "Zee Cleaning Services",
+  shortName: "Zee Services",
+  tagline: "Sparkling Clean Homes & Businesses with Eco-Friendly Care",
+  phone: "+92 300 1234567",
+  displayPhone: "+92 300 1234567",
+  whatsappNumber: "923001234567",
+  email: "info@zeecleaningservices.com",
+  address: "Main Commercial Avenue, Block 4, Defense Housing Authority",
+  operatingHours: "Mon - Sun: 8:00 AM - 9:00 PM",
+  social: {
+    facebook: "https://facebook.com",
+    instagram: "https://instagram.com",
+    whatsapp: "https://wa.me/923001234567",
+  },
+  stats: {
+    satisfiedClients: "15,000+",
+    servicesCompleted: "35,000+",
+    experienceYears: "10+",
+    rating: "4.9 / 5.0",
+    activeStaff: "50+ Trained Technicians"
+  }
+};
+
+export const createWhatsAppLink = (message: string) => {
+  const encodedText = encodeURIComponent(message);
+  return `https://wa.me/${COMPANY_CONFIG.whatsappNumber}?text=${encodedText}`;
+};
