@@ -6,7 +6,7 @@ export const COMPANY_CONFIG = {
   phone: "+92 327 1770370",
   displayPhone: "+92 327 1770370",
   whatsappNumber: "923271770370",
-  email: "info@zeecleaningservices.com",
+  email: "zeeservices.pk@gmail.com",
   address: "House No. 152, C Block, Pak Arab Housing Society, Main Ferozepur Road, Lahore",
   operatingHours: "Mon - Sun: 8:00 AM - 9:00 PM",
   social: {
