@@ -88,18 +88,12 @@ export const Header: React.FC<HeaderProps> = ({ onSelectService }) => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
           {/* Logo */}
-          <a href="#hero" className="flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-600 to-cyan-500 flex items-center justify-center text-white shadow-md shadow-teal-500/20 group-hover:scale-105 transition-transform">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <span className="text-xl font-extrabold tracking-tight text-slate-900 flex items-center gap-1">
-                ZEE <span className="text-teal-600">CLEANING</span>
-              </span>
-              <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider -mt-1">
-                Professional Services
-              </p>
-            </div>
+          <a href="#hero" className="flex items-center gap-2.5 group py-1">
+            <img 
+              src={COMPANY_CONFIG.logo} 
+              alt={COMPANY_CONFIG.name} 
+              className="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105"
+            />
           </a>
 
           {/* Desktop Nav Items */}

@@ -34,6 +34,12 @@ export const metadata: Metadata = {
     title: "Zee Cleaning Services | Premium Doorstep Eco Cleaning",
     description: "Sofa, Carpet, Water Tank & Solar Panel Cleaning with Instant WhatsApp Booking.",
     type: "website",
+    images: [{ url: "/image.png" }],
+  },
+  icons: {
+    icon: "/image.png",
+    shortcut: "/image.png",
+    apple: "/image.png",
   },
 };
 

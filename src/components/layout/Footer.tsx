@@ -15,19 +15,13 @@ export const Footer: React.FC = () => {
           
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-600 to-cyan-500 flex items-center justify-center text-white shadow-md">
-                <Sparkles className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <span className="text-xl font-black text-white tracking-tight">
-                  ZEE <span className="text-teal-400">CLEANING</span>
-                </span>
-                <p className="text-[10px] text-slate-400 uppercase tracking-widest -mt-1">
-                  Services
-                </p>
-              </div>
-            </div>
+            <a href="#hero" className="inline-block group">
+              <img 
+                src={COMPANY_CONFIG.logo} 
+                alt={COMPANY_CONFIG.name} 
+                className="h-12 w-auto object-contain bg-white rounded-xl p-1.5 shadow-md transition-transform group-hover:scale-105"
+              />
+            </a>
 
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
               Your trusted partner for eco-friendly sofa, carpet, water tank, curtain, mattress, car detailing, commercial deep cleaning, and solar panel sanitation. Fast doorstep arrival across Lahore & surrounding regions.

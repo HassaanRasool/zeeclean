@@ -34,7 +34,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription: 'Deep shampooing, stain extraction, & germ-free sanitization for fabric and leather sofas.',
     fullDescription: 'Our professional sofa cleaning service revives your living room furniture. Using high-powered hot water extraction and bio-degradable eco-friendly shampoos, we penetrate deep into fibers to remove dust mites, sweat stains, pet dander, and odors without damaging delicacy or fading fabric colors.',
     iconName: 'Sofa',
-    startingPrice: 'Rs. 2,500',
+    startingPrice: 'Rs. 300 / seat',
     estimatedTime: '1.5 - 2 Hours',
     popular: true,
     features: [
@@ -98,7 +98,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription: 'Deep steam washing, dust-mite extraction, & spot treatment for rug and wall-to-wall carpets.',
     fullDescription: 'Restore the plush feel, vibrant color, and hygienic purity of your rugs and carpets. Our heavy-duty rotary scrubbers and steam injection units remove deeply embedded mud, pet accidents, wine spills, and microscopic allergens.',
     iconName: 'Layers',
-    startingPrice: 'Rs. 15 / sq ft',
+    startingPrice: 'Rs. 20 / sq ft',
     estimatedTime: '2 - 3 Hours',
     popular: true,
     features: [
@@ -131,7 +131,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription: 'On-site steam cleaning & dry-wash for heavy drapes, sheer curtains, & blinds.',
     fullDescription: 'No need to unmount heavy rods or drapes! We offer convenient on-hanging curtain steam cleaning that removes airborne dust, smoke smell, pollen, and cobwebs, leaving your drapes crisp and wrinkle-free.',
     iconName: 'Blinds',
-    startingPrice: 'Rs. 800 / panel',
+    startingPrice: 'Rs. 900 / curtain',
     estimatedTime: '1 - 2 Hours',
     features: [
       'No Unhanging Required (In-Situ Steam)',
@@ -162,7 +162,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription: 'Deep sanitization, bed bug extraction, & stain removal for king, queen, & single mattresses.',
     fullDescription: 'Sleep peacefully on a hygienic, sanitized mattress. We spend one-third of our lives in bed, accumulating dead skin cells, sweat, and dust mites. Our deep UV-C germicidal light and extraction process sanitizes your bed thoroughly.',
     iconName: 'Bed',
-    startingPrice: 'Rs. 2,000 / mattress',
+    startingPrice: 'Rs. 1,500 (Single)',
     estimatedTime: '1 - 1.5 Hours',
     popular: true,
     features: [
@@ -194,7 +194,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription: 'Mechanical sludge extraction, high-pressure washing & chlorine disinfection for overhead plastic tanks.',
     fullDescription: 'Clean water is vital for your family’s health. Overhead plastic tanks accumulate algae, silt, sludge, and toxic bacteria over time. We drain, scrub, pressure-wash, and chemically sterilize your plastic water storage tanks.',
     iconName: 'Droplets',
-    startingPrice: 'Rs. 1,500 / tank',
+    startingPrice: 'Rs. 2,000 / tank',
     estimatedTime: '1.5 Hours',
     popular: true,
     features: [
@@ -354,7 +354,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription: 'De-ionized pure water wash to eliminate dust layer & boost power output efficiency up to 30%.',
     fullDescription: 'Dust, bird droppings, and industrial smog form a film on rooftop solar panels that reduces your energy production by 20% to 35%! We use non-abrasive soft brushes and demineralized water jets to safely clean solar panels without scratching delicate PV glass.',
     iconName: 'Sun',
-    startingPrice: 'Rs. 150 / panel',
+    startingPrice: 'Rs. 110 / panel',
     estimatedTime: '1 - 2 Hours',
     popular: true,
     features: [

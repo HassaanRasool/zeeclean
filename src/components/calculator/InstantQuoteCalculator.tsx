@@ -13,16 +13,22 @@ interface QuoteItem {
 }
 
 const INITIAL_ITEMS: QuoteItem[] = [
-  { id: 'sofa', name: 'Sofa Cleaning (Seats)', unit: 'Seat', pricePerUnit: 500, quantity: 5 },
+  { id: 'sofa', name: 'Sofa Cleaning', unit: 'Seat', pricePerUnit: 300, quantity: 5 },
+  { id: 'sofa-cum', name: 'Sofa Cum Bed', unit: 'Item', pricePerUnit: 1400, quantity: 0 },
+  { id: 'dewan', name: 'Dewan / Diwan', unit: 'Item', pricePerUnit: 1000, quantity: 0 },
+  { id: 'cushion', name: 'Cushion Cleaning', unit: 'Cushion', pricePerUnit: 50, quantity: 0 },
   { id: 'chair', name: 'Dining / Office Chairs', unit: 'Chair', pricePerUnit: 400, quantity: 0 },
-  { id: 'carpet', name: 'Carpet Wash (sq ft)', unit: 'sq ft', pricePerUnit: 15, quantity: 0 },
-  { id: 'curtain', name: 'Curtain Panels', unit: 'Panel', pricePerUnit: 800, quantity: 0 },
-  { id: 'mattress', name: 'Bed / Mattress Cleaning', unit: 'Mattress', pricePerUnit: 2000, quantity: 0 },
-  { id: 'plastic-tank', name: 'Plastic Water Tank', unit: 'Tank', pricePerUnit: 1500, quantity: 1 },
-  { id: 'cement-tank', name: 'Cement Water Tank', unit: 'Tank', pricePerUnit: 3500, quantity: 0 },
-  { id: 'deep-clean', name: 'Home Deep Clean (Rooms)', unit: 'Room', pricePerUnit: 2500, quantity: 0 },
-  { id: 'car', name: 'Car Detailing', unit: 'Car', pricePerUnit: 3500, quantity: 0 },
-  { id: 'solar', name: 'Solar Panels', unit: 'Panel', pricePerUnit: 150, quantity: 0 },
+  { id: 'solar', name: 'Solar Panels', unit: 'Panel', pricePerUnit: 110, quantity: 0 },
+  { id: 'curtain-small', name: 'Curtain (Small)', unit: 'Curtain', pricePerUnit: 900, quantity: 0 },
+  { id: 'curtain-room', name: 'Curtain (Room Size)', unit: 'Curtain', pricePerUnit: 1400, quantity: 0 },
+  { id: 'curtain-large', name: 'Curtain (Large)', unit: 'Curtain', pricePerUnit: 1900, quantity: 0 },
+  { id: 'mattress-single', name: 'Mattress / Bed (Single)', unit: 'Bed', pricePerUnit: 1500, quantity: 0 },
+  { id: 'mattress-double', name: 'Mattress / Bed (Double)', unit: 'Bed', pricePerUnit: 2000, quantity: 0 },
+  { id: 'mattress-king', name: 'Mattress / Bed (King)', unit: 'Bed', pricePerUnit: 2500, quantity: 0 },
+  { id: 'carpet', name: 'Carpet Wash', unit: 'sq ft', pricePerUnit: 20, quantity: 0 },
+  { id: 'rug', name: 'Rug Wash', unit: 'sq ft', pricePerUnit: 25, quantity: 0 },
+  { id: 'car-seat', name: 'Car Seat Cleaning', unit: 'Seat', pricePerUnit: 600, quantity: 0 },
+  { id: 'water-tank', name: 'Water Tank Cleaning', unit: 'Tank', pricePerUnit: 2000, quantity: 1 },
 ];
 
 export const InstantQuoteCalculator: React.FC = () => {
