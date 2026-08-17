@@ -7,7 +7,7 @@ export const COMPANY_CONFIG = {
   displayPhone: "+92 327 1770370",
   whatsappNumber: "923271770370",
   email: "info@zeecleaningservices.com",
-  address: "Main Commercial Avenue, Block 4, Defense Housing Authority",
+  address: "House No. 152, C Block, Pak Arab Housing Society, Main Ferozepur Road, Lahore",
   operatingHours: "Mon - Sun: 8:00 AM - 9:00 PM",
   social: {
     facebook: "https://facebook.com",

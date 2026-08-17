@@ -146,7 +146,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearchService }) => {
               {/* Main Visual Image Card */}
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
                 <img
-                  src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=800"
+                  src="/products/hero_clean.jpg"
                   alt="Zee Cleaning Professional Team"
                   className="w-full h-[420px] object-cover"
                 />

@@ -55,8 +55,8 @@ export const SERVICES: ServiceItem[] = [
       'Pillow & throw cushion steam refresh',
       'Deodorizing fragrance treatment'
     ],
-    beforeImage: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=800',
-    afterImage: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=800',
+    beforeImage: '/products/sofa_before.jpg',
+    afterImage: '/products/sofa_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I am interested in Sofa Cleaning Service. Please share details and availability.'
   },
   {
@@ -67,7 +67,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription: 'Complete shampoo treatment for dining, office, ergonomic & recliner chairs.',
     fullDescription: 'Keep your home dining sets and corporate office chairs spotless and germ-free. We remove accumulated grime, food spills, ink stains, and sweat buildup from fabric, mesh, and leather seating using micro-foam technology.',
     iconName: 'Armchair',
-    startingPrice: 'Rs. 400 / chair',
+    startingPrice: 'Starting From Rs. 250 / chair',
     estimatedTime: '1 Hour',
     features: [
       'Office & Home Dining Chair Specialty',
@@ -86,8 +86,8 @@ export const SERVICES: ServiceItem[] = [
       'Wheels & base frame dust removal',
       'Fabric protection spray'
     ],
-    beforeImage: 'https://images.unsplash.com/photo-1580481072645-022f9a6d859b?auto=format&fit=crop&q=80&w=800',
-    afterImage: 'https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&q=80&w=800',
+    beforeImage: '/products/chair_before.jpg',
+    afterImage: '/products/chair_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I need Chair Cleaning service. Please provide a quote.'
   },
   {
@@ -119,8 +119,8 @@ export const SERVICES: ServiceItem[] = [
       'Fringe detailing',
       'Fungal & mold preventative treatment'
     ],
-    beforeImage: 'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&q=80&w=800',
-    afterImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800',
+    beforeImage: '/products/carpet_before.jpg',
+    afterImage: '/products/carpet_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I want to get a quote for Carpet Cleaning.'
   },
   {
@@ -150,8 +150,8 @@ export const SERVICES: ServiceItem[] = [
       'Deodorizing botanical mist',
       'Crease smoothing'
     ],
-    beforeImage: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=800',
-    afterImage: 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=800',
+    beforeImage: '/products/curtain_before.jpg',
+    afterImage: '/products/curtain_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! Please let me know more about your Curtain Cleaning service.'
   },
   {
@@ -182,8 +182,8 @@ export const SERVICES: ServiceItem[] = [
       'Headboard fabric vacuuming',
       'Aromatherapy calming mist'
     ],
-    beforeImage: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&q=80&w=800',
-    afterImage: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80&w=800',
+    beforeImage: '/products/mattress_before.jpg',
+    afterImage: '/products/mattress_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I would like to book a Bed/Mattress Cleaning session.'
   },
   {
@@ -215,8 +215,8 @@ export const SERVICES: ServiceItem[] = [
       'Outlet pipe Flushing',
       'Water clarity inspection'
     ],
-    beforeImage: 'https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?auto=format&fit=crop&q=80&w=800',
-    afterImage: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800',
+    beforeImage: '/products/plastic_tank_before.jpg',
+    afterImage: '/products/plastic_tank_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I want to get my Plastic Water Tank cleaned. Please share availability.'
   },
   {
@@ -247,8 +247,8 @@ export const SERVICES: ServiceItem[] = [
       'Stagnant water extraction',
       'Sanitizing certificate option'
     ],
-    beforeImage: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=800',
-    afterImage: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=800',
+    beforeImage: '/products/cement_tank_before.jpg',
+    afterImage: '/products/cement_tank_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! Please quote for Cement Water Tank Cleaning service.'
   },
   {
@@ -280,8 +280,8 @@ export const SERVICES: ServiceItem[] = [
       'Washroom tiles, fixtures & mirrors',
       'Balcony washing & glass panel wipe'
     ],
-    beforeImage: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=800',
-    afterImage: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&q=80&w=800',
+    beforeImage: '/products/deep_clean_before.jpg',
+    afterImage: '/products/deep_clean_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I am interested in Home Deep Cleaning. Please get in touch.'
   },
   {
@@ -292,10 +292,11 @@ export const SERVICES: ServiceItem[] = [
     shortDescription: 'Doorstep interior foam wash, seat extraction, engine bay detailing & paint gloss restore.',
     fullDescription: 'Give your car that showroom shine right at your doorstep! Our mobile car detailing crew brings specialized foam washers, steam guns, seat extraction tools, and leather conditioners to rejuvenate your sedan, SUV, or luxury car.',
     iconName: 'Car',
-    startingPrice: 'Rs. 3,500',
+    startingPrice: 'Starts from Rs. 5,000 (Varies by vehicle type or Size)',
     estimatedTime: '2 - 3 Hours',
     features: [
       'Doorstep Mobile Service',
+      'Pricing varies based on vehicle model & size (Sedan / SUV / 7-Seater)',
       'Interior Seat & Carpet Steam Foam Extraction',
       'Dashboard & Plastic Conditioning',
       'Exterior Wash & Hydrophobic Wax'
@@ -311,8 +312,8 @@ export const SERVICES: ServiceItem[] = [
       'Dashboard & door trim UV dress',
       'Tire shine & rim degrease'
     ],
-    beforeImage: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&q=80&w=800',
-    afterImage: 'https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&q=80&w=800',
+    beforeImage: '/products/car_before.jpg',
+    afterImage: '/products/car_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I need Car Detailing service for my vehicle. Please schedule.'
   },
   {
@@ -342,8 +343,8 @@ export const SERVICES: ServiceItem[] = [
       'Floor strip & machine wax polishing',
       'Restroom high-grade disinfection'
     ],
-    beforeImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800',
-    afterImage: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=800',
+    beforeImage: '/products/commercial_before.jpg',
+    afterImage: '/products/commercial_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! We need Commercial Deep Cleaning for our office. Please contact us for a site visit.'
   },
   {
@@ -374,8 +375,8 @@ export const SERVICES: ServiceItem[] = [
       'Before & After power generation check',
       'Rooftop safety compliance'
     ],
-    beforeImage: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&q=80&w=800',
-    afterImage: 'https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&q=80&w=800',
+    beforeImage: '/products/solar_before.jpg',
+    afterImage: '/products/solar_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I want to get my Solar Panels cleaned to improve output.'
   }
 ];
@@ -454,29 +455,29 @@ export const BEFORE_AFTER_ITEMS = [
   {
     title: "Sofa Shampoo Extraction",
     subtitle: "Removing 2 years of deep dirt, spills & oils",
-    before: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=800",
-    after: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=800",
+    before: "/products/sofa_before.jpg",
+    after: "/products/sofa_after.jpg",
     category: "Sofa Cleaning"
   },
   {
     title: "Overhead Plastic Water Tank",
     subtitle: "Eliminating toxic algae sludge & mud",
-    before: "https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?auto=format&fit=crop&q=80&w=800",
-    after: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800",
+    before: "/products/plastic_tank_before.jpg",
+    after: "/products/plastic_tank_after.jpg",
     category: "Tank Cleaning"
   },
   {
     title: "Solar Panel Glass Wash",
     subtitle: "Restoring maximum solar energy efficiency",
-    before: "https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&q=80&w=800",
-    after: "https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&q=80&w=800",
+    before: "/products/solar_before.jpg",
+    after: "/products/solar_after.jpg",
     category: "Solar Panels"
   },
   {
     title: "Living Room Carpet Restoration",
     subtitle: "Lifting dust-mites, pet hair & ground grime",
-    before: "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&q=80&w=800",
-    after: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800",
+    before: "/products/carpet_before.jpg",
+    after: "/products/carpet_after.jpg",
     category: "Carpet Wash"
   }
 ];

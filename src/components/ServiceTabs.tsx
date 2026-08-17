@@ -23,7 +23,8 @@ import {
   ArrowRight, 
   MessageCircle,
   Eye,
-  Star
+  Star,
+  Info
 } from 'lucide-react';
 import { createWhatsAppLink } from '@/data/companyConfig';
 
@@ -85,6 +86,11 @@ export const ServiceTabs: React.FC<ServiceTabsProps> = ({ onOpenModal, filterQue
           <p className="text-base text-slate-600">
             Click on any service to view inclusions, process, and price estimates. Get direct assistance via WhatsApp in seconds.
           </p>
+
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold max-w-2xl mx-auto text-center shadow-sm">
+            <Info className="w-4 h-4 shrink-0 text-amber-600" />
+            <span>Note: Prices may vary slightly depending on product variety, fabric material, size, or special custom items.</span>
+          </div>
         </div>
 
         {/* CSS Animated Tabs Header */}

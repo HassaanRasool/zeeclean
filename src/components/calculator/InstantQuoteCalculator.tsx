@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Calculator, Plus, Minus, MessageCircle, Sparkles, CheckCircle2, RefreshCw } from 'lucide-react';
+import { Calculator, Plus, Minus, MessageCircle, Sparkles, CheckCircle2, RefreshCw, Info } from 'lucide-react';
 import { createWhatsAppLink } from '@/data/companyConfig';
 
 interface QuoteItem {
@@ -17,7 +17,8 @@ const INITIAL_ITEMS: QuoteItem[] = [
   { id: 'sofa-cum', name: 'Sofa Cum Bed', unit: 'Item', pricePerUnit: 1400, quantity: 0 },
   { id: 'dewan', name: 'Dewan / Diwan', unit: 'Item', pricePerUnit: 1000, quantity: 0 },
   { id: 'cushion', name: 'Cushion Cleaning', unit: 'Cushion', pricePerUnit: 50, quantity: 0 },
-  { id: 'chair', name: 'Dining / Office Chairs', unit: 'Chair', pricePerUnit: 400, quantity: 0 },
+  { id: 'coffee-chair', name: 'Coffee / Dining Chair', unit: 'Chair', pricePerUnit: 250, quantity: 0 },
+  { id: 'chair', name: 'Office / Ergonomic Chairs', unit: 'Chair', pricePerUnit: 400, quantity: 0 },
   { id: 'solar', name: 'Solar Panels', unit: 'Panel', pricePerUnit: 110, quantity: 0 },
   { id: 'curtain-small', name: 'Curtain (Small)', unit: 'Curtain', pricePerUnit: 900, quantity: 0 },
   { id: 'curtain-room', name: 'Curtain (Room Size)', unit: 'Curtain', pricePerUnit: 1400, quantity: 0 },
@@ -28,6 +29,8 @@ const INITIAL_ITEMS: QuoteItem[] = [
   { id: 'carpet', name: 'Carpet Wash', unit: 'sq ft', pricePerUnit: 20, quantity: 0 },
   { id: 'rug', name: 'Rug Wash', unit: 'sq ft', pricePerUnit: 25, quantity: 0 },
   { id: 'car-seat', name: 'Car Seat Cleaning', unit: 'Seat', pricePerUnit: 600, quantity: 0 },
+  { id: 'car-detailing-sedan', name: 'Car Detailing (Sedan / Hatchback)', unit: 'Car', pricePerUnit: 5000, quantity: 0 },
+  { id: 'car-detailing-suv', name: 'Car Detailing (SUV / 7-Seater)', unit: 'Car', pricePerUnit: 7000, quantity: 0 },
   { id: 'water-tank', name: 'Water Tank Cleaning', unit: 'Tank', pricePerUnit: 2000, quantity: 1 },
 ];
 
@@ -67,7 +70,8 @@ export const InstantQuoteCalculator: React.FC = () => {
     if (hasBundleDiscount) {
       msg += `\nBundle Discount (10% OFF): -Rs. ${discountAmount.toLocaleString()}`;
     }
-    msg += `\n*Estimated Total: Rs. ${grandTotal.toLocaleString()}*\n\nPlease confirm availability for booking!`;
+    msg += `\n*Estimated Total: Rs. ${grandTotal.toLocaleString()}*`;
+    msg += `\n\n_(Note: Final price may vary slightly based on car model, product variety, size, or material condition.)_\n\nPlease confirm availability for booking!`;
     return msg;
   };
 
@@ -92,6 +96,11 @@ export const InstantQuoteCalculator: React.FC = () => {
           <p className="text-slate-300 text-sm">
             Select your items below to get a transparent price quote. Multi-service bundles unlock an automatic <strong className="text-emerald-400">10% OFF discount</strong>!
           </p>
+
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium max-w-2xl mx-auto text-center mt-2">
+            <Info className="w-4 h-4 shrink-0 text-amber-400" />
+            <span>Note: Prices may vary slightly depending on product variety, fabric type, size, or special custom items.</span>
+          </div>
         </div>
 
         {/* Calculator Grid */}

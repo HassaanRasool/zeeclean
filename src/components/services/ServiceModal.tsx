@@ -50,17 +50,22 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({ service, onClose }) 
         <div className="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1">
           
           {/* Summary & Price Banner */}
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-teal-50 p-4 rounded-2xl border border-teal-100">
-            <div>
-              <span className="text-xs text-teal-800 font-medium">Estimated Time:</span>
-              <p className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-teal-600" /> {service.estimatedTime}
-              </p>
+          <div className="bg-teal-50 p-4 rounded-2xl border border-teal-100 space-y-2">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div>
+                <span className="text-xs text-teal-800 font-medium">Estimated Time:</span>
+                <p className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                  <Clock className="w-4 h-4 text-teal-600" /> {service.estimatedTime}
+                </p>
+              </div>
+              <div className="sm:text-right">
+                <span className="text-xs text-teal-800 font-medium">Starting Price:</span>
+                <p className="text-xl font-black text-teal-700">{service.startingPrice}</p>
+              </div>
             </div>
-            <div className="sm:text-right">
-              <span className="text-xs text-teal-800 font-medium">Starting Price:</span>
-              <p className="text-xl font-black text-teal-700">{service.startingPrice}</p>
-            </div>
+            <p className="text-[11px] text-amber-700 font-medium pt-1 border-t border-teal-200/60">
+              * Note: Final price may vary slightly based on vehicle model, car size, product variety, or material condition.
+            </p>
           </div>
 
           {/* Description */}
