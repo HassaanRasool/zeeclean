@@ -9,16 +9,16 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-slate-950 text-slate-300 pt-16 pb-8 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-        
+
         {/* Main Columns */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-          
+
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
             <a href="#hero" className="inline-block group">
-              <img 
-                src={COMPANY_CONFIG.logo} 
-                alt={COMPANY_CONFIG.name} 
+              <img
+                src={COMPANY_CONFIG.logo}
+                alt={COMPANY_CONFIG.name}
                 className="h-12 w-auto object-contain bg-white rounded-xl p-1.5 shadow-md transition-transform group-hover:scale-105"
               />
             </a>
@@ -70,14 +70,7 @@ export const Footer: React.FC = () => {
               Coverage Areas
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
-              <li>• Defense Housing Authority (DHA)</li>
-              <li>• Gulberg I, II, III</li>
-              <li>• Bahria Town & Overseas Enclave</li>
-              <li>• Model Town & Garden Town</li>
-              <li>• Askari 1 to 11</li>
-              <li>• Johar Town & Wapda Town</li>
-              <li>• Cantt & Commercial Hubs</li>
-              <li>• Nearby Industrial Estates</li>
+              <li>• Lahore</li>
             </ul>
           </div>
 
