@@ -13,6 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // Required so relative paths in openGraph work correctly
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://zeecleaningservices.com"
+  ),
   title: "Zee Cleaning Services | Professional Sofa, Water Tank, Carpet & Deep Cleaning",
   description: "Premier eco-friendly cleaning services for home & business. Sofa cleaning, chair washing, carpet steam wash, curtain cleaning, bed mattress sanitization, plastic & cement water tank cleaning, car detailing, commercial cleaning & solar panel wash.",
   keywords: [
@@ -34,7 +38,7 @@ export const metadata: Metadata = {
     title: "Zee Cleaning Services | Premium Doorstep Eco Cleaning",
     description: "Sofa, Carpet, Water Tank & Solar Panel Cleaning with Instant WhatsApp Booking.",
     type: "website",
-    images: [{ url: "/image.png" }],
+    images: [{ url: "/image.png" }], // Fixed: Root relative path
   },
   icons: {
     icon: "/image.png",

@@ -71,6 +71,7 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
               <li>• Lahore</li>
+              <li>• <strong>Other areas:</strong> Available on project basis (depends on work type and scale)</li>
             </ul>
           </div>
 
