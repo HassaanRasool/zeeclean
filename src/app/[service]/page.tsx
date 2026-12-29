@@ -61,20 +61,20 @@ export default async function ServicePage({ params }: Props) {
           whatsappUrl={whatsappUrl}
           title={
             <>
-              {name} <span className="block text-sun">in Lahore</span>
+              {name} <span className="text-parrot">in Lahore</span>
             </>
           }
         >
-          <p className="text-3xl font-bold text-white">{service.startingPrice}</p>
+          <p className="text-2xl font-bold text-white">{service.startingPrice}</p>
           <p>{service.shortDescription}</p>
           <p className="text-base">The final price can change with size, material and condition.</p>
         </PhotoHero>
 
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 grid lg:grid-cols-2 gap-16 items-start">
+        <section className="wrap py-20 lg:py-28 grid lg:grid-cols-2 gap-16 items-start">
           <div className="space-y-14">
             <div>
-              <h2 className="text-5xl sm:text-6xl">What you get</h2>
-              <ul className="mt-6 border-b border-line text-xl font-semibold">
+              <h2 className="text-4xl">What you get</h2>
+              <ul className="mt-6 border-b border-line text-lg">
                 {service.inclusions.map((item) => (
                   <li key={item} className="border-t border-line py-3.5">
                     {item}
@@ -83,21 +83,21 @@ export default async function ServicePage({ params }: Props) {
               </ul>
             </div>
             <div>
-              <h2 className="text-5xl sm:text-6xl">How we do it</h2>
+              <h2 className="text-4xl">How we do it</h2>
               <ol className="mt-6 space-y-6">
                 {service.process.map((step, idx) => (
                   <li key={step.title}>
-                    <h3 className="font-display text-3xl font-extrabold uppercase text-sun">
+                    <h3 className="text-xl">
                       {idx + 1}. {step.title}
                     </h3>
-                    <p className="text-lg text-mist">{step.desc}</p>
+                    <p className="text-lg text-slate">{step.desc}</p>
                   </li>
                 ))}
               </ol>
               <p className="mt-6 text-lg">Usual time: {service.estimatedTime}</p>
             </div>
           </div>
-          <div className="bg-white text-ink p-5 sm:p-10 -mx-4 sm:mx-0 [color-scheme:light]">
+          <div className="rounded-3xl bg-fog p-6 sm:p-9">
             <LeadForm serviceId={service.id} />
           </div>
         </section>

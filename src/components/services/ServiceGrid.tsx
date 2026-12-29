@@ -1,57 +1,60 @@
 import Image from 'next/image';
-import { SERVICES } from '@/data/servicesData';
+import { ArrowRight } from 'lucide-react';
+import { SERVICES, shortName } from '@/data/servicesData';
 
-// Wide tiles fill a row on phones and half a row on large screens.
-const TILES: { id: string; label: string; wide?: boolean; image?: string; position?: string }[] = [
-  { id: 'sofa-cleaning', label: 'Sofa', wide: true, image: '/products/zee_sofa_scrub.jpg' },
-  { id: 'carpet-cleaning', label: 'Carpet' },
-  { id: 'mattress-cleaning', label: 'Mattress' },
-  { id: 'deep-cleaning', label: 'Full home deep clean', wide: true, image: '/products/plastic_tank_after.jpg' },
-  { id: 'curtain-cleaning', label: 'Curtains' },
-  { id: 'car-detailing', label: 'Car detailing' },
-  { id: 'solar-panel-cleaning', label: 'Solar panels', wide: true, position: 'object-bottom' },
-  { id: 'chair-cleaning', label: 'Chairs' },
-  { id: 'plastic-water-tank-cleaning', label: 'Plastic water tank' },
-  { id: 'commercial-deep-cleaning', label: 'Offices', wide: true },
-  { id: 'cement-water-tank-cleaning', label: 'Cement water tank', wide: true },
+// Only rates the owner has confirmed are shown here.
+const FEATURED: { id: string; label: string; text: string; image?: string }[] = [
+  { id: 'sofa-cleaning', label: 'Sofa cleaning', text: 'Rs. 350 per seat' },
+  { id: 'carpet-cleaning', label: 'Carpet cleaning', text: 'Rs. 25 per sq ft' },
+  { id: 'deep-cleaning', label: 'Home deep cleaning', text: 'From Rs. 8,000', image: '/products/plastic_tank_after.jpg' },
+  { id: 'mattress-cleaning', label: 'Mattress cleaning', text: 'Single, double and king size' },
+  { id: 'curtain-cleaning', label: 'Curtain cleaning', text: 'Curtains, drapes and blinds' },
+  { id: 'commercial-deep-cleaning', label: 'Commercial cleaning', text: 'Offices, shops and buildings' },
 ];
 
+const MORE = SERVICES.filter((s) => !FEATURED.some((f) => f.id === s.id));
+
 export const ServiceGrid = () => (
-  <section id="services" className="pt-10 lg:pt-24">
-    <h2 className="max-w-7xl mx-auto px-4 sm:px-6 text-5xl sm:text-7xl">Pick a service</h2>
-    <ul className="mt-6 lg:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-1.5 p-1.5">
-      {TILES.map(({ id, label, wide, image, position = '' }) => {
-        const service = SERVICES.find((s) => s.id === id);
-        if (!service) return null;
-        return (
-          <li key={id} className={wide ? 'col-span-2' : ''}>
-            <a
-              href={`/${id}`}
-              className={`group relative block overflow-hidden lg:h-80 focus-visible:-outline-offset-4 ${wide ? 'h-68' : 'h-53'}`}
-            >
+  <section id="services" className="wrap py-20 lg:py-28">
+    <h2 className="text-4xl lg:text-5xl">Our services</h2>
+    <ul className="mt-8 lg:mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
+      {FEATURED.map(({ id, label, text, image }) => (
+        <li key={id}>
+          <a
+            href={`/${id}`}
+            className="group h-full flex sm:block items-center rounded-2xl border border-line overflow-hidden hover:border-leaf transition-colors"
+          >
+            <span className="relative block shrink-0 self-stretch w-32 sm:w-full min-h-28 sm:h-52">
               <Image
-                src={image ?? service.image}
+                src={image ?? SERVICES.find((s) => s.id === id)!.image}
                 alt=""
                 fill
-                sizes={wide ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'}
-                className={`object-cover transition-transform duration-500 group-hover:scale-105 ${position}`}
+                sizes="(min-width: 640px) 370px, 128px"
+                className="object-cover"
               />
-              <span className="absolute inset-0 bg-linear-to-b from-transparent from-30% to-black/85" />
-              <span className="absolute inset-x-3.5 bottom-3">
-                <span
-                  className={`block font-display font-extrabold uppercase leading-[0.95] ${wide ? 'text-[2.9rem] lg:text-6xl' : 'text-3xl lg:text-4xl'}`}
-                >
-                  {label}
-                </span>
-                <span className="block mt-1 text-lg font-semibold leading-snug text-sun">{service.startingPrice}</span>
+            </span>
+            <span className="flex flex-1 items-center justify-between gap-3 p-4 sm:p-6">
+              <span>
+                <span className="block font-display text-xl lg:text-2xl font-extrabold tracking-tight leading-tight">{label}</span>
+                <span className="block mt-1 text-slate">{text}</span>
               </span>
-            </a>
-          </li>
-        );
-      })}
+              <ArrowRight className="w-5 h-5 shrink-0 text-leaf transition-transform group-hover:translate-x-1" />
+            </span>
+          </a>
+        </li>
+      ))}
     </ul>
-    <p className="max-w-7xl mx-auto px-4 sm:px-6 mt-4 text-mist">
-      Prices can change with size, material and condition.
+    <p className="mt-7 text-lg text-slate">
+      We also do{' '}
+      {MORE.map((s, i) => (
+        <span key={s.id}>
+          {i > 0 && (i === MORE.length - 1 ? ' and ' : ', ')}
+          <a href={`/${s.id}`} className="font-bold text-navy underline underline-offset-4 decoration-parrot hover:text-leaf">
+            {shortName(s).toLowerCase()}
+          </a>
+        </span>
+      ))}
+      .
     </p>
   </section>
 );

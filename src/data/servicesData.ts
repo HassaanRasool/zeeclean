@@ -317,72 +317,23 @@ export const SERVICES: ServiceItem[] = [
 export const shortName = (service: ServiceItem) =>
   service.title.replace(/\s*\(.*\)$/, '').replace(/ Service$/, '');
 
-export const TESTIMONIALS = [
-  {
-    id: 1,
-    name: "Tariq Mahmood",
-    role: "Homeowner",
-    city: "DHA Phase 6",
-    rating: 5,
-    comment: "Zee Cleaning Services did an outstanding job on my 7-seater sofa and carpet! The 3-year-old stubborn coffee stain completely vanished. Quick drying, ultra polite crew!",
-    serviceUsed: "Sofa & Carpet Cleaning",
-    date: "3 days ago"
-  },
-  {
-    id: 2,
-    name: "Dr. Ayesha Malik",
-    role: "Clinic Director",
-    city: "Gulberg III",
-    rating: 5,
-    comment: "We booked plastic water tank cleaning and full clinic deep cleaning. Their pressurized equipment and germicidal sanitization gave us complete peace of mind. Highly recommended!",
-    serviceUsed: "Water Tank & Deep Cleaning",
-    date: "1 week ago"
-  },
-  {
-    id: 3,
-    name: "Shahid Khan",
-    role: "IT Company Operations",
-    city: "Bahria Town",
-    rating: 5,
-    comment: "They cleaned our 60 office chairs and solar panels over the weekend. Our solar efficiency jumped back up by 25% on Monday! Very professional commercial service.",
-    serviceUsed: "Solar Panel & Commercial Cleaning",
-    date: "2 weeks ago"
-  },
-  {
-    id: 4,
-    name: "Zainab Fatima",
-    role: "Villa Resident",
-    city: "Askari 11",
-    rating: 5,
-    comment: "Booked mattress sanitization and curtain steam cleaning before my baby arrived. Eco-friendly, chemical smell zero, and super polite team. The WhatsApp booking was effortless!",
-    serviceUsed: "Bed/Mattress & Curtain Cleaning",
-    date: "1 month ago"
-  }
-];
+export const REPAIR_SERVICES = ['Pest Control', 'Electrician', 'Plumbing', 'Painting'];
 
 export const FAQS = [
   {
-    q: "How fast can I get a cleaning appointment?",
-    a: "We offer same-day and next-day service availability depending on your location. You can quickly send us a message on WhatsApp for instant slot confirmation within minutes!"
+    q: 'Which areas do you cover?',
+    a: 'We work across Lahore. Send us your area on WhatsApp and we will confirm a time for you.',
   },
   {
-    q: "Are the cleaning chemicals safe for children and pets?",
-    a: "Absolutely! We use 100% eco-friendly, non-toxic, anti-bacterial shampoos and food-grade sanitizing agents that are safe for infants, pets, and sensitive skin."
+    q: 'How much will it cost?',
+    a: 'Sofa cleaning is Rs. 350 per seat, carpet cleaning is Rs. 25 per sq ft, and full home deep cleaning starts from Rs. 8,000. The final price can change with size, material and condition.',
   },
   {
-    q: "How long does sofa or carpet cleaning take to dry?",
-    a: "Thanks to our high-powered 3-stage extraction moisture vacuum, your upholstery dries within 1.5 to 3 hours depending on room ventilation."
+    q: 'How do I book?',
+    a: 'Send the service you need, your area and a few photos on WhatsApp, or call 0327 1770370.',
   },
   {
-    q: "Why is water tank cleaning essential every 6 months?",
-    a: "Overhead and underground water tanks gather silt, rust, algae, and disease-causing bacteria. Regular 6-month cleaning prevents skin allergies, waterborne illnesses, and bad odors in taps."
+    q: 'What are your working hours?',
+    a: 'We are open every day from 9 AM to 10 PM.',
   },
-  {
-    q: "Does solar panel cleaning really increase electricity output?",
-    a: "Yes! Dust, bird droppings, and environmental soot create a barrier on PV glass. Cleaning solar panels with our pure water brush system can boost power output by 20% to 35%."
-  },
-  {
-    q: "How do I calculate the estimate or pay for services?",
-    a: "You can use our interactive Instant Quote Calculator on this website to select your items. Submit it directly to WhatsApp for a fixed instant estimate. We accept Cash on Delivery and Bank Transfers."
-  }
 ];

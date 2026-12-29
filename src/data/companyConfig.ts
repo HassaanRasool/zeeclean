@@ -4,7 +4,7 @@ export const COMPANY_CONFIG = {
   name: "Zee Cleaning Services",
   shortName: "Zee Services",
   logo: "/logo.png",
-  tagline: "Sparkling Clean Homes & Businesses with Eco-Friendly Care",
+  tagline: "Your Complete Home & Facility Services Partner",
   phone: "+92 327 1770370",
   displayPhone: "+92 327 1770370",
   phoneHref: "tel:+923271770370",

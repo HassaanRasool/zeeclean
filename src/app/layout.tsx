@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
-import { Barlow, Barlow_Condensed } from "next/font/google";
+import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
 import { COMPANY_CONFIG, SITE_URL } from "@/data/companyConfig";
 import "./globals.css";
 
-const barlow = Barlow({ variable: "--font-barlow", subsets: ["latin"], weight: ["500", "600", "700"] });
-const barlowCondensed = Barlow_Condensed({
-  variable: "--font-barlow-condensed",
-  subsets: ["latin"],
-  weight: ["700", "800"],
-});
+const heading = Red_Hat_Display({ variable: "--font-heading", subsets: ["latin"], weight: ["700", "800"] });
+const body = Red_Hat_Text({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -66,9 +62,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${barlow.variable} ${barlowCondensed.variable} h-full antialiased scroll-smooth`}
+      className={`${heading.variable} ${body.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-ink text-white font-medium">
+      <body className="min-h-full flex flex-col bg-white text-navy">
         <JsonLd data={businessJsonLd} />
         {children}
         <Analytics />

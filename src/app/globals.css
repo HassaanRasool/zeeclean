@@ -1,40 +1,58 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-barlow), system-ui, sans-serif;
-  --font-display: var(--font-barlow-condensed), Impact, sans-serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-heading), system-ui, sans-serif;
 }
 
-/* Dark ground, one yellow accent taken from the gloves in the hero photo. */
+/* Navy and green are sampled from the logo; parrot is the same green, brighter, for use on navy. */
 @theme {
-  --color-ink: #111413;
-  --color-panel: #1b201e;
-  --color-line: #343c38;
-  --color-mist: #c9d1cd;
-  --color-sun: #ffc91f;
+  --color-navy: #0a2550;
+  --color-deep: #061735;
+  --color-leaf: #2f7a1f;
+  --color-parrot: #6fd043;
+  --color-fog: #f3f5f8;
+  --color-line: #dbe1ea;
+  --color-slate: #4b5a73;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-    color-scheme: dark;
+    scroll-padding-top: 6rem;
     font-family: var(--font-sans);
   }
 
   h1,
-  h2 {
+  h2,
+  h3 {
     font-family: var(--font-display);
     font-weight: 800;
-    line-height: 0.92;
-    text-transform: uppercase;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-sun);
+    outline: 3px solid var(--color-leaf);
     outline-offset: 3px;
   }
+
+  .bg-navy :focus-visible {
+    outline-color: var(--color-parrot);
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-lg font-bold transition-colors;
+}
+
+@utility btn-green {
+  @apply btn bg-parrot text-deep hover:bg-[#86de5d];
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
 }
 
 @media (prefers-reduced-motion: reduce) {
