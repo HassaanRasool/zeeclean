@@ -26,7 +26,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearchService }) => {
   );
 
   return (
-    <section id="hero" className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-teal-900/10 via-cyan-900/5 to-white">
+    <section id="hero" className="relative pt-40 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-teal-900/10 via-cyan-900/5 to-white">
       {/* Background Glow Orbs */}
       <div className="absolute top-20 left-1/4 w-96 h-96 bg-teal-400/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none" />
