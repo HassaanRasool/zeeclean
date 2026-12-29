@@ -12,7 +12,8 @@ export const Analytics = () => {
     // One listener covers every WhatsApp and phone link, including ones added later.
     const onClick = (e: MouseEvent) => {
       const link = e.target instanceof Element ? e.target.closest('a') : null;
-      if (!link) return;
+      // Job and partner messages are not customer leads.
+      if (!link || link.dataset.lead === 'no') return;
       if (link.protocol === 'tel:') {
         trackLead('call_click');
       } else if (link.hostname === 'wa.me') {

@@ -10,48 +10,44 @@ const body = Red_Hat_Text({ variable: "--font-body", subsets: ["latin"], weight:
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Cleaning Services in Lahore | Sofa, Carpet & Deep Cleaning | Zee Services",
-    template: "%s | Zee Services",
-  },
-  description:
-    "Doorstep sofa, carpet, mattress, curtain, water tank and deep home cleaning in Lahore. See prices online and book on WhatsApp or by phone: 0327 1770370.",
-  openGraph: {
-    title: "Zee Services | Cleaning Services in Lahore",
-    description: "Sofa, carpet, mattress, water tank and deep home cleaning in Lahore. Book on WhatsApp.",
-    type: "website",
-    siteName: "Zee Services",
-    images: [{ url: "/image.png" }],
-  },
-  icons: {
-    icon: "/image.png",
-    shortcut: "/image.png",
-    apple: "/image.png",
-  },
+  title: COMPANY_CONFIG.name,
 };
 
-const businessJsonLd = {
+const siteJsonLd = {
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  "@id": `${SITE_URL}/#business`,
-  name: COMPANY_CONFIG.shortName,
-  url: SITE_URL,
-  image: `${SITE_URL}${COMPANY_CONFIG.logo}`,
-  telephone: COMPANY_CONFIG.phoneHref.replace("tel:", ""),
-  email: COMPANY_CONFIG.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "House No. 152, C Block, Pak Arab Housing Society, Main Ferozepur Road",
-    addressLocality: "Lahore",
-    addressCountry: "PK",
-  },
-  areaServed: { "@type": "City", name: "Lahore" },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    opens: "09:00",
-    closes: "22:00",
-  },
+  "@graph": [
+    {
+      "@type": ["Organization", "HomeAndConstructionBusiness"],
+      "@id": `${SITE_URL}/#business`,
+      name: COMPANY_CONFIG.name,
+      slogan: COMPANY_CONFIG.tagline,
+      url: SITE_URL,
+      logo: `${SITE_URL}/image.png`,
+      image: `${SITE_URL}/image.png`,
+      telephone: COMPANY_CONFIG.phoneHref.replace("tel:", ""),
+      email: COMPANY_CONFIG.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Pak Arab Housing Society, Main Ferozepur Road",
+        addressLocality: "Lahore",
+        addressCountry: "PK",
+      },
+      areaServed: { "@type": "City", name: "Lahore" },
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "09:00",
+        closes: "22:00",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: COMPANY_CONFIG.name,
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#business` },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -65,7 +61,7 @@ export default function RootLayout({
       className={`${heading.variable} ${body.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-white text-navy">
-        <JsonLd data={businessJsonLd} />
+        <JsonLd data={siteJsonLd} />
         {children}
         <Analytics />
       </body>

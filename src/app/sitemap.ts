@@ -1,10 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/data/companyConfig';
-import { SERVICES } from '@/data/servicesData';
+import { SERVICES } from '@/data/services';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: SITE_URL, priority: 1 },
-    ...SERVICES.map((s) => ({ url: `${SITE_URL}/${s.id}`, priority: 0.8 })),
-  ];
+  const paths = ['', '/services', ...SERVICES.map((s) => `/${s.slug}`), '/about-us', '/contact-us', '/become-a-partner'];
+  return paths.map((path) => ({ url: `${SITE_URL}${path}` }));
 }

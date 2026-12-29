@@ -1,14 +1,13 @@
 import Image from 'next/image';
-import { Bug, PaintRoller, Wrench, Zap } from 'lucide-react';
-import { Header } from '@/components/Header';
+import Link from 'next/link';
 import { PhotoHero } from '@/components/PhotoHero';
 import { FaqSection } from '@/components/faq/FaqSection';
-import { BookingBar } from '@/components/layout/BookingBar';
-import { Footer } from '@/components/layout/Footer';
-import { LeadForm } from '@/components/lead/LeadForm';
+import { PageShell, quoteLink } from '@/components/layout/PageShell';
+import { QuoteSection } from '@/components/lead/QuoteSection';
+import { RepairServices } from '@/components/services/RepairServices';
 import { ServiceGrid } from '@/components/services/ServiceGrid';
-import { COMPANY_CONFIG, createWhatsAppLink } from '@/data/companyConfig';
-import { REPAIR_SERVICES } from '@/data/servicesData';
+import { COMPANY_CONFIG } from '@/data/companyConfig';
+import { HOME_FAQS } from '@/data/services';
 
 const QUICK_FACTS = [
   { label: 'Sofa cleaning', value: 'Rs. 350', note: 'per seat' },
@@ -17,8 +16,6 @@ const QUICK_FACTS = [
   { label: 'Open every day', value: '7 days', note: '9 AM to 10 PM' },
 ];
 
-const REPAIR_ICONS = [Bug, Zap, Wrench, PaintRoller];
-
 const STEPS = [
   { title: 'Send your details', text: 'Tell us the service and your area on WhatsApp. Photos help us quote faster.' },
   { title: 'Agree the price and time', text: 'We reply with a price and an available slot.' },
@@ -26,23 +23,13 @@ const STEPS = [
 ];
 
 export function HomePage() {
-  const whatsappUrl = createWhatsAppLink(
-    'Hi Zee Services! I visited your website and would like a price and available time.'
-  );
-
   return (
-    <>
-      <Header />
-      <main className="flex-1">
+    <PageShell>
         <PhotoHero
-          image="/products/zee-team-sofa-cleaning-lahore.jpg"
+          image="/images/zee-team-sofa-cleaning-lahore.jpg"
           alt="Zee Services team member in uniform cleaning a white sofa"
-          whatsappUrl={whatsappUrl}
-          title={
-            <>
-              Cleaning services <span className="text-parrot">in Lahore</span>
-            </>
-          }
+          whatsappUrl={quoteLink()}
+          title="Cleaning Services in Lahore for Homes and Offices"
         >
           <p className="text-xl lg:text-2xl font-bold text-white">{COMPANY_CONFIG.tagline}.</p>
           <p>Sofas, carpets, mattresses, full homes and offices, cleaned at your place.</p>
@@ -62,34 +49,13 @@ export function HomePage() {
 
         <ServiceGrid />
 
-        <section className="wrap pb-20 lg:pb-28">
-          <h2 className="text-2xl lg:text-3xl">Repairs and pest control</h2>
-          <ul className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
-            {REPAIR_SERVICES.map((name, i) => {
-              const Icon = REPAIR_ICONS[i];
-              return (
-                <li key={name}>
-                  <a
-                    href={createWhatsAppLink(`Hi Zee Services! I need ${name.toLowerCase()} service. Please share the price and available time.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block h-full rounded-2xl bg-fog hover:bg-navy hover:text-white p-5 transition-colors"
-                  >
-                    <Icon className="w-7 h-7 text-leaf" />
-                    <span className="block mt-4 text-lg font-bold">{name}</span>
-                    <span className="opacity-80">Ask on WhatsApp</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+        <RepairServices />
 
         <section id="about" className="bg-fog">
           <div className="wrap py-20 lg:py-28 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="relative aspect-[4/3] rounded-3xl overflow-hidden">
               <Image
-                src="/products/zee_sofa_scrub.jpg"
+                src="/images/sofa-machine-scrubbing-zee-services.jpg"
                 alt="Machine scrubbing a white sofa during a Zee Services job"
                 fill
                 sizes="(min-width: 1024px) 520px, 100vw"
@@ -104,6 +70,9 @@ export function HomePage() {
                 painting work.
               </p>
               <p className="mt-4 text-lg text-slate">You message one number and we arrange the rest.</p>
+              <Link href="/about-us" className="mt-6 inline-block font-bold underline underline-offset-4 decoration-parrot decoration-2 hover:text-leaf">
+                More about Zee Services
+              </Link>
             </div>
           </div>
         </section>
@@ -122,30 +91,8 @@ export function HomePage() {
           </ol>
         </section>
 
-        <section id="contact" className="bg-navy text-white">
-          <div className="wrap py-20 lg:py-28 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div>
-              <h2 className="text-4xl lg:text-5xl">
-                Tell us what needs <span className="text-parrot">cleaning or fixing</span>
-              </h2>
-              <p className="mt-5 text-lg text-white/85">Fill in the form and it opens WhatsApp with your details ready to send.</p>
-              <p className="mt-6 text-lg">
-                Prefer to talk?{' '}
-                <a href={COMPANY_CONFIG.phoneHref} className="font-bold underline underline-offset-4 decoration-parrot">
-                  Call 0327 1770370
-                </a>
-              </p>
-            </div>
-            <div className="rounded-3xl bg-white text-navy p-6 sm:p-9">
-              <LeadForm />
-            </div>
-          </div>
-        </section>
-
-        <FaqSection />
-      </main>
-      <Footer />
-      <BookingBar whatsappUrl={whatsappUrl} />
-    </>
+        <QuoteSection />
+        <FaqSection faqs={HOME_FAQS} />
+    </PageShell>
   );
 }

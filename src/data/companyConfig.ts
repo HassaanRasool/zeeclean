@@ -1,25 +1,17 @@
-export const SITE_URL = "https://www.zeeservices.org";
+export const SITE_URL = 'https://www.zeeservices.org';
 
 export const COMPANY_CONFIG = {
-  name: "Zee Cleaning Services",
-  shortName: "Zee Services",
-  logo: "/logo.png",
-  tagline: "Your Complete Home & Facility Services Partner",
-  phone: "+92 327 1770370",
-  displayPhone: "+92 327 1770370",
-  phoneHref: "tel:+923271770370",
-  whatsappNumber: "923271770370",
-  email: "zeeservices.pk@gmail.com",
-  address: "House No. 152, C Block, Pak Arab Housing Society, Main Ferozepur Road, Lahore",
-  operatingHours: "Mon - Sun: 9:00 AM - 10:00 PM",
-  social: {
-    facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
-    whatsapp: "https://wa.me/923271770370",
-  },
+  name: 'Zee Services',
+  logo: '/logo.png',
+  tagline: 'Your Complete Home & Facility Services Partner',
+  displayPhone: '0327 1770370',
+  phoneHref: 'tel:+923271770370',
+  whatsappNumber: '923271770370',
+  email: 'zeeservices.pk@gmail.com',
+  // House or shop number is left out until the owner confirms which one is right.
+  address: 'Pak Arab Housing Society, Main Ferozepur Road, Lahore',
+  hours: 'Open daily, 9 AM to 10 PM',
 };
 
-export const createWhatsAppLink = (message: string) => {
-  const encodedText = encodeURIComponent(message);
-  return `https://wa.me/${COMPANY_CONFIG.whatsappNumber}?text=${encodedText}`;
-};
+export const createWhatsAppLink = (message: string) =>
+  `https://wa.me/${COMPANY_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;

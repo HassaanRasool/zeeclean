@@ -1,6 +1,7 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { COMPANY_CONFIG } from '@/data/companyConfig';
-import { SERVICES, shortName } from '@/data/servicesData';
+import { SERVICE_GROUPS } from '@/data/services';
 
 export const Footer = () => (
   <footer className="bg-fog pt-16 pb-32 lg:pb-12">
@@ -19,25 +20,41 @@ export const Footer = () => (
               {COMPANY_CONFIG.email}
             </a>
           </p>
-          <p>Open daily, 9 AM to 10 PM</p>
+          <p>{COMPANY_CONFIG.hours}</p>
           <p className="max-w-sm">{COMPANY_CONFIG.address}</p>
         </address>
       </div>
-      <nav aria-label="All services">
-        <p className="font-display text-xl font-extrabold">Services</p>
-        <ul className="mt-3 grid sm:grid-cols-2 gap-x-8">
-          {SERVICES.map((s) => (
-            <li key={s.id}>
-              <a href={`/${s.id}`} className="block py-2 text-slate hover:text-leaf">
-                {shortName(s)}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <nav aria-label="Footer" className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">
+        {SERVICE_GROUPS.map(({ group, services }) => (
+          <FooterList key={group} title={group} links={services.map((s) => [s.name, `/${s.slug}`])} />
+        ))}
+        <FooterList title="Company" links={COMPANY_LINKS} />
       </nav>
       <p className="text-slate">
-        © {new Date().getFullYear()} {COMPANY_CONFIG.shortName}, Lahore
+        © {new Date().getFullYear()} {COMPANY_CONFIG.name}, Lahore
       </p>
     </div>
   </footer>
+);
+
+const COMPANY_LINKS: [string, string][] = [
+  ['About us', '/about-us'],
+  ['All services', '/services'],
+  ['Contact us', '/contact-us'],
+  ['Become a partner', '/become-a-partner'],
+];
+
+const FooterList = ({ title, links }: { title: string; links: [string, string][] }) => (
+  <div>
+    <p className="font-display text-lg font-extrabold leading-tight">{title}</p>
+    <ul className="mt-2">
+      {links.map(([name, href]) => (
+        <li key={href}>
+          <Link href={href} className="block py-1.5 text-slate hover:text-leaf">
+            {name}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </div>
 );

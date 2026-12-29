@@ -3,15 +3,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Menu, Phone, X } from 'lucide-react';
+import { ChevronDown, Menu, Phone, X } from 'lucide-react';
+import { SERVICE_GROUPS } from '@/data/services';
 import { COMPANY_CONFIG, createWhatsAppLink } from '@/data/companyConfig';
 
 const NAV_LINKS = [
-  { label: 'Services', href: '/#services' },
-  { label: 'About us', href: '/#about' },
-  { label: 'How to book', href: '/#booking' },
-  { label: 'Questions', href: '/#faq' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'About us', href: '/about-us' },
+  { label: 'Become a partner', href: '/become-a-partner' },
+  { label: 'Contact us', href: '/contact-us' },
 ];
 
 export const Header = () => {
@@ -25,17 +24,41 @@ export const Header = () => {
           <Image src={COMPANY_CONFIG.logo} alt="Zee Services home" width={480} height={320} sizes="100px" preload className="h-15 w-auto" />
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:flex gap-8 font-bold">
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-8 font-bold">
+          {/* Opens on hover or keyboard focus. */}
+          <div className="group py-6">
+            <Link href="/services" className="flex items-center gap-1 hover:text-leaf">
+              Services <ChevronDown className="w-4 h-4" />
+            </Link>
+            <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity absolute inset-x-0 top-full bg-white border-y border-line shadow-xl">
+              <div className="wrap py-8 grid grid-cols-4 gap-8">
+                {SERVICE_GROUPS.map(({ group, services }) => (
+                  <div key={group}>
+                    <p className="text-slate font-medium">{group}</p>
+                    <ul className="mt-2">
+                      {services.map((s) => (
+                        <li key={s.slug}>
+                          <Link href={`/${s.slug}`} className="block py-1.5 text-lg hover:text-leaf">
+                            {s.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="hover:text-leaf">
+            <Link key={link.href} href={link.href} className="hover:text-leaf">
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="hidden lg:flex items-center gap-6">
           <a href={COMPANY_CONFIG.phoneHref} className="flex items-center gap-2 font-bold hover:text-leaf">
-            <Phone className="w-4.5 h-4.5" /> 0327 1770370
+            <Phone className="w-4.5 h-4.5" /> {COMPANY_CONFIG.displayPhone}
           </a>
           <a
             href={createWhatsAppLink('Hi Zee Services! I would like a quote.')}
@@ -60,12 +83,16 @@ export const Header = () => {
 
       {isMenuOpen && (
         <nav aria-label="Menu" className="lg:hidden absolute inset-x-0 top-full bg-white border-b border-line shadow-xl">
-          <ul className="wrap py-3">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} onClick={closeMenu} className="block py-3.5 text-xl font-bold">
+          <ul className="wrap py-3 pb-28 max-h-[calc(100dvh-4.75rem)] overflow-y-auto">
+            {[
+              ...SERVICE_GROUPS.flatMap((g) => g.services).map((s) => ({ label: s.name, href: `/${s.slug}` })),
+              { label: 'All services', href: '/services' },
+              ...NAV_LINKS,
+            ].map((link) => (
+              <li key={link.href} className="border-b border-line">
+                <Link href={link.href} onClick={closeMenu} className="block py-3 text-lg font-bold">
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

@@ -1,15 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { createWhatsAppLink } from '@/data/companyConfig';
-import { REPAIR_SERVICES, SERVICES } from '@/data/servicesData';
+import { REPAIR_SERVICES, SERVICES } from '@/data/services';
 import { trackLead } from '@/lib/tracking';
 
 const FIELD =
   'w-full h-13 px-4 rounded-xl border border-slate/50 bg-white text-lg font-normal text-navy';
 
-export const LeadForm: React.FC<{ serviceId?: string }> = ({ serviceId }) => {
+export const LeadForm = ({ service, hideTitle }: { service?: string; hideTitle?: boolean }) => {
   const [sentUrl, setSentUrl] = useState<string | null>(null);
 
   // There is no server to store enquiries, so the form hands the details to WhatsApp.
@@ -28,7 +28,7 @@ export const LeadForm: React.FC<{ serviceId?: string }> = ({ serviceId }) => {
   if (sentUrl) {
     return (
       <div role="status" className="space-y-5">
-        <h2 className="text-3xl">One last step</h2>
+        <h3 className="text-3xl">One last step</h3>
         <p className="text-lg">
           Press Send in WhatsApp so we receive your request. If WhatsApp did not open, use the button below.
         </p>
@@ -46,7 +46,7 @@ export const LeadForm: React.FC<{ serviceId?: string }> = ({ serviceId }) => {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <h2 className="text-3xl">Get a free quote</h2>
+      {!hideTitle && <h3 className="text-3xl">Get a free quote</h3>}
       <label className="block space-y-1.5 font-bold">
         <span>Your name</span>
         <input name="name" required autoComplete="name" className={FIELD} />
@@ -68,11 +68,11 @@ export const LeadForm: React.FC<{ serviceId?: string }> = ({ serviceId }) => {
         <span>Service</span>
         <select
           name="service"
-          defaultValue={SERVICES.find((s) => s.id === serviceId)?.title}
+          defaultValue={service}
           className={FIELD}
         >
           {SERVICES.map((s) => (
-            <option key={s.id}>{s.title}</option>
+            <option key={s.slug}>{s.name}</option>
           ))}
           {REPAIR_SERVICES.map((name) => (
             <option key={name}>{name}</option>
