@@ -5,6 +5,8 @@ import { COMPANY_CONFIG } from '@/data/companyConfig';
 interface PhotoHeroProps {
   image: string;
   alt: string;
+  /** Small note on the photo, e.g. when it is not a real place. */
+  caption?: string;
   whatsappUrl: string;
   title: React.ReactNode;
   breadcrumbs?: React.ReactNode;
@@ -12,7 +14,7 @@ interface PhotoHeroProps {
 }
 
 /** The photo runs to the screen edge behind a green arc taken from the logo. */
-export const PhotoHero = ({ image, alt, whatsappUrl, title, breadcrumbs, children }: PhotoHeroProps) => (
+export const PhotoHero = ({ image, alt, caption, whatsappUrl, title, breadcrumbs, children }: PhotoHeroProps) => (
   <section className="relative overflow-hidden bg-linear-to-br from-deep via-navy to-[#134089] text-white">
     <div className="wrap relative lg:min-h-[38rem] pt-8 pb-10 lg:pt-14 lg:pb-40 flex flex-col justify-center">
       <div className="lg:w-[52%]">
@@ -33,6 +35,11 @@ export const PhotoHero = ({ image, alt, whatsappUrl, title, breadcrumbs, childre
       <div className="absolute inset-0 bg-parrot rounded-t-[50%_5rem] lg:rounded-none lg:rounded-l-[9rem_50%]" />
       <div className="absolute inset-0 top-2.5 lg:top-0 lg:left-3.5 overflow-hidden rounded-t-[50%_5rem] lg:rounded-none lg:rounded-l-[9rem_50%]">
         <Image src={image} alt={alt} fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+        {caption && (
+          <p className="absolute right-3 bottom-14 lg:right-5 lg:bottom-24 rounded-full bg-deep/80 px-3 py-1 text-xs text-white">
+            {caption}
+          </p>
+        )}
       </div>
     </div>
   </section>

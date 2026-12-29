@@ -10,8 +10,9 @@ import { HOME_FAQS } from '@/data/services';
 export const HomePage = () => (
   <PageShell>
     <PhotoHero
-      image="/images/zee-services-building-illustration.jpg"
-      alt="Illustration of a modern office building with Zee Services written on top"
+      image="/images/zee-services-building-concept.jpg"
+      alt="Concept image of a modern office building with a Zee Services sign"
+      caption="Concept image"
       whatsappUrl={quoteLink()}
       title={
         <>
