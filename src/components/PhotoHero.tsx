@@ -12,7 +12,7 @@ interface PhotoHeroProps {
 export const PhotoHero = ({ image, alt, whatsappUrl, title, children }: PhotoHeroProps) => (
   <section id="hero" className="relative min-h-svh lg:min-h-[46rem] flex items-end lg:items-center overflow-hidden">
     <div className="absolute inset-0 lg:left-[38%]">
-      <Image src={image} alt={alt} fill preload sizes="(min-width: 1024px) 62vw, 130vw" className="object-cover" />
+      <Image src={image} alt={alt} fill preload sizes="(min-width: 1024px) 62vw, 130vw" className="object-cover object-top" />
       <div className="absolute inset-0 bg-linear-to-b from-ink/20 via-ink/30 to-ink lg:bg-linear-to-r lg:from-ink lg:via-ink/10 lg:to-ink/20" />
     </div>
     <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 pt-40 lg:pt-28 pb-24 lg:pb-16">

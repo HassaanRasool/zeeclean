@@ -38,7 +38,7 @@ export const SERVICES: ServiceItem[] = [
       'Pillow & throw cushion steam refresh',
       'Deodorizing fragrance treatment'
     ],
-    image: '/products/sofa_before.jpg',
+    image: '/products/zee_sofa_wash.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I am interested in Sofa Cleaning Service. Please share details and availability.'
   },
   {

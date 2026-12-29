@@ -3,7 +3,7 @@ import { SERVICES } from '@/data/servicesData';
 
 // Wide tiles fill a row on phones and half a row on large screens.
 const TILES: { id: string; label: string; wide?: boolean; image?: string; position?: string }[] = [
-  { id: 'sofa-cleaning', label: 'Sofa', wide: true },
+  { id: 'sofa-cleaning', label: 'Sofa', wide: true, image: '/products/zee_sofa_scrub.jpg' },
   { id: 'carpet-cleaning', label: 'Carpet' },
   { id: 'mattress-cleaning', label: 'Mattress' },
   { id: 'deep-cleaning', label: 'Full home deep clean', wide: true, image: '/products/plastic_tank_after.jpg' },

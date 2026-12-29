@@ -2,8 +2,8 @@ import { PhotoHero } from '@/components/PhotoHero';
 
 export const Hero = ({ whatsappUrl }: { whatsappUrl: string }) => (
   <PhotoHero
-    image="/products/hero_clean.jpg"
-    alt="Cleaner in gloves and a mask wiping a window"
+    image="/products/zee_team_sofa.jpg"
+    alt="Zee Services team member vacuuming a sofa"
     whatsappUrl={whatsappUrl}
     title={
       <>
