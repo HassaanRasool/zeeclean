@@ -3,12 +3,12 @@ import { BookingBar } from '@/components/layout/BookingBar';
 import { Footer } from '@/components/layout/Footer';
 import { createWhatsAppLink } from '@/data/companyConfig';
 
-export const PageShell = ({ service, darkHeader, children }: { service?: string; darkHeader?: boolean; children: React.ReactNode }) => (
+export const PageShell = ({ service, children }: { service?: string; children: React.ReactNode }) => (
   <>
     <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60 focus:bg-white focus:p-3">
       Skip to content
     </a>
-    <Header dark={darkHeader} />
+    <Header />
     <main id="main" className="flex-1">
       {children}
     </main>

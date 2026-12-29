@@ -89,7 +89,7 @@ const HEADING = 'text-4xl lg:text-5xl';
 
 export const ServiceSections = () => (
   <>
-    <nav id="services" aria-label="Jump to a service" className="wrap mt-8 lg:mt-12">
+    <nav aria-label="Jump to a service" className="wrap mt-8 lg:mt-12">
       <ul className="flex lg:flex-wrap lg:justify-center gap-2.5 overflow-x-auto -mx-5 px-5 sm:-mx-8 sm:px-8 py-1 [scrollbar-width:none]">
         {JUMP_LINKS.map(([label, id]) => (
           <li key={id}>

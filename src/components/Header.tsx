@@ -13,26 +13,24 @@ const NAV_LINKS = [
   { label: 'Contact us', href: '/contact-us' },
 ];
 
-/** `dark` is for the home page, where the header sits over the photo. */
-export const Header = ({ dark }: { dark?: boolean }) => {
+export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const navHover = dark ? 'hover:text-parrot' : 'hover:text-leaf';
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header className={`sticky top-0 z-50 ${dark ? 'bg-deep/75 backdrop-blur-sm text-white' : 'bg-white border-b border-line'}`}>
+    <header className="sticky top-0 z-50 bg-white border-b border-line">
       <div className="wrap h-19 flex items-center justify-between gap-6">
         <Link href="/" onClick={closeMenu}>
-          <Image src={COMPANY_CONFIG.logo} alt="Zee Services home" width={480} height={320} sizes="100px" preload className={`w-auto ${dark ? 'h-14 rounded-lg bg-white px-2 py-1' : 'h-15'}`} />
+          <Image src={COMPANY_CONFIG.logo} alt="Zee Services home" width={480} height={320} sizes="100px" preload className="h-15 w-auto" />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:flex items-center gap-8 font-bold">
           {/* Opens on hover or keyboard focus. */}
           <div className="group py-6">
-            <Link href="/services" className={`flex items-center gap-1 ${navHover}`}>
+            <Link href="/services" className="flex items-center gap-1 hover:text-leaf">
               Services <ChevronDown className="w-4 h-4" />
             </Link>
-            <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity absolute inset-x-0 top-full bg-white text-navy border-y border-line shadow-xl">
+            <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity absolute inset-x-0 top-full bg-white border-y border-line shadow-xl">
               <div className="wrap py-8 grid grid-cols-4 gap-8">
                 {SERVICE_GROUPS.map(({ group, services }) => (
                   <div key={group}>
@@ -52,21 +50,21 @@ export const Header = ({ dark }: { dark?: boolean }) => {
             </div>
           </div>
           {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className={navHover}>
+            <Link key={link.href} href={link.href} className="hover:text-leaf">
               {link.label}
             </Link>
           ))}
         </nav>
 
         <div className="hidden lg:flex items-center gap-6">
-          <a href={COMPANY_CONFIG.phoneHref} className={`flex items-center gap-2 font-bold ${navHover}`}>
+          <a href={COMPANY_CONFIG.phoneHref} className="flex items-center gap-2 font-bold hover:text-leaf">
             <Phone className="w-4.5 h-4.5" /> {COMPANY_CONFIG.displayPhone}
           </a>
           <a
             href={createWhatsAppLink('Hi Zee Services! I would like a quote.')}
             target="_blank"
             rel="noopener noreferrer"
-            className={`rounded-xl px-5 py-2.5 font-bold transition-colors ${dark ? 'bg-parrot text-deep hover:bg-white' : 'bg-navy text-white hover:bg-leaf'}`}
+            className="rounded-xl bg-navy hover:bg-leaf text-white px-5 py-2.5 font-bold transition-colors"
           >
             Get a quote
           </a>
@@ -84,7 +82,7 @@ export const Header = ({ dark }: { dark?: boolean }) => {
       </div>
 
       {isMenuOpen && (
-        <nav aria-label="Menu" className="lg:hidden absolute inset-x-0 top-full bg-white text-navy border-b border-line shadow-xl">
+        <nav aria-label="Menu" className="lg:hidden absolute inset-x-0 top-full bg-white border-b border-line shadow-xl">
           <ul className="wrap py-3 pb-28 max-h-[calc(100dvh-4.75rem)] overflow-y-auto">
             {[
               ...SERVICE_GROUPS.flatMap((g) => g.services).map((s) => ({ label: s.name, href: `/${s.slug}` })),
