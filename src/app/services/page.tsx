@@ -1,6 +1,6 @@
 import { PageIntro } from '@/components/PageIntro';
 import { PageShell } from '@/components/layout/PageShell';
-import { QuoteSection } from '@/components/lead/QuoteSection';
+import { ComingSoon } from '@/components/services/ComingSoon';
 import { RepairServices } from '@/components/services/RepairServices';
 import { ServiceCard } from '@/components/services/ServiceCard';
 import { SERVICE_GROUPS } from '@/data/services';
@@ -33,7 +33,7 @@ export default function ServicesPage() {
         ))}
       </div>
       <RepairServices />
-      <QuoteSection />
+      <ComingSoon />
     </PageShell>
   );
 }
