@@ -1,16 +1,46 @@
 @import "tailwindcss";
 
+/* Brand colours come from the logo: navy lettering and the green sparkle.
+   The teal, cyan and dark slate steps are remapped so every section uses them. */
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-besley), Georgia, serif;
+}
+
+@theme {
+  --color-leaf: #459a2b;
+  --color-leaf-light: #8fd16f;
+  --color-teal-50: #eef3fb;
+  --color-teal-100: #dde7f6;
+  --color-teal-200: #c3d3ec;
+  --color-teal-300: #a9dd8e;
+  --color-teal-400: #8fd16f;
+  --color-teal-500: #459a2b;
+  --color-teal-600: #14407f;
+  --color-teal-700: #0d2f63;
+  --color-teal-800: #0a2550;
+  --color-cyan-600: #459a2b;
+  --color-slate-800: #14305e;
+  --color-slate-900: #0a2550;
+  --color-slate-950: #071b3c;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
   }
 }
 
 :root {
-  --primary: #0d9488;
-  --primary-hover: #0f766e;
-  --accent: #06b6d4;
+  --primary: #14407f;
+  --primary-hover: #0d2f63;
+  --accent: #459a2b;
   --whatsapp-green: #25d366;
   --whatsapp-dark: #128c7e;
   --dark-slate: #0f172a;
@@ -116,10 +146,23 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0d9488;
+  background: #14407f;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0f766e;
+  background: #0d2f63;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

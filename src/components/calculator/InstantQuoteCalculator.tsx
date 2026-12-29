@@ -13,7 +13,7 @@ interface QuoteItem {
 }
 
 const INITIAL_ITEMS: QuoteItem[] = [
-  { id: 'sofa', name: 'Sofa Cleaning', unit: 'Seat', pricePerUnit: 300, quantity: 5 },
+  { id: 'sofa', name: 'Sofa Cleaning', unit: 'Seat', pricePerUnit: 350, quantity: 5 },
   { id: 'sofa-cum', name: 'Sofa Cum Bed', unit: 'Item', pricePerUnit: 1400, quantity: 0 },
   { id: 'dewan', name: 'Dewan / Diwan', unit: 'Item', pricePerUnit: 1000, quantity: 0 },
   { id: 'cushion', name: 'Cushion Cleaning', unit: 'Cushion', pricePerUnit: 50, quantity: 0 },
@@ -26,7 +26,7 @@ const INITIAL_ITEMS: QuoteItem[] = [
   { id: 'mattress-single', name: 'Mattress / Bed (Single)', unit: 'Bed', pricePerUnit: 1500, quantity: 0 },
   { id: 'mattress-double', name: 'Mattress / Bed (Double)', unit: 'Bed', pricePerUnit: 2000, quantity: 0 },
   { id: 'mattress-king', name: 'Mattress / Bed (King)', unit: 'Bed', pricePerUnit: 2500, quantity: 0 },
-  { id: 'carpet', name: 'Carpet Wash', unit: 'sq ft', pricePerUnit: 20, quantity: 0 },
+  { id: 'carpet', name: 'Carpet Wash', unit: 'sq ft', pricePerUnit: 25, quantity: 0 },
   { id: 'rug', name: 'Rug Wash', unit: 'sq ft', pricePerUnit: 25, quantity: 0 },
   { id: 'car-seat', name: 'Car Seat Cleaning', unit: 'Seat', pricePerUnit: 600, quantity: 0 },
   { id: 'car-detailing-sedan', name: 'Car Detailing (Sedan / Hatchback)', unit: 'Car', pricePerUnit: 5000, quantity: 0 },
@@ -87,9 +87,6 @@ export const InstantQuoteCalculator: React.FC = () => {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30 text-xs font-bold uppercase tracking-wider">
-            <Calculator className="w-3.5 h-3.5" /> Instant Price Estimator
-          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
             Calculate Your Customized Service Cost
           </h2>

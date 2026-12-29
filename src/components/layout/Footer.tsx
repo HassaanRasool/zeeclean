@@ -52,7 +52,7 @@ export const Footer: React.FC = () => {
           {/* Quick Links to Services */}
           <div>
             <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-teal-500 pl-2">
-              Our 11 Services
+              Our services
             </h4>
             <ul className="space-y-2 text-xs">
               {SERVICES.map((s) => (

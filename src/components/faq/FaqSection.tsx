@@ -17,9 +17,6 @@ export const FaqSection: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         
         <div className="text-center space-y-4 mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">
-            <HelpCircle className="w-3.5 h-3.5" /> Frequently Asked Questions
-          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
             Got Questions? We Have Answers.
           </h2>

@@ -3,7 +3,7 @@ export const SITE_URL = "https://www.zeeservices.org";
 export const COMPANY_CONFIG = {
   name: "Zee Cleaning Services",
   shortName: "Zee Services",
-  logo: "/image.png",
+  logo: "/logo.png",
   tagline: "Sparkling Clean Homes & Businesses with Eco-Friendly Care",
   phone: "+92 327 1770370",
   displayPhone: "+92 327 1770370",

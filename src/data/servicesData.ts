@@ -12,8 +12,7 @@ export interface ServiceItem {
   features: string[];
   process: { title: string; desc: string }[];
   inclusions: string[];
-  beforeImage: string;
-  afterImage: string;
+  image: string;
   whatsappMessage: string;
 }
 
@@ -34,7 +33,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription: 'Deep shampooing, stain extraction, & germ-free sanitization for fabric and leather sofas.',
     fullDescription: 'Our professional sofa cleaning service revives your living room furniture. Using high-powered hot water extraction and bio-degradable eco-friendly shampoos, we penetrate deep into fibers to remove dust mites, sweat stains, pet dander, and odors without damaging delicacy or fading fabric colors.',
     iconName: 'Sofa',
-    startingPrice: 'Rs. 300 / seat',
+    startingPrice: 'Rs. 350 / seat',
     estimatedTime: '1.5 - 2 Hours',
     popular: true,
     features: [
@@ -55,8 +54,7 @@ export const SERVICES: ServiceItem[] = [
       'Pillow & throw cushion steam refresh',
       'Deodorizing fragrance treatment'
     ],
-    beforeImage: '/products/sofa_before.jpg',
-    afterImage: '/products/sofa_after.jpg',
+    image: '/products/sofa_before.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I am interested in Sofa Cleaning Service. Please share details and availability.'
   },
   {
@@ -86,8 +84,7 @@ export const SERVICES: ServiceItem[] = [
       'Wheels & base frame dust removal',
       'Fabric protection spray'
     ],
-    beforeImage: '/products/chair_before.jpg',
-    afterImage: '/products/chair_after.jpg',
+    image: '/products/chair_before.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I need Chair Cleaning service. Please provide a quote.'
   },
   {
@@ -98,7 +95,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription: 'Deep steam washing, dust-mite extraction, & spot treatment for rug and wall-to-wall carpets.',
     fullDescription: 'Restore the plush feel, vibrant color, and hygienic purity of your rugs and carpets. Our heavy-duty rotary scrubbers and steam injection units remove deeply embedded mud, pet accidents, wine spills, and microscopic allergens.',
     iconName: 'Layers',
-    startingPrice: 'Rs. 20 / sq ft',
+    startingPrice: 'Rs. 25 / sq ft',
     estimatedTime: '2 - 3 Hours',
     popular: true,
     features: [
@@ -119,8 +116,7 @@ export const SERVICES: ServiceItem[] = [
       'Fringe detailing',
       'Fungal & mold preventative treatment'
     ],
-    beforeImage: '/products/carpet_before.jpg',
-    afterImage: '/products/carpet_after.jpg',
+    image: '/products/carpet_before.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I want to get a quote for Carpet Cleaning.'
   },
   {
@@ -150,8 +146,7 @@ export const SERVICES: ServiceItem[] = [
       'Deodorizing botanical mist',
       'Crease smoothing'
     ],
-    beforeImage: '/products/curtain_before.jpg',
-    afterImage: '/products/curtain_after.jpg',
+    image: '/products/curtain_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! Please let me know more about your Curtain Cleaning service.'
   },
   {
@@ -182,8 +177,7 @@ export const SERVICES: ServiceItem[] = [
       'Headboard fabric vacuuming',
       'Aromatherapy calming mist'
     ],
-    beforeImage: '/products/mattress_before.jpg',
-    afterImage: '/products/mattress_after.jpg',
+    image: '/products/mattress_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I would like to book a Bed/Mattress Cleaning session.'
   },
   {
@@ -215,8 +209,7 @@ export const SERVICES: ServiceItem[] = [
       'Outlet pipe Flushing',
       'Water clarity inspection'
     ],
-    beforeImage: '/products/plastic_tank_before.jpg',
-    afterImage: '/products/plastic_tank_after.jpg',
+    image: '/products/plastic_tank_before.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I want to get my Plastic Water Tank cleaned. Please share availability.'
   },
   {
@@ -247,8 +240,7 @@ export const SERVICES: ServiceItem[] = [
       'Stagnant water extraction',
       'Sanitizing certificate option'
     ],
-    beforeImage: '/products/cement_tank_before.jpg',
-    afterImage: '/products/cement_tank_after.jpg',
+    image: '/products/cement_tank_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! Please quote for Cement Water Tank Cleaning service.'
   },
   {
@@ -259,7 +251,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription: 'Top-to-bottom thorough home sanitization including kitchens, washrooms, windows, floors & balconies.',
     fullDescription: 'Transform your living space with our signature full-home deep cleaning service. Perfect for post-renovation, moving in/out, festival prep, or annual deep refresh. We scrub every nook, corner, light fixture, grease-laden stove, and tile grout line.',
     iconName: 'Sparkles',
-    startingPrice: 'Rs. 8,000 (1 Bed Flat)',
+    startingPrice: 'Starts from Rs. 8,000',
     estimatedTime: '4 - 6 Hours',
     popular: true,
     features: [
@@ -280,8 +272,7 @@ export const SERVICES: ServiceItem[] = [
       'Washroom tiles, fixtures & mirrors',
       'Balcony washing & glass panel wipe'
     ],
-    beforeImage: '/products/deep_clean_before.jpg',
-    afterImage: '/products/deep_clean_after.jpg',
+    image: '/products/deep_clean_before.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I am interested in Home Deep Cleaning. Please get in touch.'
   },
   {
@@ -312,8 +303,7 @@ export const SERVICES: ServiceItem[] = [
       'Dashboard & door trim UV dress',
       'Tire shine & rim degrease'
     ],
-    beforeImage: '/products/car_before.jpg',
-    afterImage: '/products/car_after.jpg',
+    image: '/products/car_after.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I need Car Detailing service for my vehicle. Please schedule.'
   },
   {
@@ -343,8 +333,7 @@ export const SERVICES: ServiceItem[] = [
       'Floor strip & machine wax polishing',
       'Restroom high-grade disinfection'
     ],
-    beforeImage: '/products/commercial_before.jpg',
-    afterImage: '/products/commercial_after.jpg',
+    image: '/products/commercial_before.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! We need Commercial Deep Cleaning for our office. Please contact us for a site visit.'
   },
   {
@@ -375,8 +364,7 @@ export const SERVICES: ServiceItem[] = [
       'Before & After power generation check',
       'Rooftop safety compliance'
     ],
-    beforeImage: '/products/solar_before.jpg',
-    afterImage: '/products/solar_after.jpg',
+    image: '/products/solar_before.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! I want to get my Solar Panels cleaned to improve output.'
   }
 ];
@@ -448,36 +436,5 @@ export const FAQS = [
   {
     q: "How do I calculate the estimate or pay for services?",
     a: "You can use our interactive Instant Quote Calculator on this website to select your items. Submit it directly to WhatsApp for a fixed instant estimate. We accept Cash on Delivery and Bank Transfers."
-  }
-];
-
-export const BEFORE_AFTER_ITEMS = [
-  {
-    title: "Sofa Shampoo Extraction",
-    subtitle: "Removing 2 years of deep dirt, spills & oils",
-    before: "/products/sofa_before.jpg",
-    after: "/products/sofa_after.jpg",
-    category: "Sofa Cleaning"
-  },
-  {
-    title: "Overhead Plastic Water Tank",
-    subtitle: "Eliminating toxic algae sludge & mud",
-    before: "/products/plastic_tank_before.jpg",
-    after: "/products/plastic_tank_after.jpg",
-    category: "Tank Cleaning"
-  },
-  {
-    title: "Solar Panel Glass Wash",
-    subtitle: "Restoring maximum solar energy efficiency",
-    before: "/products/solar_before.jpg",
-    after: "/products/solar_after.jpg",
-    category: "Solar Panels"
-  },
-  {
-    title: "Living Room Carpet Restoration",
-    subtitle: "Lifting dust-mites, pet hair & ground grime",
-    before: "/products/carpet_before.jpg",
-    after: "/products/carpet_after.jpg",
-    category: "Carpet Wash"
   }
 ];

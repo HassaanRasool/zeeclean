@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { CheckCircle2, Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { CheckCircle2, MessageCircle, Phone } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
 import { LeadForm } from '@/components/lead/LeadForm';
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `/${service.id}` },
-    openGraph: { title, description, url: `/${service.id}`, images: [{ url: service.afterImage }] },
+    openGraph: { title, description, url: `/${service.id}`, images: [{ url: service.image }] },
   };
 }
 
@@ -46,7 +46,7 @@ export default async function ServicePage({ params }: Props) {
   const others = SERVICES.filter((s) => s.id !== service.id);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-white text-slate-900">
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -60,54 +60,46 @@ export default async function ServicePage({ params }: Props) {
       />
       <Header />
 
-      <main className="flex-1 pt-40 sm:pt-36 pb-20">
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center">
-          <div className="space-y-6">
-            <h1 className="text-4xl sm:text-5xl font-black tracking-tight leading-tight text-balance">
-              {name} in Lahore
-            </h1>
-            <p className="text-lg text-slate-600 leading-relaxed">{service.shortDescription}</p>
-            <div>
-              <p className="text-sm text-slate-500">Price</p>
-              <p className="text-2xl font-extrabold text-teal-700">{service.startingPrice}</p>
-              <p className="text-sm text-slate-500 mt-1">
-                The final price can change with size, material and condition.
-              </p>
+      <main className="flex-1 pb-20">
+        <section className="bg-slate-900 text-white pt-36 sm:pt-44 pb-14 sm:pb-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-20 items-center">
+            <div className="space-y-6">
+              <h1 className="text-[2.6rem] leading-[1.08] sm:text-6xl font-extrabold tracking-tight text-balance">
+                {name} in Lahore
+              </h1>
+              <p className="text-lg text-slate-200 leading-relaxed">{service.shortDescription}</p>
+              <div>
+                <p className="text-3xl font-extrabold text-leaf-light">{service.startingPrice}</p>
+                <p className="text-slate-300 mt-1">The final price can change with size, material and condition.</p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-leaf-light hover:bg-white text-slate-950 font-bold text-lg transition-colors"
+                >
+                  <MessageCircle className="w-5 h-5" /> Book on WhatsApp
+                </a>
+                <a
+                  href={COMPANY_CONFIG.phoneHref}
+                  className="flex items-center justify-center gap-2 px-7 py-4 rounded-full border-2 border-white/40 hover:border-white font-bold text-lg transition-colors"
+                >
+                  <Phone className="w-5 h-5" /> Call now
+                </a>
+              </div>
             </div>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold"
-              >
-                <MessageCircle className="w-5 h-5" /> Book on WhatsApp
-              </a>
-              <a
-                href={COMPANY_CONFIG.phoneHref}
-                className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-slate-300 hover:border-teal-600 text-slate-800 font-bold"
-              >
-                <Phone className="w-5 h-5 text-teal-600" /> Call 0327 1770370
-              </a>
-            </div>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
-              <li className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-teal-600" /> {COMPANY_CONFIG.operatingHours}
-              </li>
-              <li className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-teal-600" /> All areas of Lahore
-              </li>
-            </ul>
+            {/* Photo cut to the house shape in the logo */}
+            <Image
+              src={service.image}
+              alt={`${name} by Zee Services`}
+              width={1200}
+              height={1200}
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              preload
+              className="w-full max-w-md mx-auto aspect-square object-cover [clip-path:polygon(50%_0,100%_30%,100%_100%,0_100%,0_30%)]"
+            />
           </div>
-          <Image
-            src={service.afterImage}
-            alt={`${name} by Zee Services`}
-            width={1200}
-            height={900}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            preload
-            className="w-full aspect-[4/3] object-cover rounded-2xl"
-          />
         </section>
 
         <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-16 grid lg:grid-cols-2 gap-12 items-start">
@@ -117,7 +109,7 @@ export default async function ServicePage({ params }: Props) {
               <ul className="space-y-3">
                 {service.inclusions.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-slate-700">
-                    <CheckCircle2 className="w-5 h-5 mt-0.5 text-teal-600 shrink-0" /> {item}
+                    <CheckCircle2 className="w-5 h-5 mt-0.5 text-leaf shrink-0" /> {item}
                   </li>
                 ))}
               </ul>

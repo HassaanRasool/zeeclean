@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
-import { Phone, Clock, MapPin, Menu, X, Sparkles, MessageCircle, ChevronDown } from 'lucide-react';
+import { Phone, Clock, Menu, X, MessageCircle, ChevronDown } from 'lucide-react';
 import { COMPANY_CONFIG, createWhatsAppLink } from '@/data/companyConfig';
 import { SERVICES } from '@/data/servicesData';
 
@@ -22,7 +22,6 @@ export const Header: React.FC = () => {
   const navLinks = [
     { label: 'Home', href: '/#hero' },
     { label: 'Services', href: '/#services' },
-    { label: 'Before & After', href: '/#before-after' },
     { label: 'Quote Calculator', href: '/#calculator' },
     { label: 'Why Us', href: '/#why-us' },
     { label: 'Reviews', href: '/#reviews' },
@@ -35,43 +34,17 @@ export const Header: React.FC = () => {
 
   return (
     <header className="w-full fixed top-0 left-0 z-50 transition-all duration-300">
-      {/* Top Announcement & Contact Bar */}
-      <div className="bg-slate-900 text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4">
-            <a 
-              href={COMPANY_CONFIG.phoneHref} 
-              className="flex items-center gap-1.5 hover:text-teal-400 transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-teal-400" />
-              <span>{COMPANY_CONFIG.displayPhone}</span>
-            </a>
-            <span className="hidden md:inline text-slate-600">|</span>
-            <div className="hidden md:flex items-center gap-1.5 text-slate-300">
-              <Clock className="w-3.5 h-3.5 text-teal-400" />
-              <span>{COMPANY_CONFIG.operatingHours}</span>
-            </div>
-            <span className="hidden md:inline text-slate-600">|</span>
-            <div className="hidden lg:flex items-center gap-1.5 text-slate-300">
-              <MapPin className="w-3.5 h-3.5 text-teal-400" />
-              <span>Lahore & Surrounding Areas</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-500/20 text-teal-300 border border-teal-500/30">
-              ⚡ 24/7 WhatsApp Quick Response
-            </span>
-            <a
-              href={generalWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
-            >
-              <MessageCircle className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400/20" />
-              <span>Chat Now</span>
-            </a>
-          </div>
+      {/* Contact bar */}
+      <div className="bg-slate-950 text-white text-xs sm:text-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-4 whitespace-nowrap">
+          <a href={COMPANY_CONFIG.phoneHref} className="flex items-center gap-1.5 font-semibold hover:text-leaf-light">
+            <Phone className="w-3.5 h-3.5 text-leaf-light" />
+            {COMPANY_CONFIG.displayPhone}
+          </a>
+          <span className="flex items-center gap-1.5 text-slate-200">
+            <Clock className="w-3.5 h-3.5 text-leaf-light" />
+            Open daily, 9 AM - 10 PM
+          </span>
         </div>
       </div>
 
@@ -79,8 +52,8 @@ export const Header: React.FC = () => {
       <nav 
         className={`w-full transition-all duration-300 ${
           isScrolled 
-            ? 'bg-white/95 backdrop-blur-md shadow-md py-3 border-b border-slate-100' 
-            : 'bg-white/90 backdrop-blur-sm py-4 border-b border-slate-100'
+            ? 'bg-white shadow-md py-2 border-b border-slate-100' 
+            : 'bg-white py-3 border-b border-slate-100'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
@@ -112,7 +85,7 @@ export const Header: React.FC = () => {
                 onMouseEnter={() => setIsServicesDropdownOpen(true)}
                 className="flex items-center gap-1 hover:text-teal-600 py-1"
               >
-                All 11 Services
+                All services
                 <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
               </button>
 
