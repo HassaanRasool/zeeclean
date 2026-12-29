@@ -181,7 +181,9 @@ export const ServiceTabs: React.FC<ServiceTabsProps> = ({ onOpenModal, filterQue
                           {renderServiceIcon(service.iconName)}
                         </div>
                         <div>
-                          <h3 className="font-bold text-lg leading-snug drop-shadow-sm">{service.title}</h3>
+                          <h3 className="font-bold text-lg leading-snug drop-shadow-sm">
+                            <a href={`/${service.id}`} className="hover:underline">{service.title}</a>
+                          </h3>
                           <span className="text-xs text-teal-300 font-medium flex items-center gap-1">
                             <Clock className="w-3 h-3" /> {service.estimatedTime}
                           </span>

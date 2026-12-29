@@ -272,7 +272,7 @@ export const SERVICES: ServiceItem[] = [
       { title: 'Cobweb & Dusting', desc: 'Ceiling fans, light fixtures, vents, and walls cleared.' },
       { title: 'Kitchen & Appliance Deep Clean', desc: 'Degreasing cabinets, countertops, sink, exhaust fan.' },
       { title: 'Bathroom Sanitation', desc: 'Limescale removal, toilet bowl scrub, shower glass polish.' },
-      { title: 'Floor Buffing & Moppin', desc: 'Machine floor scrubbing and anti-bacterial mop finish.' }
+      { title: 'Floor Buffing & Mopping', desc: 'Machine floor scrubbing and anti-bacterial mop finish.' }
     ],
     inclusions: [
       'All bedrooms, living hall, & dining areas',

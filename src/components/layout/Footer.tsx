@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import React from 'react';
 import { COMPANY_CONFIG, createWhatsAppLink } from '@/data/companyConfig';
 import { SERVICES } from '@/data/servicesData';
@@ -15,13 +16,13 @@ export const Footer: React.FC = () => {
 
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <a href="#hero" className="inline-block group">
+            <Link href="/#hero" className="inline-block group">
               <img
                 src={COMPANY_CONFIG.logo}
                 alt={COMPANY_CONFIG.name}
                 className="h-12 w-auto object-contain bg-white rounded-xl p-1.5 shadow-md transition-transform group-hover:scale-105"
               />
-            </a>
+            </Link>
 
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
               Your trusted partner for eco-friendly sofa, carpet, water tank, curtain, mattress, car detailing, commercial deep cleaning, and solar panel sanitation. Fast doorstep arrival across Lahore & surrounding regions.
@@ -39,7 +40,7 @@ export const Footer: React.FC = () => {
               </a>
 
               <a
-                href={`tel:${COMPANY_CONFIG.whatsappNumber}`}
+                href={COMPANY_CONFIG.phoneHref}
                 className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold border border-slate-700 flex items-center gap-2 transition-colors"
               >
                 <Phone className="w-3.5 h-3.5 text-teal-400" />
@@ -56,7 +57,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs">
               {SERVICES.map((s) => (
                 <li key={s.id}>
-                  <a href="#services" className="hover:text-teal-400 transition-colors">
+                  <a href={`/${s.id}`} className="hover:text-teal-400 transition-colors">
                     {s.title}
                   </a>
                 </li>

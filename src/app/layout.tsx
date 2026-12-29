@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
+import { JsonLd } from "@/components/JsonLd";
+import { COMPANY_CONFIG, SITE_URL } from "@/data/companyConfig";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,37 +16,48 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  // Required so relative paths in openGraph work correctly
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://zeecleaningservices.com"
-  ),
-  title: "Zee Cleaning Services | Professional Sofa, Water Tank, Carpet & Deep Cleaning",
-  description: "Premier eco-friendly cleaning services for home & business. Sofa cleaning, chair washing, carpet steam wash, curtain cleaning, bed mattress sanitization, plastic & cement water tank cleaning, car detailing, commercial cleaning & solar panel wash.",
-  keywords: [
-    "Sofa Cleaning Service",
-    "Sofa Cleaning",
-    "Chair Cleaning",
-    "Carpet Cleaning",
-    "Curtain Cleaning",
-    "Bed Mattress Cleaning",
-    "Plastic Water Tank Cleaning",
-    "Cement Water Tank Cleaning",
-    "Deep Cleaning",
-    "Car Detailing",
-    "Commercial Deep Cleaning",
-    "Solar Panel Cleaning",
-    "Zee Cleaning Services"
-  ],
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Cleaning Services in Lahore | Sofa, Carpet & Deep Cleaning | Zee Services",
+    template: "%s | Zee Services",
+  },
+  description:
+    "Doorstep sofa, carpet, mattress, curtain, water tank and deep home cleaning in Lahore. See prices online and book on WhatsApp or by phone: 0327 1770370.",
   openGraph: {
-    title: "Zee Cleaning Services | Premium Doorstep Eco Cleaning",
-    description: "Sofa, Carpet, Water Tank & Solar Panel Cleaning with Instant WhatsApp Booking.",
+    title: "Zee Services | Cleaning Services in Lahore",
+    description: "Sofa, carpet, mattress, water tank and deep home cleaning in Lahore. Book on WhatsApp.",
     type: "website",
-    images: [{ url: "/image.png" }], // Fixed: Root relative path
+    siteName: "Zee Services",
+    images: [{ url: "/image.png" }],
   },
   icons: {
     icon: "/image.png",
     shortcut: "/image.png",
     apple: "/image.png",
+  },
+};
+
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": `${SITE_URL}/#business`,
+  name: COMPANY_CONFIG.shortName,
+  url: SITE_URL,
+  image: `${SITE_URL}${COMPANY_CONFIG.logo}`,
+  telephone: COMPANY_CONFIG.phoneHref.replace("tel:", ""),
+  email: COMPANY_CONFIG.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "House No. 152, C Block, Pak Arab Housing Society, Main Ferozepur Road",
+    addressLocality: "Lahore",
+    addressCountry: "PK",
+  },
+  areaServed: { "@type": "City", name: "Lahore" },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "09:00",
+    closes: "22:00",
   },
 };
 
@@ -57,7 +71,11 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-white text-slate-900">{children}</body>
+      <body className="min-h-full flex flex-col bg-white text-slate-900">
+        <JsonLd data={businessJsonLd} />
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

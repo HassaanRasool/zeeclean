@@ -4,8 +4,8 @@ import React, { useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 import { createWhatsAppLink } from '@/data/companyConfig';
 
-export const FloatingWhatsApp: React.FC = () => {
-  const [showTooltip, setShowTooltip] = useState(true);
+export const FloatingWhatsApp: React.FC<{ showGreeting?: boolean }> = ({ showGreeting = true }) => {
+  const [showTooltip, setShowTooltip] = useState(showGreeting);
 
   const whatsappUrl = createWhatsAppLink(
     "Hi Zee Cleaning Services! I am visiting your website and would like to ask a quick question."
