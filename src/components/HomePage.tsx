@@ -1,11 +1,8 @@
 import { PhotoHero } from '@/components/PhotoHero';
 import { QuickQuote } from '@/components/home/QuickQuote';
-import { ServiceSections } from '@/components/home/ServiceSections';
-import { FaqSection } from '@/components/faq/FaqSection';
+import { ServiceList } from '@/components/home/ServiceList';
 import { PageShell, quoteLink } from '@/components/layout/PageShell';
-import { ComingSoon } from '@/components/services/ComingSoon';
 import { COMPANY_CONFIG } from '@/data/companyConfig';
-import { HOME_FAQS } from '@/data/services';
 
 export const HomePage = () => (
   <PageShell>
@@ -24,8 +21,6 @@ export const HomePage = () => (
       <p>{COMPANY_CONFIG.tagline}.</p>
     </PhotoHero>
     <QuickQuote />
-    <ServiceSections />
-    <ComingSoon />
-    <FaqSection faqs={HOME_FAQS} />
+    <ServiceList />
   </PageShell>
 );

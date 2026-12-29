@@ -449,13 +449,3 @@ export const SERVICE_GROUPS = [...new Set(SERVICES.map((s) => s.group))].map((gr
 
 /** Offered by the business, but without a page until the owner gives the details. */
 export const REPAIR_SERVICES = ['Pest control', 'Bed bugs treatment', 'Electrician', 'Plumbing', 'Painting'];
-
-export const HOME_FAQS = [
-  { q: 'Which areas do you cover?', a: 'We work across Lahore. Send us your area on WhatsApp and we will confirm a time for you.' },
-  {
-    q: 'How much will it cost?',
-    a: `Sofa cleaning is Rs. 350 per seat, carpet cleaning is Rs. 25 per sq ft, and full home deep cleaning starts from Rs. 8,000. ${PRICE_NOTE}`,
-  },
-  { q: 'How do I book?', a: 'Send the service you need, your area and a few photos on WhatsApp, or call 0327 1770370.' },
-  { q: 'What are your working hours?', a: 'We are open every day from 9 AM to 10 PM.' },
-];
