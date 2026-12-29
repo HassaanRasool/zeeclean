@@ -1,157 +1,40 @@
 @import "tailwindcss";
 
-/* Brand colours come from the logo: navy lettering and the green sparkle.
-   The teal, cyan and dark slate steps are remapped so every section uses them. */
 @theme inline {
-  --font-sans: var(--font-figtree), system-ui, sans-serif;
-  --font-display: var(--font-besley), Georgia, serif;
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), Impact, sans-serif;
 }
 
+/* Dark ground, one yellow accent taken from the gloves in the hero photo. */
 @theme {
-  --color-leaf: #459a2b;
-  --color-leaf-light: #8fd16f;
-  --color-teal-50: #eef3fb;
-  --color-teal-100: #dde7f6;
-  --color-teal-200: #c3d3ec;
-  --color-teal-300: #a9dd8e;
-  --color-teal-400: #8fd16f;
-  --color-teal-500: #459a2b;
-  --color-teal-600: #14407f;
-  --color-teal-700: #0d2f63;
-  --color-teal-800: #0a2550;
-  --color-cyan-600: #459a2b;
-  --color-slate-800: #14305e;
-  --color-slate-900: #0a2550;
-  --color-slate-950: #071b3c;
+  --color-ink: #111413;
+  --color-panel: #1b201e;
+  --color-line: #343c38;
+  --color-mist: #c9d1cd;
+  --color-sun: #ffc91f;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
     font-family: var(--font-sans);
   }
 
   h1,
   h2 {
     font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.92;
+    text-transform: uppercase;
+    text-wrap: balance;
   }
-}
 
-:root {
-  --primary: #14407f;
-  --primary-hover: #0d2f63;
-  --accent: #459a2b;
-  --whatsapp-green: #25d366;
-  --whatsapp-dark: #128c7e;
-  --dark-slate: #0f172a;
-}
-
-/* Custom CSS Animations */
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 3px;
   }
-  50% {
-    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
-  }
-}
-
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-@keyframes tabActiveSlide {
-  from {
-    opacity: 0;
-    transform: scaleX(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 2.5s infinite;
-}
-
-.animate-float {
-  animation: floatSlow 4s ease-in-out infinite;
-}
-
-.animate-tab-slide {
-  animation: tabActiveSlide 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-/* Glassmorphism Classes */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-}
-
-.glass-panel-dark {
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(13, 148, 136, 0.15);
-  transition: all 0.3s ease;
-}
-
-.glass-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 30px -10px rgba(13, 148, 136, 0.15);
-  border-color: rgba(13, 148, 136, 0.35);
-}
-
-/* Before & After Image Slider Handle */
-.slider-handle-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: white;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #14407f;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #0d2f63;
 }
 
 @media (prefers-reduced-motion: reduce) {

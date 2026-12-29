@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Calculator, Plus, Minus, MessageCircle, Sparkles, CheckCircle2, RefreshCw, Info } from 'lucide-react';
+import { Calculator, Plus, Minus, MessageCircle, Sparkles, RefreshCw, Info } from 'lucide-react';
 import { createWhatsAppLink } from '@/data/companyConfig';
 
 interface QuoteItem {
@@ -78,24 +78,21 @@ export const InstantQuoteCalculator: React.FC = () => {
   const whatsappUrl = createWhatsAppLink(generateWhatsAppMessage());
 
   return (
-    <section id="calculator" className="py-20 bg-slate-900 text-white relative overflow-hidden">
-      {/* Background accents */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-teal-600/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl" />
+    <section id="calculator" className="py-20 bg-ink text-white relative overflow-hidden">
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-            Calculate Your Customized Service Cost
+        <div className="max-w-3xl space-y-4 mb-10">
+          <h2 className="text-5xl sm:text-7xl">
+            Work out your price
           </h2>
-          <p className="text-slate-300 text-sm">
-            Select your items below to get a transparent price quote. Multi-service bundles unlock an automatic <strong className="text-emerald-400">10% OFF discount</strong>!
+          <p className="text-mist text-sm">
+            Select your items below to get a transparent price quote. Multi-service bundles unlock an automatic <strong className="text-sun">10% OFF discount</strong>!
           </p>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium max-w-2xl mx-auto text-center mt-2">
-            <Info className="w-4 h-4 shrink-0 text-amber-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-panel text-mist text-sm font-medium">
+            <Info className="w-4 h-4 shrink-0 text-sun" />
             <span>Note: Prices may vary slightly depending on product variety, fabric type, size, or special custom items.</span>
           </div>
         </div>
@@ -104,12 +101,12 @@ export const InstantQuoteCalculator: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Column: Item Selectors */}
-          <div className="lg:col-span-7 bg-slate-800/80 rounded-3xl p-6 border border-slate-700 backdrop-blur-md shadow-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-700 pb-3">
-              <h3 className="font-bold text-base text-slate-200">Select Items & Quantities</h3>
+          <div className="lg:col-span-7 bg-panel p-6 border border-line backdrop-blur-md space-y-4">
+            <div className="flex items-center justify-between border-b border-line pb-3">
+              <h3 className="font-bold text-base text-white">Select Items & Quantities</h3>
               <button
                 onClick={() => setItems(INITIAL_ITEMS)}
-                className="text-xs text-slate-400 hover:text-teal-400 flex items-center gap-1 transition-colors"
+                className="text-sm text-mist hover:text-sun flex items-center gap-1 transition-colors"
               >
                 <RefreshCw className="w-3 h-3" /> Reset
               </button>
@@ -119,34 +116,34 @@ export const InstantQuoteCalculator: React.FC = () => {
               {items.map((item) => (
                 <div
                   key={item.id}
-                  className={`p-3.5 rounded-2xl border transition-all flex items-center justify-between ${
+                  className={`p-3.5 border transition-all flex items-center justify-between ${
                     item.quantity > 0
-                      ? 'bg-slate-700/80 border-teal-500/60 shadow-md'
-                      : 'bg-slate-800/50 border-slate-700/60 hover:border-slate-600'
+                      ? 'bg-ink border-sun'
+                      : 'bg-ink border-line hover:border-mist'
                   }`}
                 >
                   <div className="space-y-0.5">
-                    <p className="text-xs font-bold text-slate-100">{item.name}</p>
-                    <p className="text-[11px] text-teal-400 font-semibold">
+                    <p className="text-sm font-bold text-white">{item.name}</p>
+                    <p className="text-sm text-sun font-semibold">
                       Rs. {item.pricePerUnit} / {item.unit}
                     </p>
                   </div>
 
                   {/* Quantity Stepper */}
-                  <div className="flex items-center gap-2 bg-slate-900 px-2 py-1 rounded-xl border border-slate-700">
+                  <div className="flex items-center gap-2 bg-ink px-2 py-1 border border-line">
                     <button
                       onClick={() => updateQuantity(item.id, -1)}
-                      className="p-1 hover:bg-slate-700 rounded-lg text-slate-300 hover:text-white transition-colors"
+                      className="p-1 hover:bg-line text-mist hover:text-white transition-colors"
                       disabled={item.quantity === 0}
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
-                    <span className="w-6 text-center text-xs font-extrabold text-white">
+                    <span className="w-6 text-center text-sm font-extrabold text-white">
                       {item.quantity}
                     </span>
                     <button
                       onClick={() => updateQuantity(item.id, 1)}
-                      className="p-1 hover:bg-slate-700 rounded-lg text-slate-300 hover:text-white transition-colors"
+                      className="p-1 hover:bg-line text-mist hover:text-white transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -157,24 +154,24 @@ export const InstantQuoteCalculator: React.FC = () => {
           </div>
 
           {/* Right Column: Order Summary & WhatsApp CTA */}
-          <div className="lg:col-span-5 bg-gradient-to-b from-slate-800 to-slate-900 rounded-3xl p-6 border border-teal-500/30 shadow-2xl space-y-6">
+          <div className="lg:col-span-5 bg-panel p-6 border border-line space-y-6">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <h3 className="font-bold text-lg text-white">Estimate Summary</h3>
-                <span className="text-xs bg-teal-500/20 text-teal-300 px-2.5 py-0.5 rounded-full font-semibold border border-teal-500/30">
+                <span className="text-sm bg-ink text-sun px-2.5 py-0.5 rounded-full font-semibold border border-line">
                   {selectedItems.length} Selected
                 </span>
               </div>
-              <p className="text-xs text-slate-400">Fixed rate pricing with zero hidden fees.</p>
+              <p className="text-sm text-mist">Fixed rate pricing with zero hidden fees.</p>
             </div>
 
             {/* Itemized List */}
-            <div className="space-y-2 border-t border-b border-slate-700/80 py-4 max-h-48 overflow-y-auto">
+            <div className="space-y-2 border-t border-b border-line py-4 max-h-48 overflow-y-auto">
               {selectedItems.length === 0 ? (
-                <p className="text-xs text-slate-500 text-center py-4">No items selected yet. Tap + to add services.</p>
+                <p className="text-sm text-mist text-center py-4">No items selected yet. Tap + to add services.</p>
               ) : (
                 selectedItems.map((item) => (
-                  <div key={item.id} className="flex justify-between text-xs text-slate-300">
+                  <div key={item.id} className="flex justify-between text-sm text-mist">
                     <span>{item.name} ({item.quantity} {item.unit})</span>
                     <span className="font-semibold text-white">
                       Rs. {(item.pricePerUnit * item.quantity).toLocaleString()}
@@ -186,23 +183,23 @@ export const InstantQuoteCalculator: React.FC = () => {
 
             {/* Calculations */}
             <div className="space-y-2 text-sm">
-              <div className="flex justify-between text-slate-400">
+              <div className="flex justify-between text-mist">
                 <span>Subtotal</span>
                 <span>Rs. {subtotal.toLocaleString()}</span>
               </div>
 
               {hasBundleDiscount && (
-                <div className="flex justify-between text-emerald-400 font-semibold bg-emerald-950/40 p-2 rounded-xl border border-emerald-500/30">
-                  <span className="flex items-center gap-1 text-xs">
+                <div className="flex justify-between text-sun font-semibold bg-ink p-2 border border-line">
+                  <span className="flex items-center gap-1 text-sm">
                     <Sparkles className="w-3.5 h-3.5" /> 10% Bundle Discount
                   </span>
                   <span>-Rs. {discountAmount.toLocaleString()}</span>
                 </div>
               )}
 
-              <div className="flex justify-between text-lg font-extrabold text-white pt-2 border-t border-slate-700">
+              <div className="flex justify-between text-lg font-extrabold text-white pt-2 border-t border-line">
                 <span>Estimated Total</span>
-                <span className="text-teal-400">Rs. {grandTotal.toLocaleString()}</span>
+                <span className="text-sun">Rs. {grandTotal.toLocaleString()}</span>
               </div>
             </div>
 
@@ -212,16 +209,12 @@ export const InstantQuoteCalculator: React.FC = () => {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-xl shadow-emerald-600/30 transition-all flex items-center justify-center gap-2 group"
+                className="w-full py-4 bg-sun hover:bg-white text-ink font-bold text-sm transition-all flex items-center justify-center gap-2 group"
               >
-                <MessageCircle className="w-5 h-5 fill-white" />
+                <MessageCircle className="w-5 h-5 " />
                 <span>Send Estimate to WhatsApp</span>
               </a>
 
-              <div className="flex items-center justify-center gap-2 text-[11px] text-slate-400 text-center">
-                <CheckCircle2 className="w-3.5 h-3.5 text-teal-400" />
-                <span>Instant booking confirmation within 5 minutes</span>
-              </div>
             </div>
 
           </div>

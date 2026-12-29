@@ -7,7 +7,7 @@ import { SERVICES } from '@/data/servicesData';
 import { trackLead } from '@/lib/tracking';
 
 const FIELD =
-  'w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-base text-slate-900 focus:outline-none focus:border-teal-600';
+  'w-full h-13 px-4 border-2 border-ink bg-white text-lg text-ink';
 
 export const LeadForm: React.FC<{ serviceId: string }> = ({ serviceId }) => {
   const [sentUrl, setSentUrl] = useState<string | null>(null);
@@ -27,16 +27,16 @@ export const LeadForm: React.FC<{ serviceId: string }> = ({ serviceId }) => {
 
   if (sentUrl) {
     return (
-      <div role="status" className="space-y-4 text-center">
-        <h2 className="text-2xl font-extrabold text-slate-900">One last step</h2>
-        <p className="text-slate-600">
+      <div role="status" className="space-y-5">
+        <h2 className="text-5xl sm:text-6xl">One last step</h2>
+        <p className="text-lg">
           Press Send in WhatsApp so we receive your request. If WhatsApp did not open, use the button below.
         </p>
         <a
           href={sentUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-sun hover:bg-ink hover:text-white text-ink font-display text-2xl font-bold uppercase"
         >
           <MessageCircle className="w-5 h-5" /> Open WhatsApp
         </a>
@@ -45,13 +45,13 @@ export const LeadForm: React.FC<{ serviceId: string }> = ({ serviceId }) => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <h2 className="text-2xl font-extrabold text-slate-900">Request a booking</h2>
-      <label className="block space-y-1.5 text-sm font-semibold text-slate-700">
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <h2 className="text-5xl sm:text-6xl">Request a booking</h2>
+      <label className="block space-y-1.5 text-lg font-bold">
         <span>Your name</span>
         <input name="name" required autoComplete="name" className={FIELD} />
       </label>
-      <label className="block space-y-1.5 text-sm font-semibold text-slate-700">
+      <label className="block space-y-1.5 text-lg font-bold">
         <span>Phone number</span>
         <input
           name="phone"
@@ -64,7 +64,7 @@ export const LeadForm: React.FC<{ serviceId: string }> = ({ serviceId }) => {
           className={FIELD}
         />
       </label>
-      <label className="block space-y-1.5 text-sm font-semibold text-slate-700">
+      <label className="block space-y-1.5 text-lg font-bold">
         <span>Service</span>
         <select
           name="service"
@@ -76,13 +76,13 @@ export const LeadForm: React.FC<{ serviceId: string }> = ({ serviceId }) => {
           ))}
         </select>
       </label>
-      <label className="block space-y-1.5 text-sm font-semibold text-slate-700">
+      <label className="block space-y-1.5 text-lg font-bold">
         <span>Your area in Lahore</span>
         <input name="area" required placeholder="e.g. Johar Town" className={FIELD} />
       </label>
       <button
         type="submit"
-        className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold"
+        className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-sun hover:bg-ink hover:text-white text-ink font-display text-2xl font-bold uppercase"
       >
         <MessageCircle className="w-5 h-5" /> Continue on WhatsApp
       </button>

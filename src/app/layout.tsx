@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { Besley, Figtree } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
 import { COMPANY_CONFIG, SITE_URL } from "@/data/companyConfig";
 import "./globals.css";
 
-const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
-
-// Clarendon-style serif, close to the lettering in the logo
-const besley = Besley({ variable: "--font-besley", subsets: ["latin"], weight: ["700", "800"] });
+const barlow = Barlow({ variable: "--font-barlow", subsets: ["latin"], weight: ["500", "600", "700"] });
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
+  subsets: ["latin"],
+  weight: ["700", "800"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -64,9 +66,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${figtree.variable} ${besley.variable} h-full antialiased scroll-smooth`}
+      className={`${barlow.variable} ${barlowCondensed.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-white text-slate-900">
+      <body className="min-h-full flex flex-col bg-ink text-white font-medium">
         <JsonLd data={businessJsonLd} />
         {children}
         <Analytics />

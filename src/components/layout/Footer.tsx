@@ -1,119 +1,40 @@
-'use client';
+import { COMPANY_CONFIG } from '@/data/companyConfig';
+import { SERVICES, shortName } from '@/data/servicesData';
 
-import Link from 'next/link';
-import React from 'react';
-import { COMPANY_CONFIG, createWhatsAppLink } from '@/data/companyConfig';
-import { SERVICES } from '@/data/servicesData';
-import { Phone, Mail, MapPin, Clock, Sparkles, MessageCircle, Heart } from 'lucide-react';
-
-export const Footer: React.FC = () => {
-  return (
-    <footer className="bg-slate-950 text-slate-300 pt-16 pb-8 border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-
-        {/* Main Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-
-          {/* Brand Info */}
-          <div className="lg:col-span-2 space-y-4">
-            <Link href="/#hero" className="inline-block group">
-              <img
-                src={COMPANY_CONFIG.logo}
-                alt={COMPANY_CONFIG.name}
-                className="h-12 w-auto object-contain bg-white rounded-xl p-1.5 shadow-md transition-transform group-hover:scale-105"
-              />
-            </Link>
-
-            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Your trusted partner for eco-friendly sofa, carpet, water tank, curtain, mattress, car detailing, commercial deep cleaning, and solar panel sanitation. Fast doorstep arrival across Lahore & surrounding regions.
-            </p>
-
-            <div className="flex items-center gap-3 pt-2">
-              <a
-                href={createWhatsAppLink("Hi Zee Cleaning Services! I am reaching out from your website.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-2 transition-colors"
-              >
-                <MessageCircle className="w-4 h-4 fill-white" />
-                <span>WhatsApp Us</span>
-              </a>
-
-              <a
-                href={COMPANY_CONFIG.phoneHref}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold border border-slate-700 flex items-center gap-2 transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-teal-400" />
-                <span>Call Directly</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Quick Links to Services */}
-          <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-teal-500 pl-2">
-              Our services
-            </h4>
-            <ul className="space-y-2 text-xs">
-              {SERVICES.map((s) => (
-                <li key={s.id}>
-                  <a href={`/${s.id}`} className="hover:text-teal-400 transition-colors">
-                    {s.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Coverage Areas */}
-          <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-teal-500 pl-2">
-              Coverage Areas
-            </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
-              <li>• Lahore</li>
-              <li>• <strong>Other areas:</strong> Available on project basis (depends on work type and scale)</li>
-            </ul>
-          </div>
-
-          {/* Contact Details */}
-          <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-teal-500 pl-2">
-              Contact Info
-            </h4>
-            <div className="space-y-3 text-xs text-slate-400">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
-                <span>{COMPANY_CONFIG.address}</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-teal-400 shrink-0" />
-                <span>{COMPANY_CONFIG.displayPhone}</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-teal-400 shrink-0" />
-                <span>{COMPANY_CONFIG.email}</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-teal-400 shrink-0" />
-                <span>{COMPANY_CONFIG.operatingHours}</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        {/* Bottom Copyright */}
-        <div className="pt-8 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© {new Date().getFullYear()} {COMPANY_CONFIG.name}. All Rights Reserved.</p>
-          <p className="flex items-center gap-1 justify-center">
-            <span>Crafted with</span>
-            <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
-            <span>for a Squeaky Clean Community</span>
+export const Footer = () => (
+  <footer className="bg-panel pt-14 pb-28 lg:pb-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1fr_1.4fr] gap-12">
+      <div className="space-y-5">
+        <img src={COMPANY_CONFIG.logo} alt="Zee Services" className="h-16 w-auto bg-white rounded-lg px-3 py-2" />
+        <address className="not-italic text-lg text-mist space-y-1">
+          <p>
+            <a href={COMPANY_CONFIG.phoneHref} className="text-2xl font-bold text-white hover:text-sun">
+              {COMPANY_CONFIG.displayPhone}
+            </a>
           </p>
-        </div>
-
+          <p>
+            <a href={`mailto:${COMPANY_CONFIG.email}`} className="hover:text-white">
+              {COMPANY_CONFIG.email}
+            </a>
+          </p>
+          <p>{COMPANY_CONFIG.operatingHours}</p>
+          <p className="max-w-sm">{COMPANY_CONFIG.address}</p>
+        </address>
       </div>
-    </footer>
-  );
-};
+      <nav aria-label="All services">
+        <ul className="grid sm:grid-cols-2 gap-x-8">
+          {SERVICES.map((s) => (
+            <li key={s.id} className="border-t border-line">
+              <a href={`/${s.id}`} className="block py-3 text-lg font-semibold hover:text-sun">
+                {shortName(s)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p className="text-mist">
+        © {new Date().getFullYear()} {COMPANY_CONFIG.shortName}, Lahore
+      </p>
+    </div>
+  </footer>
+);

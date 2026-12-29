@@ -1,11 +1,7 @@
 export interface ServiceItem {
   id: string;
   title: string;
-  category: 'upholstery' | 'tank' | 'deep-clean' | 'specialized';
-  categoryLabel: string;
   shortDescription: string;
-  fullDescription: string;
-  iconName: string;
   startingPrice: string;
   estimatedTime: string;
   popular?: boolean;
@@ -16,23 +12,11 @@ export interface ServiceItem {
   whatsappMessage: string;
 }
 
-export const CATEGORIES = [
-  { id: 'all', label: 'All Services' },
-  { id: 'upholstery', label: 'Upholstery & Furniture' },
-  { id: 'tank', label: 'Water Tank Sanitation' },
-  { id: 'deep-clean', label: 'Deep Home & Office' },
-  { id: 'specialized', label: 'Outdoor & Detailing' },
-];
-
 export const SERVICES: ServiceItem[] = [
   {
     id: 'sofa-cleaning',
     title: 'Sofa Cleaning Service',
-    category: 'upholstery',
-    categoryLabel: 'Upholstery & Furniture',
     shortDescription: 'Deep shampooing, stain extraction, & germ-free sanitization for fabric and leather sofas.',
-    fullDescription: 'Our professional sofa cleaning service revives your living room furniture. Using high-powered hot water extraction and bio-degradable eco-friendly shampoos, we penetrate deep into fibers to remove dust mites, sweat stains, pet dander, and odors without damaging delicacy or fading fabric colors.',
-    iconName: 'Sofa',
     startingPrice: 'Rs. 350 / seat',
     estimatedTime: '1.5 - 2 Hours',
     popular: true,
@@ -60,12 +44,8 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'chair-cleaning',
     title: 'Chair Cleaning',
-    category: 'upholstery',
-    categoryLabel: 'Upholstery & Furniture',
     shortDescription: 'Complete shampoo treatment for dining, office, ergonomic & recliner chairs.',
-    fullDescription: 'Keep your home dining sets and corporate office chairs spotless and germ-free. We remove accumulated grime, food spills, ink stains, and sweat buildup from fabric, mesh, and leather seating using micro-foam technology.',
-    iconName: 'Armchair',
-    startingPrice: 'Starting From Rs. 250 / chair',
+    startingPrice: 'Starts from Rs. 250 / chair',
     estimatedTime: '1 Hour',
     features: [
       'Office & Home Dining Chair Specialty',
@@ -90,11 +70,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'carpet-cleaning',
     title: 'Carpet Cleaning',
-    category: 'upholstery',
-    categoryLabel: 'Upholstery & Furniture',
     shortDescription: 'Deep steam washing, dust-mite extraction, & spot treatment for rug and wall-to-wall carpets.',
-    fullDescription: 'Restore the plush feel, vibrant color, and hygienic purity of your rugs and carpets. Our heavy-duty rotary scrubbers and steam injection units remove deeply embedded mud, pet accidents, wine spills, and microscopic allergens.',
-    iconName: 'Layers',
     startingPrice: 'Rs. 25 / sq ft',
     estimatedTime: '2 - 3 Hours',
     popular: true,
@@ -122,11 +98,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'curtain-cleaning',
     title: 'Curtain Cleaning',
-    category: 'upholstery',
-    categoryLabel: 'Upholstery & Furniture',
     shortDescription: 'On-site steam cleaning & dry-wash for heavy drapes, sheer curtains, & blinds.',
-    fullDescription: 'No need to unmount heavy rods or drapes! We offer convenient on-hanging curtain steam cleaning that removes airborne dust, smoke smell, pollen, and cobwebs, leaving your drapes crisp and wrinkle-free.',
-    iconName: 'Blinds',
     startingPrice: 'Rs. 900 / curtain',
     estimatedTime: '1 - 2 Hours',
     features: [
@@ -152,11 +124,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'mattress-cleaning',
     title: 'Bed / Mattress Cleaning',
-    category: 'upholstery',
-    categoryLabel: 'Upholstery & Furniture',
     shortDescription: 'Deep sanitization, bed bug extraction, & stain removal for king, queen, & single mattresses.',
-    fullDescription: 'Sleep peacefully on a hygienic, sanitized mattress. We spend one-third of our lives in bed, accumulating dead skin cells, sweat, and dust mites. Our deep UV-C germicidal light and extraction process sanitizes your bed thoroughly.',
-    iconName: 'Bed',
     startingPrice: 'Rs. 1,500 (Single)',
     estimatedTime: '1 - 1.5 Hours',
     popular: true,
@@ -183,11 +151,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'plastic-water-tank-cleaning',
     title: 'Plastic Water Tank Cleaning',
-    category: 'tank',
-    categoryLabel: 'Water Tank Sanitation',
     shortDescription: 'Mechanical sludge extraction, high-pressure washing & chlorine disinfection for overhead plastic tanks.',
-    fullDescription: 'Clean water is vital for your family’s health. Overhead plastic tanks accumulate algae, silt, sludge, and toxic bacteria over time. We drain, scrub, pressure-wash, and chemically sterilize your plastic water storage tanks.',
-    iconName: 'Droplets',
     startingPrice: 'Rs. 2,000 / tank',
     estimatedTime: '1.5 Hours',
     popular: true,
@@ -215,11 +179,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'cement-water-tank-cleaning',
     title: 'Cement Water Tank Cleaning',
-    category: 'tank',
-    categoryLabel: 'Water Tank Sanitation',
     shortDescription: 'Heavy-duty sludge extraction, pressure jetting & anti-bacterial coating for underground cement tanks.',
-    fullDescription: 'Underground cement RCC water reservoirs require specialized heavy-duty cleaning due to deep mud buildup, fungal spores, and seepage sediment. Our trained technicians enter with safety equipment to scour, jet, and sanitize cement tanks.',
-    iconName: 'Container',
     startingPrice: 'Rs. 3,500 / tank',
     estimatedTime: '2 - 3 Hours',
     features: [
@@ -240,17 +200,13 @@ export const SERVICES: ServiceItem[] = [
       'Stagnant water extraction',
       'Sanitizing certificate option'
     ],
-    image: '/products/cement_tank_after.jpg',
+    image: '/products/plastic_tank_before.jpg',
     whatsappMessage: 'Hi Zee Cleaning Services! Please quote for Cement Water Tank Cleaning service.'
   },
   {
     id: 'deep-cleaning',
     title: 'Deep Cleaning (Home / Apartment)',
-    category: 'deep-clean',
-    categoryLabel: 'Deep Home & Office',
     shortDescription: 'Top-to-bottom thorough home sanitization including kitchens, washrooms, windows, floors & balconies.',
-    fullDescription: 'Transform your living space with our signature full-home deep cleaning service. Perfect for post-renovation, moving in/out, festival prep, or annual deep refresh. We scrub every nook, corner, light fixture, grease-laden stove, and tile grout line.',
-    iconName: 'Sparkles',
     startingPrice: 'Starts from Rs. 8,000',
     estimatedTime: '4 - 6 Hours',
     popular: true,
@@ -278,12 +234,8 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'car-detailing',
     title: 'Car Detailing (Interior & Exterior)',
-    category: 'specialized',
-    categoryLabel: 'Outdoor & Detailing',
     shortDescription: 'Doorstep interior foam wash, seat extraction, engine bay detailing & paint gloss restore.',
-    fullDescription: 'Give your car that showroom shine right at your doorstep! Our mobile car detailing crew brings specialized foam washers, steam guns, seat extraction tools, and leather conditioners to rejuvenate your sedan, SUV, or luxury car.',
-    iconName: 'Car',
-    startingPrice: 'Starts from Rs. 5,000 (Varies by vehicle type or Size)',
+    startingPrice: 'Starts from Rs. 5,000',
     estimatedTime: '2 - 3 Hours',
     features: [
       'Doorstep Mobile Service',
@@ -309,11 +261,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'commercial-deep-cleaning',
     title: 'Commercial Deep Cleaning',
-    category: 'deep-clean',
-    categoryLabel: 'Deep Home & Office',
     shortDescription: 'Customized deep cleaning for offices, corporate buildings, restaurants, schools & warehouses.',
-    fullDescription: 'Maintain a pristine, hygienic, and productive workplace for your employees and clients. We handle large scale commercial deep cleaning, high-traffic floor buffing, workstation sanitization, pantry cleaning, and glass facade maintenance.',
-    iconName: 'Building2',
     startingPrice: 'Custom Quote',
     estimatedTime: 'Flexible / Shift Based',
     features: [
@@ -339,11 +287,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'solar-panel-cleaning',
     title: 'Solar Panel Cleaning',
-    category: 'specialized',
-    categoryLabel: 'Outdoor & Detailing',
     shortDescription: 'De-ionized pure water wash to eliminate dust layer & boost power output efficiency up to 30%.',
-    fullDescription: 'Dust, bird droppings, and industrial smog form a film on rooftop solar panels that reduces your energy production by 20% to 35%! We use non-abrasive soft brushes and demineralized water jets to safely clean solar panels without scratching delicate PV glass.',
-    iconName: 'Sun',
     startingPrice: 'Rs. 110 / panel',
     estimatedTime: '1 - 2 Hours',
     popular: true,
@@ -368,6 +312,10 @@ export const SERVICES: ServiceItem[] = [
     whatsappMessage: 'Hi Zee Cleaning Services! I want to get my Solar Panels cleaned to improve output.'
   }
 ];
+
+// "Sofa Cleaning Service" -> "Sofa Cleaning", "Deep Cleaning (Home / Apartment)" -> "Deep Cleaning"
+export const shortName = (service: ServiceItem) =>
+  service.title.replace(/\s*\(.*\)$/, '').replace(/ Service$/, '');
 
 export const TESTIMONIALS = [
   {

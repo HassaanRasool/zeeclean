@@ -1,204 +1,100 @@
 'use client';
 
 import Link from 'next/link';
-import React, { useState, useEffect } from 'react';
-import { Phone, Clock, Menu, X, MessageCircle, ChevronDown } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { COMPANY_CONFIG, createWhatsAppLink } from '@/data/companyConfig';
-import { SERVICES } from '@/data/servicesData';
+import { SERVICES, shortName } from '@/data/servicesData';
 
-export const Header: React.FC = () => {
+const NAV_LINKS = [
+  { label: 'Services', href: '/#services' },
+  { label: 'Price calculator', href: '/#calculator' },
+  { label: 'Why us', href: '/#why-us' },
+  { label: 'Reviews', href: '/#reviews' },
+  { label: 'Questions', href: '/#faq' },
+];
+
+export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { label: 'Home', href: '/#hero' },
-    { label: 'Services', href: '/#services' },
-    { label: 'Quote Calculator', href: '/#calculator' },
-    { label: 'Why Us', href: '/#why-us' },
-    { label: 'Reviews', href: '/#reviews' },
-    { label: 'FAQ', href: '/#faq' },
-  ];
-
-  const generalWhatsAppUrl = createWhatsAppLink(
-    "Hi Zee Cleaning Services! I would like to inquire about your cleaning services and book an appointment."
-  );
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header className="w-full fixed top-0 left-0 z-50 transition-all duration-300">
-      {/* Contact bar */}
-      <div className="bg-slate-950 text-white text-xs sm:text-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-4 whitespace-nowrap">
-          <a href={COMPANY_CONFIG.phoneHref} className="flex items-center gap-1.5 font-semibold hover:text-leaf-light">
-            <Phone className="w-3.5 h-3.5 text-leaf-light" />
-            {COMPANY_CONFIG.displayPhone}
-          </a>
-          <span className="flex items-center gap-1.5 text-slate-200">
-            <Clock className="w-3.5 h-3.5 text-leaf-light" />
-            Open daily, 9 AM - 10 PM
-          </span>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${isScrolled || isMenuOpen ? 'bg-ink' : 'bg-linear-to-b from-ink/80 to-transparent'}`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between gap-4">
+        <Link href="/" onClick={closeMenu}>
+          <img src={COMPANY_CONFIG.logo} alt="Zee Services home" className="h-12 w-auto bg-white rounded-lg px-2 py-1.5" />
+        </Link>
+
+        <nav aria-label="Main" className="hidden lg:flex gap-7 text-lg font-semibold">
+          {NAV_LINKS.map((link) => (
+            <a key={link.href} href={link.href} className="hover:text-sun">
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <a
+          href={createWhatsAppLink('Hi Zee Services! I would like to book a cleaning service.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden lg:block px-6 py-2.5 bg-sun hover:bg-white text-ink font-display text-xl font-bold uppercase"
+        >
+          WhatsApp
+        </a>
+
+        <div className="lg:hidden flex items-center gap-2">
+          <span className="px-3.5 py-2 rounded-full bg-ink/80 text-[0.95rem] font-semibold">Daily 9 AM - 10 PM</span>
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Menu"
+            aria-expanded={isMenuOpen}
+            className="w-11 h-11 grid place-items-center rounded-full bg-ink/80"
+          >
+            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
 
-      {/* Main Navbar */}
-      <nav 
-        className={`w-full transition-all duration-300 ${
-          isScrolled 
-            ? 'bg-white shadow-md py-2 border-b border-slate-100' 
-            : 'bg-white py-3 border-b border-slate-100'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/#hero" className="flex items-center gap-2.5 group py-1">
-            <img 
-              src={COMPANY_CONFIG.logo} 
-              alt={COMPANY_CONFIG.name} 
-              className="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105"
-            />
-          </Link>
-
-          {/* Desktop Nav Items */}
-          <div className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="hover:text-teal-600 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-teal-600 hover:after:w-full after:transition-all"
-              >
-                {link.label}
-              </a>
-            ))}
-
-            {/* Quick Services Dropdown */}
-            <div className="relative group">
-              <button 
-                onClick={() => setIsServicesDropdownOpen(!isServicesDropdownOpen)}
-                onMouseEnter={() => setIsServicesDropdownOpen(true)}
-                className="flex items-center gap-1 hover:text-teal-600 py-1"
-              >
-                All services
-                <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
-              </button>
-
-              {/* Dropdown Menu */}
-              <div 
-                onMouseLeave={() => setIsServicesDropdownOpen(false)}
-                className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 p-3 grid grid-cols-1 gap-1 transition-all duration-200 origin-top ${
-                  isServicesDropdownOpen ? 'opacity-100 scale-100 visible' : 'opacity-0 scale-95 invisible'
-                }`}
-              >
-                <div className="px-3 py-1.5 text-xs font-bold text-teal-700 uppercase tracking-wider bg-teal-50 rounded-lg mb-1">
-                  Select Service
-                </div>
-                {SERVICES.map((service) => (
-                  <a
-                    key={service.id}
-                    href={`/${service.id}`}
-                    className="px-3 py-2 text-xs font-medium text-slate-700 hover:bg-teal-50 hover:text-teal-700 rounded-lg transition-colors flex items-center justify-between group/item"
-                  >
-                    <span>{service.title}</span>
-                    <span className="text-[10px] text-slate-400 group-hover/item:text-teal-600 font-normal">
-                      {service.startingPrice}
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="hidden sm:flex items-center gap-3">
-            <a
-              href={COMPANY_CONFIG.phoneHref}
-              className="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:border-teal-600 hover:text-teal-600 font-semibold text-sm transition-colors flex items-center gap-2"
-            >
-              <Phone className="w-4 h-4 text-teal-600" />
-              <span>Call Us</span>
-            </a>
-
-            <a
-              href={generalWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-600/30 hover:shadow-lg hover:shadow-emerald-600/40 transition-all flex items-center gap-2"
-            >
-              <MessageCircle className="w-4 h-4 fill-white" />
-              <span>WhatsApp Booking</span>
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 text-slate-700 hover:text-teal-600 rounded-xl hover:bg-slate-100 transition-colors"
-            aria-label="Toggle Navigation"
-          >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Navigation Drawer */}
-        {isMobileMenuOpen && (
-          <div className="lg:hidden bg-white border-b border-slate-200 px-6 py-5 space-y-4 shadow-xl animate-in slide-in-from-top">
-            <div className="flex flex-col space-y-3 font-medium text-slate-800">
-              {navLinks.map((link) => (
+      {isMenuOpen && (
+        <nav
+          aria-label="Menu"
+          className="lg:hidden h-[calc(100dvh-4.5rem)] overflow-y-auto bg-ink px-4 sm:px-6 pt-4 pb-28"
+        >
+          <ul>
+            {SERVICES.map((s) => (
+              <li key={s.id} className="border-t border-line">
                 <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="py-1.5 hover:text-teal-600 transition-colors text-base"
+                  href={`/${s.id}`}
+                  className="block py-2.5 font-display text-3xl font-extrabold uppercase leading-none"
                 >
+                  {shortName(s)}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-6 grid grid-cols-2 gap-x-6">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} onClick={closeMenu} className="block py-2.5 text-lg font-semibold text-sun">
                   {link.label}
                 </a>
-              ))}
-            </div>
-
-            <div className="pt-3 border-t border-slate-100">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Popular Services</p>
-              <div className="grid grid-cols-1 gap-1.5 max-h-48 overflow-y-auto pr-1">
-                {SERVICES.map((s) => (
-                  <a
-                    key={s.id}
-                    href={`/${s.id}`}
-                    className="text-xs py-1.5 text-slate-600 hover:text-teal-600 flex justify-between"
-                  >
-                    <span>{s.title}</span>
-                    <span className="font-semibold text-teal-600">{s.startingPrice}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
-              <a
-                href={generalWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3 rounded-xl bg-emerald-600 text-white font-semibold text-center shadow-md flex items-center justify-center gap-2"
-              >
-                <MessageCircle className="w-5 h-5 fill-white" />
-                <span>Book via WhatsApp Now</span>
-              </a>
-              <a
-                href={COMPANY_CONFIG.phoneHref}
-                className="w-full py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-center flex items-center justify-center gap-2"
-              >
-                <Phone className="w-4 h-4 text-teal-600" />
-                <span>Call {COMPANY_CONFIG.displayPhone}</span>
-              </a>
-            </div>
-          </div>
-        )}
-      </nav>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 };
