@@ -33,7 +33,7 @@ export const TestimonialSlider: React.FC = () => {
             Verified Customer Reviews
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-            Loved by 15,000+ Homeowners & Businesses
+            What Our Customers Say
           </h2>
           <p className="text-slate-400 text-sm">
             Read authentic feedback from clients who trusted Zee Cleaning Services for sofa, carpet, water tank, and solar panel cleaning.

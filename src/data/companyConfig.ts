@@ -17,13 +17,6 @@ export const COMPANY_CONFIG = {
     instagram: "https://instagram.com",
     whatsapp: "https://wa.me/923271770370",
   },
-  stats: {
-    satisfiedClients: "15,000+",
-    servicesCompleted: "35,000+",
-    experienceYears: "10+",
-    rating: "4.9 / 5.0",
-    activeStaff: "50+ Trained Technicians"
-  }
 };
 
 export const createWhatsAppLink = (message: string) => {

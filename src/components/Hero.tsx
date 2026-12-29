@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Search, Sparkles, MessageCircle, ShieldCheck, Star, Award, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Search, Sparkles, MessageCircle, ShieldCheck, Clock, Award, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { COMPANY_CONFIG, createWhatsAppLink } from '@/data/companyConfig';
 import { SERVICES } from '@/data/servicesData';
 
@@ -39,7 +39,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearchService }) => {
             {/* Top Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-semibold shadow-sm">
               <Sparkles className="w-4 h-4 text-teal-600 animate-spin" style={{ animationDuration: '6s' }} />
-              <span>#1 Premium Eco-Friendly Cleaning Company</span>
+              <span>Cleaning Services in Lahore</span>
             </div>
 
             {/* Main Title */}
@@ -121,10 +121,10 @@ export const Hero: React.FC<HeroProps> = ({ onSearchService }) => {
               </div>
 
               <div className="flex items-center gap-2">
-                <Star className="w-5 h-5 text-amber-500 fill-amber-500 shrink-0" />
+                <Clock className="w-5 h-5 text-amber-600 shrink-0" />
                 <div className="text-left">
-                  <p className="text-xs font-bold text-slate-900">4.9 / 5 Rating</p>
-                  <p className="text-[10px] text-slate-500">15k+ Happy Clients</p>
+                  <p className="text-xs font-bold text-slate-900">Open Every Day</p>
+                  <p className="text-[10px] text-slate-500">9 AM - 10 PM</p>
                 </div>
               </div>
 
