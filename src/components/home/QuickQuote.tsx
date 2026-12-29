@@ -20,7 +20,7 @@ export const QuickQuote = () => {
   };
 
   return (
-    <div className="wrap relative -mt-4 lg:-mt-24">
+    <div className="wrap relative -mt-12 lg:-mt-20">
       <form
         onSubmit={handleSubmit}
         className="rounded-3xl bg-white border border-line p-5 lg:p-7 grid lg:grid-cols-[1.2fr_1.2fr_auto] gap-4 lg:items-end shadow-[0_18px_40px_-18px_rgb(6_23_53/0.35)]"

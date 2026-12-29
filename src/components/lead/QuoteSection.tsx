@@ -2,7 +2,7 @@ import { LeadForm } from '@/components/lead/LeadForm';
 import { COMPANY_CONFIG } from '@/data/companyConfig';
 
 export const QuoteSection = ({ service }: { service?: string }) => (
-  <section id="quote" className="bg-navy text-white">
+  <section id="quote" className="bg-linear-to-br from-deep via-navy to-[#134089] text-white">
     <div className="wrap py-20 lg:py-28 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
       <div>
         <h2 className="text-4xl lg:text-5xl">

@@ -9,7 +9,7 @@ const ITEMS = [
 
 /** Not bookable yet, so these have no price and their messages are not counted as leads. */
 export const ComingSoon = () => (
-  <section id="coming-soon" className="bg-navy text-white">
+  <section id="coming-soon" className="bg-linear-to-br from-deep via-navy to-[#134089] text-white">
     <div className="wrap py-16 lg:py-24">
       <h2 className="text-4xl lg:text-5xl">
         Coming <span className="text-parrot">soon</span>

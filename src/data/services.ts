@@ -138,8 +138,8 @@ export const SERVICES: Service[] = [
     price: 'Rs. 350 per seat',
     summary: 'Fabric and leather sofas',
     intro: 'We shampoo, scrub and vacuum your sofa at your home, so you do not have to move it anywhere.',
-    image: '/images/sofa-washing-zee-services.jpg',
-    alt: 'Zee Services team member spraying a white sofa during cleaning',
+    image: '/images/green-sofa-living-room.jpg',
+    alt: 'Clean green velvet sofa in a bright living room',
     includes: ['Seats and seat cushions', 'Backrest and armrests', 'Front, sides and corners', 'Loose cushions that belong to the sofa'],
     benefits: [
       'Priced per seat, so you can work out the total yourself',

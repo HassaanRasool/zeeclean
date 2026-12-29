@@ -104,7 +104,7 @@ export const ServiceSections = () => (
     {/* Sofa: wide photo with the rate card over it */}
     <section id="sofa-cleaning" className="wrap py-14 lg:py-24">
       <div className="relative lg:h-[36rem]">
-        <Photo src="/images/sofa-machine-scrubbing-zee-services.jpg" className="h-72 lg:h-full lg:w-[72%]" />
+        <Photo src="/images/green-sofa-living-room.jpg" className="h-72 lg:h-full lg:w-[72%]" />
         <div className="relative lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 lg:w-[30rem] mx-3 lg:mx-0 -mt-14 lg:mt-0 rounded-3xl bg-white border border-line p-6 lg:p-10 shadow-[0_18px_40px_-18px_rgb(6_23_53/0.35)]">
           <h2 className={HEADING}>Sofa cleaning</h2>
           <Price amount="Rs. 350" unit="per seat" />

@@ -1,25 +1,23 @@
 import Image from 'next/image';
 import { Phone } from 'lucide-react';
-import { LahoreTitle } from '@/components/PageIntro';
 import { COMPANY_CONFIG } from '@/data/companyConfig';
 
 interface PhotoHeroProps {
   image: string;
   alt: string;
   whatsappUrl: string;
-  title: string;
+  title: React.ReactNode;
   breadcrumbs?: React.ReactNode;
   children: React.ReactNode;
 }
 
+/** The photo runs to the screen edge behind a green arc taken from the logo. */
 export const PhotoHero = ({ image, alt, whatsappUrl, title, breadcrumbs, children }: PhotoHeroProps) => (
-  <section className="bg-navy text-white">
-    <div className="wrap pt-8 lg:pt-14 pb-28 lg:pb-36 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-16 items-center">
-      <div>
+  <section className="relative overflow-hidden bg-linear-to-br from-deep via-navy to-[#134089] text-white">
+    <div className="wrap relative lg:min-h-[38rem] pt-8 pb-10 lg:pt-14 lg:pb-40 flex flex-col justify-center">
+      <div className="lg:w-[52%]">
         {breadcrumbs}
-        <h1 className="text-[2.65rem] sm:text-6xl">
-          <LahoreTitle text={title} />
-        </h1>
+        <h1 className="text-[2.6rem] sm:text-6xl">{title}</h1>
         <div className="mt-5 max-w-lg text-lg lg:text-xl text-white/85 space-y-3">{children}</div>
         <div className="mt-8 hidden lg:flex gap-3">
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-green">
@@ -30,8 +28,11 @@ export const PhotoHero = ({ image, alt, whatsappUrl, title, breadcrumbs, childre
           </a>
         </div>
       </div>
-      <div className="relative aspect-[5/4] lg:aspect-square rounded-3xl overflow-hidden">
-        <Image src={image} alt={alt} fill preload sizes="(min-width: 1024px) 500px, 100vw" className="object-cover object-top" />
+    </div>
+    <div className="relative h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[43%]">
+      <div className="absolute inset-0 bg-parrot rounded-t-[50%_5rem] lg:rounded-none lg:rounded-l-[9rem_50%]" />
+      <div className="absolute inset-0 top-2.5 lg:top-0 lg:left-3.5 overflow-hidden rounded-t-[50%_5rem] lg:rounded-none lg:rounded-l-[9rem_50%]">
+        <Image src={image} alt={alt} fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
       </div>
     </div>
   </section>

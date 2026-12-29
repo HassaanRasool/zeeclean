@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Check } from 'lucide-react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
+import { LahoreTitle } from '@/components/PageIntro';
 import { PhotoHero } from '@/components/PhotoHero';
 import { FaqSection } from '@/components/faq/FaqSection';
 import { PageShell, quoteLink } from '@/components/layout/PageShell';
@@ -45,7 +46,7 @@ export default async function ServicePage({ params }: Props) {
         image={service.image}
         alt={service.alt}
         whatsappUrl={quoteLink(service.name)}
-        title={service.h1}
+        title={<LahoreTitle text={service.h1} />}
         breadcrumbs={
           <Breadcrumbs
             trail={[
@@ -59,7 +60,7 @@ export default async function ServicePage({ params }: Props) {
         <p>{service.intro}</p>
       </PhotoHero>
 
-      <div className="wrap relative -mt-18 lg:-mt-20">
+      <div className="wrap relative -mt-12 lg:-mt-24">
         <section className="rounded-3xl bg-white border border-line p-6 lg:p-12 grid lg:grid-cols-2 gap-10 lg:gap-16 shadow-[0_10px_30px_-12px_rgb(6_23_53/0.25)]">
           <div>
             <h2 className="text-3xl">What is included</h2>
