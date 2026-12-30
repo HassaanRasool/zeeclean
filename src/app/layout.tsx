@@ -11,6 +11,8 @@ const body = Red_Hat_Text({ variable: "--font-body", subsets: ["latin"], weight:
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: COMPANY_CONFIG.name,
+  // Google Search Console ownership. Removing it ends the verification.
+  verification: { google: "PhHJsVN2EAX-qpPtS-ojGLxT_XQ8z0jRwtkgF1x2Mdo" },
 };
 
 const siteJsonLd = {
