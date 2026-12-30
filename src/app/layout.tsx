@@ -30,7 +30,7 @@ const siteJsonLd = {
       email: COMPANY_CONFIG.email,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Pak Arab Housing Society, Main Ferozepur Road",
+        streetAddress: COMPANY_CONFIG.streetAddress,
         addressLocality: "Lahore",
         addressCountry: "PK",
       },
