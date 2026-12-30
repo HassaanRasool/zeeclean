@@ -36,6 +36,8 @@ export const LeadForm = ({ service, hideTitle }: { service?: string; hideTitle?:
           href={sentUrl}
           target="_blank"
           rel="noopener noreferrer"
+          // Already counted as lead_form_submit.
+          data-lead="no"
           className="btn-green"
         >
           <MessageCircle className="w-5 h-5" /> Open WhatsApp
