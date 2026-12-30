@@ -8,8 +8,9 @@ export const COMPANY_CONFIG = {
   phoneHref: 'tel:+923271770370',
   whatsappNumber: '923271770370',
   email: 'zeeservices.pk@gmail.com',
-  // House or shop number is left out until the owner confirms which one is right.
-  address: 'Pak Arab Housing Society, Main Ferozepur Road, Lahore',
+  // Confirmed by the owner. Keep identical to the Google Business Profile.
+  streetAddress: 'House No. 152 C, Pak Arab Housing Society, Main Ferozepur Road',
+  address: 'House No. 152 C, Pak Arab Housing Society, Main Ferozepur Road, Lahore',
   hours: 'Open daily, 9 AM to 10 PM',
 };
 
