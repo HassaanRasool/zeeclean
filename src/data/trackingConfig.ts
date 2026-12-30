@@ -3,5 +3,5 @@
 // configured inside GTM. Otherwise the GA4 tag is loaded directly.
 export const TRACKING_CONFIG: { gtmId: string; ga4Id: string } = {
   gtmId: "", // GTM-XXXXXXX
-  ga4Id: "", // G-XXXXXXXXXX
+  ga4Id: "G-FR7B5BJ4W1",
 };
