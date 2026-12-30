@@ -14,5 +14,6 @@ export const COMPANY_CONFIG = {
   hours: 'Open daily, 9 AM to 10 PM',
 };
 
-export const createWhatsAppLink = (message: string) =>
-  `https://wa.me/${COMPANY_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export const WHATSAPP_URL = `https://wa.me/${COMPANY_CONFIG.whatsappNumber}`;
+
+export const createWhatsAppLink = (message: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;

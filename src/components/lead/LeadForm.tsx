@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import { MessageCircle } from 'lucide-react';
-import { createWhatsAppLink } from '@/data/companyConfig';
+import { WHATSAPP_URL, createWhatsAppLink } from '@/data/companyConfig';
 import { REPAIR_SERVICES, SERVICES } from '@/data/services';
+import { readField } from '@/lib/formFields';
 import { trackLead } from '@/lib/tracking';
 
 const FIELD =
@@ -15,8 +16,8 @@ export const LeadForm = ({ service, hideTitle }: { service?: string; hideTitle?:
   // There is no server to store enquiries, so the form hands the details to WhatsApp.
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const get = (key: string) => String(data.get(key) ?? '').trim();
+    const form = e.currentTarget;
+    const get = (key: string) => readField(form, `lead-${key}`);
     const url = createWhatsAppLink(
       `Hi Zee Services! I want to book a service.\n\nService: ${get('service')}\nName: ${get('name')}\nPhone: ${get('phone')}\nArea: ${get('area')}`
     );
@@ -47,16 +48,19 @@ export const LeadForm = ({ service, hideTitle }: { service?: string; hideTitle?:
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    // Without JavaScript the form opens WhatsApp with this short text. The fields have
+    // ids but no names, so the browser never puts the customer's details in an address.
+    <form action={WHATSAPP_URL} target="_blank" onSubmit={handleSubmit} className="space-y-5">
+      <input type="hidden" name="text" value={`Hi Zee Services! I want to book ${service ?? 'a service'}.`} />
       {!hideTitle && <h3 className="text-3xl">Get a free quote</h3>}
       <label className="block space-y-1.5 font-bold">
         <span>Your name</span>
-        <input name="name" required autoComplete="name" className={FIELD} />
+        <input id="lead-name" required autoComplete="name" className={FIELD} />
       </label>
       <label className="block space-y-1.5 font-bold">
         <span>Phone number</span>
         <input
-          name="phone"
+          id="lead-phone"
           type="tel"
           required
           autoComplete="tel"
@@ -69,7 +73,7 @@ export const LeadForm = ({ service, hideTitle }: { service?: string; hideTitle?:
       <label className="block space-y-1.5 font-bold">
         <span>Service</span>
         <select
-          name="service"
+          id="lead-service"
           defaultValue={service}
           className={FIELD}
         >
@@ -83,7 +87,7 @@ export const LeadForm = ({ service, hideTitle }: { service?: string; hideTitle?:
       </label>
       <label className="block space-y-1.5 font-bold">
         <span>Your area in Lahore</span>
-        <input name="area" required placeholder="e.g. Johar Town" className={FIELD} />
+        <input id="lead-area" required placeholder="e.g. Johar Town" className={FIELD} />
       </label>
       <button
         type="submit"
