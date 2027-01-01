@@ -1,7 +1,10 @@
+import Link from 'next/link';
 import { PhotoHero } from '@/components/PhotoHero';
+import { Divisions } from '@/components/home/Divisions';
 import { QuickQuote } from '@/components/home/QuickQuote';
 import { ServiceList } from '@/components/home/ServiceList';
 import { PageShell, quoteLink } from '@/components/layout/PageShell';
+import { GoogleRating } from '@/components/GoogleRating';
 import { COMPANY_CONFIG } from '@/data/companyConfig';
 
 export const HomePage = () => (
@@ -22,5 +25,12 @@ export const HomePage = () => (
     </PhotoHero>
     <QuickQuote />
     <ServiceList />
+    <Divisions />
+    <section className="wrap py-14 lg:py-20 flex flex-wrap items-center justify-between gap-6">
+      <GoogleRating />
+      <Link href="/reviews" className="btn bg-navy text-white hover:bg-deep">
+        Read our reviews
+      </Link>
+    </section>
   </PageShell>
 );

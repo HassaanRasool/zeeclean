@@ -4,12 +4,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { ChevronDown, Menu, Phone, X } from 'lucide-react';
-import { SERVICE_GROUPS } from '@/data/services';
+import { DIVISIONS } from '@/data/services';
 import { COMPANY_CONFIG, createWhatsAppLink } from '@/data/companyConfig';
 
 const NAV_LINKS = [
+  { label: 'Our work', href: '/projects' },
+  { label: 'Reviews', href: '/reviews' },
   { label: 'About us', href: '/about-us' },
-  { label: 'Become a partner', href: '/become-a-partner' },
   { label: 'Contact us', href: '/contact-us' },
 ];
 
@@ -31,18 +32,28 @@ export const Header = () => {
               Services <ChevronDown className="w-4 h-4" />
             </Link>
             <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity absolute inset-x-0 top-full bg-white border-y border-line shadow-xl">
-              <div className="wrap py-8 grid grid-cols-4 gap-8">
-                {SERVICE_GROUPS.map(({ group, services }) => (
-                  <div key={group}>
-                    <p className="text-slate font-medium">{group}</p>
-                    <ul className="mt-2">
-                      {services.map((s) => (
+              <div className="wrap py-8 grid grid-cols-[1.9fr_1fr_1fr] gap-x-8 gap-y-7">
+                {DIVISIONS.map((d, i) => (
+                  <div key={d.id} className={i === 0 ? 'row-span-2' : ''}>
+                    <Link href={`/services#${d.id}`} className="text-slate font-medium hover:text-leaf">
+                      {d.name}
+                    </Link>
+                    <ul className={i === 0 ? 'mt-2 grid grid-cols-2 gap-x-6' : 'mt-2'}>
+                      {d.services.map((s) => (
                         <li key={s.slug}>
                           <Link href={`/${s.slug}`} className="block py-1.5 text-lg hover:text-leaf">
                             {s.name}
                           </Link>
                         </li>
                       ))}
+                      {i > 0 &&
+                        d.more.slice(0, 3 - d.services.length).map((name) => (
+                          <li key={name}>
+                            <Link href={`/services#${d.id}`} className="block py-1.5 text-lg hover:text-leaf">
+                              {name}
+                            </Link>
+                          </li>
+                        ))}
                     </ul>
                   </div>
                 ))}
@@ -85,9 +96,11 @@ export const Header = () => {
         <nav aria-label="Menu" className="lg:hidden absolute inset-x-0 top-full bg-white border-b border-line shadow-xl">
           <ul className="wrap py-3 pb-28 max-h-[calc(100dvh-4.75rem)] overflow-y-auto">
             {[
-              ...SERVICE_GROUPS.flatMap((g) => g.services).map((s) => ({ label: s.name, href: `/${s.slug}` })),
+              ...DIVISIONS[0].services.map((s) => ({ label: s.name, href: `/${s.slug}` })),
+              ...DIVISIONS.slice(1).map((d) => ({ label: d.name, href: `/services#${d.id}` })),
               { label: 'All services', href: '/services' },
               ...NAV_LINKS,
+              { label: 'Become a partner', href: '/become-a-partner' },
             ].map((link) => (
               <li key={link.href} className="border-b border-line">
                 <Link href={link.href} onClick={closeMenu} className="block py-3 text-lg font-bold">

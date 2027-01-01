@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { COMPANY_CONFIG } from '@/data/companyConfig';
-import { SERVICE_GROUPS } from '@/data/services';
+import { DIVISIONS } from '@/data/services';
 
 export const Footer = () => (
   <footer className="bg-fog pt-16 pb-32 lg:pb-12">
@@ -25,9 +25,8 @@ export const Footer = () => (
         </address>
       </div>
       <nav aria-label="Footer" className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">
-        {SERVICE_GROUPS.map(({ group, services }) => (
-          <FooterList key={group} title={group} links={services.map((s) => [s.name, `/${s.slug}`])} />
-        ))}
+        <FooterList title="Cleaning" links={DIVISIONS[0].services.map((s) => [s.name, `/${s.slug}`])} />
+        <FooterList title="More services" links={DIVISIONS.slice(1).map((d) => [d.name, `/services#${d.id}`])} />
         <FooterList title="Company" links={COMPANY_LINKS} />
       </nav>
       <p className="text-slate">
@@ -40,8 +39,11 @@ export const Footer = () => (
 const COMPANY_LINKS: [string, string][] = [
   ['About us', '/about-us'],
   ['All services', '/services'],
+  ['Our work', '/projects'],
+  ['Reviews', '/reviews'],
   ['Contact us', '/contact-us'],
   ['Become a partner', '/become-a-partner'],
+  ['Privacy policy', '/privacy-policy'],
 ];
 
 const FooterList = ({ title, links }: { title: string; links: [string, string][] }) => (

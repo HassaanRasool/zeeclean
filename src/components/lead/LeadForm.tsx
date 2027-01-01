@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { WHATSAPP_URL, createWhatsAppLink } from '@/data/companyConfig';
-import { REPAIR_SERVICES, SERVICES } from '@/data/services';
+import { ServiceOptions } from '@/components/services/ServiceOptions';
 import { readField } from '@/lib/formFields';
 import { trackLead } from '@/lib/tracking';
 
@@ -77,12 +77,7 @@ export const LeadForm = ({ service, hideTitle }: { service?: string; hideTitle?:
           defaultValue={service}
           className={FIELD}
         >
-          {SERVICES.map((s) => (
-            <option key={s.slug}>{s.name}</option>
-          ))}
-          {REPAIR_SERVICES.map((name) => (
-            <option key={name}>{name}</option>
-          ))}
+          <ServiceOptions />
         </select>
       </label>
       <label className="block space-y-1.5 font-bold">

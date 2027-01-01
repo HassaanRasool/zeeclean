@@ -14,6 +14,9 @@ export const COMPANY_CONFIG = {
   hours: 'Open daily, 9 AM to 10 PM',
 };
 
+/** Read from the main Google Business Profile on 2 January 2027. Update both numbers together. */
+export const GOOGLE_RATING = { stars: '4.8', count: 37 };
+
 export const WHATSAPP_URL = `https://wa.me/${COMPANY_CONFIG.whatsappNumber}`;
 
 export const createWhatsAppLink = (message: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;

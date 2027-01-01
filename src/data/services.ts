@@ -1,4 +1,4 @@
-export type MenuGroup = 'Home cleaning' | 'Sofa & carpet cleaning' | 'Mattress & curtain cleaning' | 'Business & specialist cleaning';
+export type MenuGroup = 'Home cleaning' | 'Sofa & carpet cleaning' | 'Mattress & curtain cleaning' | 'Business & specialist cleaning' | 'Technical maintenance';
 
 export interface Service {
   slug: string;
@@ -438,14 +438,83 @@ export const SERVICES: Service[] = [
     ],
     related: ['sofa-cleaning', 'carpet-cleaning'],
   },
+  {
+    // Sample content: the owner still has to confirm the job list and visit charges.
+    slug: 'electrician',
+    name: 'Electrician',
+    group: 'Technical maintenance',
+    title: 'Electrician in Lahore for Home & Office | Zee Services',
+    description:
+      'Need an electrician in Lahore? Send a photo or video of the problem and your area on WhatsApp. Zee Services is open 9 AM to 10 PM.',
+    h1: 'Electrician in Lahore',
+    summary: 'Fans, lights, switches and wiring',
+    intro: 'Get fans, lights, switches and wiring looked at in your home or office. Send a photo and we will tell you the price before the visit.',
+    image: '/images/electrician-home-maintenance.jpg',
+    alt: 'Electrician working on a home electrical fitting',
+    includes: ['Ceiling fans and exhaust fans', 'Lights, switches and sockets', 'Breakers and distribution boxes', 'Wiring faults and new points'],
+    benefits: ['Price shared before the visit', 'One number for electrical, plumbing and cleaning', 'Homes, shops and offices'],
+    process: [
+      ['Send a photo', 'Show us the fitting or the problem on WhatsApp, with your area.'],
+      ['Agree the price', 'We confirm the charges, the day and the time.'],
+      ['We do the work', 'The supply is switched off before any work starts.'],
+      ['Check together', 'Everything is switched on and tested in front of you.'],
+    ],
+    sections: [
+      { heading: 'What affects the price', text: 'The type of work, the number of points and any parts that need to be bought.' },
+      { heading: 'Burning smell or sparks?', text: 'Switch off the main breaker, keep away from the fitting and call us.' },
+    ],
+    faqs: [
+      { q: 'Do you bring the parts?', a: 'Tell us what is needed on WhatsApp. We agree who buys the parts before the visit.' },
+      { q: 'Do you work in offices and shops?', a: 'Yes. Send the details and your area for a price.' },
+    ],
+    related: ['deep-cleaning', 'solar-panel-cleaning', 'commercial-cleaning'],
+  },
 ];
 
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
 
-export const SERVICE_GROUPS = [...new Set(SERVICES.map((s) => s.group))].map((group) => ({
-  group,
-  services: SERVICES.filter((s) => s.group === group),
-}));
+const pages = (...slugs: string[]) => slugs.flatMap((slug) => getService(slug) ?? []);
 
-/** Offered by the business, but without a page until the owner gives the details. */
-export const REPAIR_SERVICES = ['Pest control', 'Bed bugs treatment', 'Electrician', 'Plumbing', 'Painting'];
+/** Cleaning leads, because most bookings come from it. `more` lists services that do not have their own page yet. */
+export const DIVISIONS = [
+  {
+    id: 'cleaning',
+    name: 'Cleaning and hygiene',
+    text: 'Our main work, for homes, offices and shops.',
+    services: pages(
+      'deep-cleaning', 'sofa-cleaning', 'carpet-cleaning', 'home-cleaning', 'mattress-cleaning',
+      'curtain-cleaning', 'chair-cleaning', 'commercial-cleaning', 'water-tank-cleaning'
+    ),
+    more: ['Laundry and fabric care'],
+  },
+  {
+    id: 'technical',
+    name: 'Technical maintenance',
+    text: 'Repairs and upkeep for your home or building.',
+    services: pages('electrician'),
+    more: ['Plumbing', 'AC service and repair', 'Appliance installation and repair', 'Handyman'],
+  },
+  {
+    id: 'construction',
+    name: 'Construction and interiors',
+    text: 'From a fresh coat of paint to a full renovation.',
+    services: pages(),
+    more: ['Painting', 'Construction and renovation', 'Interior design', 'Glass, aluminium and fabrication', 'Gardening and landscaping'],
+  },
+  {
+    id: 'energy',
+    name: 'Solar, security and car care',
+    text: 'Panels, cameras and your car.',
+    services: pages('solar-panel-cleaning', 'car-detailing'),
+    more: ['Solar system installation', 'Security and smart home'],
+  },
+  {
+    id: 'property',
+    name: 'Property and business support',
+    text: 'Help with the jobs around your property.',
+    services: pages(),
+    more: ['Pest control', 'Bed bugs treatment', 'Facility and property management', 'Moving and relocation', 'Food and catering'],
+  },
+];
+
+export type Division = (typeof DIVISIONS)[number];

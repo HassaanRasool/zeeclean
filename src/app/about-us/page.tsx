@@ -4,7 +4,7 @@ import { PageIntro } from '@/components/PageIntro';
 import { PageShell } from '@/components/layout/PageShell';
 import { QuoteSection } from '@/components/lead/QuoteSection';
 import { COMPANY_CONFIG } from '@/data/companyConfig';
-import { SERVICE_GROUPS } from '@/data/services';
+import { DIVISIONS } from '@/data/services';
 import { pageMetadata } from '@/lib/pageMetadata';
 
 export const metadata = pageMetadata(
@@ -28,8 +28,8 @@ export default function AboutPage() {
             carpets, mattresses, curtains, complete homes and offices.
           </p>
           <p className="mt-4 text-lg text-slate">
-            We also take pest control, electrical, plumbing and painting work, so you can reach us on one number for all of
-            it.
+            We also take technical maintenance, construction, solar, pest control, moving and catering work, so you can reach
+            us on one number for all of it.
           </p>
         </div>
         <div className="relative aspect-[4/3] rounded-3xl overflow-hidden">
@@ -56,19 +56,14 @@ export default function AboutPage() {
 
       <section className="wrap py-20 lg:py-28">
         <h2 className="text-4xl lg:text-5xl">What we do</h2>
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {SERVICE_GROUPS.map(({ group, services }) => (
-            <div key={group}>
-              <h3 className="text-xl">{group}</h3>
-              <ul className="mt-3">
-                {services.map((s) => (
-                  <li key={s.slug}>
-                    <Link href={`/${s.slug}`} className="block py-1.5 text-lg text-slate hover:text-leaf underline underline-offset-4 decoration-line">
-                      {s.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+          {DIVISIONS.map((d) => (
+            <div key={d.id}>
+              <h3 className="text-xl">{d.name}</h3>
+              <p className="mt-3 text-lg text-slate">{[...d.services.map((s) => s.name), ...d.more].join(', ')}</p>
+              <Link href={`/services#${d.id}`} className="mt-3 inline-block font-bold underline underline-offset-4 decoration-line hover:text-leaf">
+                See details
+              </Link>
             </div>
           ))}
         </div>
