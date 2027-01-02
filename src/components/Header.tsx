@@ -39,21 +39,13 @@ export const Header = () => {
                       {d.name}
                     </Link>
                     <ul className={i === 0 ? 'mt-2 grid grid-cols-2 gap-x-6' : 'mt-2'}>
-                      {d.services.map((s) => (
+                      {(i === 0 ? d.services : d.services.slice(0, 3)).map((s) => (
                         <li key={s.slug}>
                           <Link href={`/${s.slug}`} className="block py-1.5 text-lg hover:text-leaf">
                             {s.name}
                           </Link>
                         </li>
                       ))}
-                      {i > 0 &&
-                        d.more.slice(0, 3 - d.services.length).map((name) => (
-                          <li key={name}>
-                            <Link href={`/services#${d.id}`} className="block py-1.5 text-lg hover:text-leaf">
-                              {name}
-                            </Link>
-                          </li>
-                        ))}
                     </ul>
                   </div>
                 ))}

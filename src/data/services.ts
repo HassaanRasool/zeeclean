@@ -1,9 +1,6 @@
-export type MenuGroup = 'Home cleaning' | 'Sofa & carpet cleaning' | 'Mattress & curtain cleaning' | 'Business & specialist cleaning' | 'Technical maintenance';
-
 export interface Service {
   slug: string;
   name: string;
-  group: MenuGroup;
   /** Complete <title>, used as is. */
   title: string;
   description: string;
@@ -14,23 +11,52 @@ export interface Service {
   /** One line for service cards that have no confirmed rate. */
   summary: string;
   intro: string;
-  image: string;
-  alt: string;
+  /** Services without a photo show their icon instead. */
+  image?: string;
+  alt?: string;
+  /** Replaces "What is included" above the list. */
+  includesTitle?: string;
   includes: string[];
   benefits: string[];
   process: [title: string, text: string][];
   sections: { heading: string; text: string }[];
   faqs: { q: string; a: string }[];
   related: string[];
+  /** The owner has not confirmed the job list yet: kept out of search engines. */
+  draft?: boolean;
 }
 
 const PRICE_NOTE = 'The final price can change with size, material and condition.';
+
+/** Pages whose job lists are our first draft. Remove `draft` and fill in real prices once the owner confirms a list. */
+const draft = (
+  service: Pick<Service, 'slug' | 'name' | 'summary' | 'h1' | 'includesTitle' | 'intro' | 'image' | 'alt' | 'includes' | 'related'>
+): Service => ({
+  ...service,
+  draft: true,
+  title: `${service.h1} | Zee Services`,
+  description: `${service.intro} Message Zee Services on WhatsApp, 9 AM to 10 PM.`,
+  benefits: ['Price agreed before the work starts', 'One number for all your home and office services', 'Open daily, 9 AM to 10 PM'],
+  process: [
+    ['Send the details', 'Tell us what you need on WhatsApp, with photos and your area.'],
+    ['Agree the price', 'We confirm the price, the day and the time.'],
+    ['We do the work', 'The team comes at the agreed time.'],
+    ['Check together', 'Look over the work with the team before they leave.'],
+  ],
+  sections: [
+    { heading: 'What affects the price', text: 'The type and size of the work, your area and any material that is needed.' },
+    { heading: 'Need something that is not listed?', text: 'Send us a photo or a voice note on WhatsApp and we will tell you if we can do it.' },
+  ],
+  faqs: [
+    { q: 'How do I get a price?', a: 'Send the details and a few photos on WhatsApp, or fill in the form on this page.' },
+    { q: 'Which areas do you cover?', a: 'We work across Lahore. Send us your area when you message.' },
+  ],
+});
 
 export const SERVICES: Service[] = [
   {
     slug: 'home-cleaning',
     name: 'Home cleaning',
-    group: 'Home cleaning',
     title: 'House Cleaning Services in Lahore | Zee Services',
     description:
       'Need your house cleaned in Lahore? Tell us your home size and area on WhatsApp and get a clear quote from Zee Services. Open 9 AM to 10 PM.',
@@ -77,7 +103,6 @@ export const SERVICES: Service[] = [
   {
     slug: 'deep-cleaning',
     name: 'Deep cleaning',
-    group: 'Home cleaning',
     title: 'Deep Cleaning Services in Lahore | From Rs. 8,000',
     description:
       'Full home deep cleaning in Lahore from Rs. 8,000: kitchen, washrooms, floors, windows and fans. Send your home size on WhatsApp for a quote.',
@@ -130,7 +155,6 @@ export const SERVICES: Service[] = [
   {
     slug: 'sofa-cleaning',
     name: 'Sofa cleaning',
-    group: 'Sofa & carpet cleaning',
     title: 'Sofa Cleaning Services in Lahore | Rs. 350 Per Seat',
     description:
       'Sofa cleaning at your home in Lahore for Rs. 350 per seat. Fabric and leather sofas. Send a photo on WhatsApp and book Zee Services today.',
@@ -176,7 +200,6 @@ export const SERVICES: Service[] = [
   {
     slug: 'carpet-cleaning',
     name: 'Carpet cleaning',
-    group: 'Sofa & carpet cleaning',
     title: 'Carpet Cleaning in Lahore | Rs. 25 Per Sq Ft',
     description:
       'Carpet and rug cleaning at your home or office in Lahore for Rs. 25 per sq ft. Send the carpet size on WhatsApp and get your total price.',
@@ -214,7 +237,6 @@ export const SERVICES: Service[] = [
   {
     slug: 'chair-cleaning',
     name: 'Chair cleaning',
-    group: 'Sofa & carpet cleaning',
     title: 'Chair Cleaning in Lahore: Office & Dining | Zee Services',
     description:
       'Office, dining and recliner chair cleaning at your place in Lahore. Send photos and the number of chairs on WhatsApp for a quote.',
@@ -245,7 +267,6 @@ export const SERVICES: Service[] = [
   {
     slug: 'mattress-cleaning',
     name: 'Mattress cleaning',
-    group: 'Mattress & curtain cleaning',
     title: 'Mattress Cleaning in Lahore at Home | Zee Services',
     description:
       'Mattress and bed cleaning at your home in Lahore for dust, sweat marks and stains. Send a photo and the size on WhatsApp for a quick quote.',
@@ -281,7 +302,6 @@ export const SERVICES: Service[] = [
   {
     slug: 'curtain-cleaning',
     name: 'Curtain cleaning',
-    group: 'Mattress & curtain cleaning',
     title: 'Curtain Cleaning in Lahore | Zee Services',
     description:
       'Curtain and blind cleaning in Lahore for homes and offices. Send photos and the number of curtains on WhatsApp to get a price from Zee Services.',
@@ -312,7 +332,6 @@ export const SERVICES: Service[] = [
   {
     slug: 'commercial-cleaning',
     name: 'Commercial cleaning',
-    group: 'Business & specialist cleaning',
     title: 'Commercial & Office Cleaning Services Lahore',
     description:
       'Office and commercial cleaning in Lahore for offices, shops, schools and restaurants. Share your location and size on WhatsApp for a custom quote.',
@@ -349,7 +368,6 @@ export const SERVICES: Service[] = [
   {
     slug: 'water-tank-cleaning',
     name: 'Water tank cleaning',
-    group: 'Business & specialist cleaning',
     title: 'Water Tank Cleaning Services in Lahore | Zee Services',
     description:
       'Plastic and cement water tank cleaning in Lahore for homes and offices. Send the tank type and size on WhatsApp for a quote from Zee Services.',
@@ -380,7 +398,6 @@ export const SERVICES: Service[] = [
   {
     slug: 'solar-panel-cleaning',
     name: 'Solar panel cleaning',
-    group: 'Business & specialist cleaning',
     title: 'Solar Panel Cleaning in Lahore | Zee Services',
     description:
       'Solar panel cleaning for homes and offices in Lahore. Tell us the number of panels and your area on WhatsApp for a quote from Zee Services.',
@@ -411,7 +428,6 @@ export const SERVICES: Service[] = [
   {
     slug: 'car-detailing',
     name: 'Car detailing',
-    group: 'Business & specialist cleaning',
     title: 'Car Detailing in Lahore at Your Home | Zee Services',
     description:
       'Interior and exterior car detailing at your home in Lahore. Send your car model on WhatsApp for a price from Zee Services. Open 9 AM to 10 PM.',
@@ -438,44 +454,205 @@ export const SERVICES: Service[] = [
     ],
     related: ['sofa-cleaning', 'carpet-cleaning'],
   },
-  {
-    // Sample content: the owner still has to confirm the job list and visit charges.
+  draft({
+    slug: 'chandelier-cleaning',
+    name: 'Chandelier cleaning',
+    summary: 'Crystal, glass and metal chandeliers',
+    h1: 'Chandelier Cleaning in Lahore',
+    includesTitle: 'Our chandelier cleaning services',
+    intro: 'We clean chandeliers and hanging lights at your home, hall or office, piece by piece.',
+    includes: ['Crystal chandeliers', 'Glass and metal chandeliers', 'Hanging lights and lamps', 'Chandeliers in high ceilings and stairways', 'Crystals wiped or washed piece by piece', 'Frame, arms and bulb holders'],
+    related: ['deep-cleaning', 'home-cleaning', 'commercial-cleaning'],
+  }),
+  draft({
+    slug: 'laundry',
+    name: 'Laundry and fabric care',
+    summary: 'Clothes, bedding and curtains',
+    h1: 'Laundry Services in Lahore',
+    includesTitle: 'Our laundry services',
+    intro: 'Get your clothes and household fabrics washed and pressed.',
+    includes: ['Wash and fold', 'Wash and iron', 'Ironing only', 'Dry cleaning', 'Blankets and quilts', 'Bed sheets and towels', 'Curtains'],
+    related: ['curtain-cleaning', 'mattress-cleaning', 'home-cleaning'],
+  }),
+  draft({
     slug: 'electrician',
     name: 'Electrician',
-    group: 'Technical maintenance',
-    title: 'Electrician in Lahore for Home & Office | Zee Services',
-    description:
-      'Need an electrician in Lahore? Send a photo or video of the problem and your area on WhatsApp. Zee Services is open 9 AM to 10 PM.',
-    h1: 'Electrician in Lahore',
     summary: 'Fans, lights, switches and wiring',
+    h1: 'Electrician in Lahore',
+    includesTitle: 'Our electrician services',
     intro: 'Get fans, lights, switches and wiring looked at in your home or office. Send a photo and we will tell you the price before the visit.',
     image: '/images/electrician-home-maintenance.jpg',
     alt: 'Electrician working on a home electrical fitting',
-    includes: ['Ceiling fans and exhaust fans', 'Lights, switches and sockets', 'Breakers and distribution boxes', 'Wiring faults and new points'],
-    benefits: ['Price shared before the visit', 'One number for electrical, plumbing and cleaning', 'Homes, shops and offices'],
-    process: [
-      ['Send a photo', 'Show us the fitting or the problem on WhatsApp, with your area.'],
-      ['Agree the price', 'We confirm the charges, the day and the time.'],
-      ['We do the work', 'The supply is switched off before any work starts.'],
-      ['Check together', 'Everything is switched on and tested in front of you.'],
-    ],
-    sections: [
-      { heading: 'What affects the price', text: 'The type of work, the number of points and any parts that need to be bought.' },
-      { heading: 'Burning smell or sparks?', text: 'Switch off the main breaker, keep away from the fitting and call us.' },
-    ],
-    faqs: [
-      { q: 'Do you bring the parts?', a: 'Tell us what is needed on WhatsApp. We agree who buys the parts before the visit.' },
-      { q: 'Do you work in offices and shops?', a: 'Yes. Send the details and your area for a price.' },
-    ],
-    related: ['deep-cleaning', 'solar-panel-cleaning', 'commercial-cleaning'],
-  },
+    includes: ['Ceiling fan and exhaust fan fitting and repair', 'Lights and chandelier fitting', 'Switches, sockets and boards', 'Breakers and distribution boxes', 'New wiring and new points', 'Short circuit and fault finding', 'UPS and battery connection', 'Water motor connection'],
+    related: ['plumber', 'ac-maintenance', 'handyman'],
+  }),
+  draft({
+    slug: 'plumber',
+    name: 'Plumbing',
+    summary: 'Leaks, taps, washrooms and water lines',
+    h1: 'Plumber in Lahore',
+    includesTitle: 'Our plumbing services',
+    intro: 'Get leaks, blocked drains and washroom fittings fixed in your home or office.',
+    includes: ['Water leak repair', 'Taps, mixers and showers', 'Wash basin and sink fitting', 'Toilet and flush tank repair', 'Blocked drains and sewer lines', 'Water pipe repair and new lines', 'Water motor fitting', 'Geyser water connection'],
+    related: ['electrician', 'water-tank-cleaning', 'handyman'],
+  }),
+  draft({
+    slug: 'ac-maintenance',
+    name: 'AC service and repair',
+    summary: 'Servicing, gas, repair and fitting',
+    h1: 'AC Service and Repair in Lahore',
+    includesTitle: 'Our AC services',
+    intro: 'Get your AC serviced, repaired or moved to a new place.',
+    includes: ['General AC service and wash', 'Indoor and outdoor unit cleaning', 'Gas check and refill', 'Cooling problems', 'Water leaking from the indoor unit', 'New AC installation', 'Removing and shifting an AC'],
+    related: ['electrician', 'appliance-repair', 'handyman'],
+  }),
+  draft({
+    slug: 'appliance-repair',
+    name: 'Appliance installation and repair',
+    summary: 'Fridge, washing machine, geyser and more',
+    h1: 'Home Appliance Repair in Lahore',
+    includesTitle: 'Our appliance services',
+    intro: 'Tell us the appliance, the brand and the problem, and we will tell you what can be done.',
+    includes: ['Refrigerator and freezer', 'Washing machine and dryer', 'Microwave oven', 'Geyser', 'Stove and cooking range', 'Water dispenser', 'New appliance installation'],
+    related: ['ac-maintenance', 'electrician', 'plumber'],
+  }),
+  draft({
+    slug: 'handyman',
+    name: 'Handyman',
+    summary: 'Small jobs around the house',
+    h1: 'Handyman Services in Lahore',
+    includesTitle: 'Our handyman services',
+    intro: 'One visit for the small jobs that have been waiting around your house.',
+    includes: ['Curtain rods and blinds', 'Shelves, frames and mirrors', 'TV wall mounting', 'Door locks and handles', 'Furniture assembly', 'Drilling and small repairs'],
+    related: ['electrician', 'plumber', 'painting'],
+  }),
+  draft({
+    slug: 'painting',
+    name: 'Painting',
+    summary: 'Walls, ceilings, doors and grills',
+    h1: 'House Painting Services in Lahore',
+    includesTitle: 'Our painting services',
+    intro: 'Get one room, the whole house or your office painted.',
+    includes: ['Interior walls and ceilings', 'Exterior walls', 'Doors, windows and grills', 'Wall putty and crack filling', 'Seepage and damp wall treatment', 'Wallpaper and decorative walls', 'Office and shop painting'],
+    related: ['construction-renovation', 'interior-design', 'handyman'],
+  }),
+  draft({
+    slug: 'construction-renovation',
+    name: 'Construction and renovation',
+    summary: 'New work, repairs and remodelling',
+    h1: 'Construction and Renovation in Lahore',
+    includesTitle: 'Our construction services',
+    intro: 'From a washroom upgrade to a new floor, tell us what you want to build or change.',
+    includes: ['House construction', 'House and portion renovation', 'Kitchen renovation', 'Washroom renovation', 'Tiles, marble and flooring', 'Plaster and brickwork', 'False ceiling', 'Roof repair and waterproofing'],
+    related: ['painting', 'interior-design', 'glass-aluminium'],
+  }),
+  draft({
+    slug: 'interior-design',
+    name: 'Interior design',
+    summary: 'Homes, offices and shops',
+    h1: 'Interior Design in Lahore',
+    includesTitle: 'Our interior design services',
+    intro: 'Plan a room, a full house or your office before the work starts.',
+    includes: ['Living rooms and bedrooms', 'Kitchens and wardrobes', 'Offices and shops', 'Ceiling and lighting design', 'Wall panels and wallpaper', 'Curtains and blinds', 'Furniture selection'],
+    related: ['painting', 'construction-renovation', 'glass-aluminium'],
+  }),
+  draft({
+    slug: 'glass-aluminium',
+    name: 'Glass, aluminium and fabrication',
+    summary: 'Windows, doors, cabins and steel work',
+    h1: 'Glass and Aluminium Work in Lahore',
+    includesTitle: 'Our glass, aluminium and steel services',
+    intro: 'Get windows, cabins, railings and steel work made and fitted to size.',
+    includes: ['Aluminium windows and doors', 'Glass doors and partitions', 'Shower cabins', 'Office cabins', 'Glass and steel railings', 'Gates and grills', 'Sheds and steel work'],
+    related: ['construction-renovation', 'interior-design', 'painting'],
+  }),
+  draft({
+    slug: 'gardening',
+    name: 'Gardening and landscaping',
+    summary: 'Lawns, plants and garden care',
+    h1: 'Gardening Services in Lahore',
+    includesTitle: 'Our gardening services',
+    intro: 'Regular care for your lawn, or a new look for the whole garden.',
+    includes: ['Grass cutting', 'Plant and hedge trimming', 'New plants and grass', 'Fertiliser and plant care', 'Garden cleaning', 'Garden design', 'Monthly gardener visits'],
+    related: ['home-cleaning', 'commercial-cleaning', 'pest-control'],
+  }),
+  draft({
+    slug: 'solar-installation',
+    name: 'Solar system installation',
+    summary: 'Homes, offices and shops',
+    h1: 'Solar System Installation in Lahore',
+    includesTitle: 'Our solar services',
+    intro: 'Send your electricity bill and a photo of your roof to start with a quote.',
+    includes: ['Site visit and system size', 'Solar panel installation', 'Inverter installation', 'Battery installation', 'Panel stands and wiring', 'System checks and repair', 'Solar panel cleaning'],
+    related: ['solar-panel-cleaning', 'electrician', 'security-smart-home'],
+  }),
+  draft({
+    slug: 'security-smart-home',
+    name: 'Security and smart home',
+    summary: 'Cameras, locks and alarms',
+    h1: 'CCTV and Smart Home Services in Lahore',
+    includesTitle: 'Our security and smart home services',
+    intro: 'Get cameras, locks and smart devices fitted in your home, shop or office.',
+    includes: ['CCTV camera installation', 'Camera repair and maintenance', 'Mobile viewing setup', 'Smart door locks', 'Video doorbells and intercoms', 'Alarm systems', 'Smart lights and switches'],
+    related: ['electrician', 'solar-installation', 'handyman'],
+  }),
+  draft({
+    slug: 'pest-control',
+    name: 'Pest control',
+    summary: 'Cockroaches, termites, rats and more',
+    h1: 'Pest Control in Lahore',
+    includesTitle: 'Our pest control services',
+    intro: 'Tell us which pest you see and where, and we will tell you the treatment and the price.',
+    includes: ['Cockroach treatment', 'Termite (deemak) treatment', 'Rat and mouse control', 'Ant treatment', 'Mosquito and fly spray', 'Lizard control', 'Homes, offices and restaurants'],
+    related: ['bed-bugs-treatment', 'deep-cleaning', 'mattress-cleaning'],
+  }),
+  draft({
+    slug: 'bed-bugs-treatment',
+    name: 'Bed bugs treatment',
+    summary: 'Beds, mattresses, sofas and rooms',
+    h1: 'Bed Bugs Treatment in Lahore',
+    includesTitle: 'Our bed bugs (khatmal) services',
+    intro: 'Get bed bugs treated in the bed, the mattress and the places they hide around it.',
+    includes: ['Inspection of the room', 'Beds and mattresses', 'Sofas and chairs', 'Cupboards and wall cracks', 'Carpets and curtains', 'Follow-up visit if needed'],
+    related: ['pest-control', 'mattress-cleaning', 'sofa-cleaning'],
+  }),
+  draft({
+    slug: 'facility-management',
+    name: 'Facility and property management',
+    summary: 'Offices, buildings and rented homes',
+    h1: 'Facility Management in Lahore',
+    includesTitle: 'Our facility management services',
+    intro: 'One contact for the cleaning, repairs and upkeep of your building.',
+    includes: ['Daily cleaning staff', 'Regular deep cleaning', 'Electrical and plumbing upkeep', 'AC and generator upkeep', 'Garden and outdoor areas', 'Pest control visits', 'Care of empty and rented homes'],
+    related: ['commercial-cleaning', 'electrician', 'pest-control'],
+  }),
+  draft({
+    slug: 'moving-services',
+    name: 'Moving and relocation',
+    summary: 'Homes and offices',
+    h1: 'Moving Services in Lahore',
+    includesTitle: 'Our moving services',
+    intro: 'Get your home or office packed, moved and set up again.',
+    includes: ['House shifting', 'Office shifting', 'Packing and unpacking', 'Loading and unloading', 'Furniture opening and fitting', 'Loader and truck', 'Cleaning before or after the move'],
+    related: ['home-cleaning', 'handyman', 'ac-maintenance'],
+  }),
+  draft({
+    slug: 'catering',
+    name: 'Food and catering',
+    summary: 'Family events and offices',
+    h1: 'Catering Services in Lahore',
+    includesTitle: 'Our catering services',
+    intro: 'Tell us the date, the number of guests and the menu you have in mind.',
+    includes: ['Weddings and family events', 'Birthdays and small parties', 'Office lunches and meetings', 'Daily office meals', 'Buffet setup', 'Serving staff', 'Crockery and tables'],
+    related: ['commercial-cleaning', 'home-cleaning', 'facility-management'],
+  }),
 ];
 
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
 
 const pages = (...slugs: string[]) => slugs.flatMap((slug) => getService(slug) ?? []);
 
-/** Cleaning leads, because most bookings come from it. `more` lists services that do not have their own page yet. */
+/** Cleaning leads, because most bookings come from it. */
 export const DIVISIONS = [
   {
     id: 'cleaning',
@@ -483,43 +660,36 @@ export const DIVISIONS = [
     name: 'Cleaning and hygiene',
     text: 'Our main work, for homes, offices and shops.',
     services: pages(
-      'sofa-cleaning', 'deep-cleaning', 'carpet-cleaning', 'home-cleaning', 'mattress-cleaning',
-      'curtain-cleaning', 'chair-cleaning', 'commercial-cleaning', 'water-tank-cleaning'
+      'sofa-cleaning', 'deep-cleaning', 'carpet-cleaning', 'home-cleaning', 'mattress-cleaning', 'curtain-cleaning',
+      'chair-cleaning', 'commercial-cleaning', 'water-tank-cleaning', 'chandelier-cleaning', 'laundry'
     ),
-    more: ['Laundry and fabric care'],
   },
   {
     id: 'technical',
     short: 'Repairs',
     name: 'Technical maintenance',
     text: 'Repairs and upkeep for your home or building.',
-    services: pages('electrician'),
-    more: ['Plumbing', 'AC service and repair', 'Appliance installation and repair', 'Handyman'],
+    services: pages('electrician', 'plumber', 'ac-maintenance', 'appliance-repair', 'handyman'),
   },
   {
     id: 'construction',
     short: 'Construction',
     name: 'Construction and interiors',
     text: 'From a fresh coat of paint to a full renovation.',
-    services: pages(),
-    more: ['Painting', 'Construction and renovation', 'Interior design', 'Glass, aluminium and fabrication', 'Gardening and landscaping'],
+    services: pages('painting', 'construction-renovation', 'interior-design', 'glass-aluminium', 'gardening'),
   },
   {
     id: 'energy',
     short: 'Solar and car',
     name: 'Solar, security and car care',
     text: 'Panels, cameras and your car.',
-    services: pages('solar-panel-cleaning', 'car-detailing'),
-    more: ['Solar system installation', 'Security and smart home'],
+    services: pages('solar-panel-cleaning', 'car-detailing', 'solar-installation', 'security-smart-home'),
   },
   {
     id: 'property',
     short: 'Property',
     name: 'Property and business support',
     text: 'Help with the jobs around your property.',
-    services: pages(),
-    more: ['Pest control', 'Bed bugs treatment', 'Facility and property management', 'Moving and relocation', 'Food and catering'],
+    services: pages('pest-control', 'bed-bugs-treatment', 'facility-management', 'moving-services', 'catering'),
   },
 ];
-
-export type Division = (typeof DIVISIONS)[number];

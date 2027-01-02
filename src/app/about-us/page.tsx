@@ -60,7 +60,7 @@ export default function AboutPage() {
           {DIVISIONS.map((d) => (
             <div key={d.id}>
               <h3 className="text-xl">{d.name}</h3>
-              <p className="mt-3 text-lg text-slate">{[...d.services.map((s) => s.name), ...d.more].join(', ')}</p>
+              <p className="mt-3 text-lg text-slate">{d.services.map((s) => s.name).join(', ')}</p>
               <Link href={`/services#${d.id}`} className="mt-3 inline-block font-bold underline underline-offset-4 decoration-line hover:text-leaf">
                 See details
               </Link>

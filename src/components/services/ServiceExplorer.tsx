@@ -84,8 +84,8 @@ export const ServiceExplorer = () => {
           <h3 className="text-2xl lg:text-3xl">{d.name}</h3>
           <p className="mt-1.5 text-lg text-slate">{d.text}</p>
           <ul className="mt-5 grid grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-5">
-            {[...d.services, ...d.more].map((service) => (
-              <li key={typeof service === 'string' ? service : service.slug}>
+            {d.services.map((service) => (
+              <li key={service.slug}>
                 <ServiceTile service={service} />
               </li>
             ))}
