@@ -8,7 +8,6 @@ import { DIVISIONS } from '@/data/services';
 import { COMPANY_CONFIG, createWhatsAppLink } from '@/data/companyConfig';
 
 const NAV_LINKS = [
-  { label: 'Our work', href: '/projects' },
   { label: 'Reviews', href: '/reviews' },
   { label: 'About us', href: '/about-us' },
   { label: 'Contact us', href: '/contact-us' },

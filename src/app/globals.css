@@ -76,3 +76,10 @@
     transition: none !important;
   }
 }
+
+/* Chrome and Edge before version 88 ignore aspect-ratio, which squashes the photo tiles. */
+@supports not (aspect-ratio: 1) {
+  [class*='aspect-'] {
+    min-height: 15rem;
+  }
+}

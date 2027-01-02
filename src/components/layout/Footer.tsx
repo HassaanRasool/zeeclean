@@ -39,7 +39,6 @@ export const Footer = () => (
 const COMPANY_LINKS: [string, string][] = [
   ['About us', '/about-us'],
   ['All services', '/services'],
-  ['Our work', '/projects'],
   ['Reviews', '/reviews'],
   ['Contact us', '/contact-us'],
   ['Become a partner', '/become-a-partner'],

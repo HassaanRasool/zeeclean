@@ -1,4 +1,3 @@
-import { Quote } from 'lucide-react';
 import { GoogleRating } from '@/components/GoogleRating';
 import { PageIntro } from '@/components/PageIntro';
 import { PageShell } from '@/components/layout/PageShell';
@@ -9,7 +8,7 @@ export const metadata = {
   robots: { index: false },
 };
 
-/** Preview layout. Replace the placeholders with real Google reviews before this goes live. */
+/** Add chosen reviews here, word for word from Google, and remove noindex then. */
 export default function ReviewsPage() {
   return (
     <PageShell>
@@ -17,19 +16,18 @@ export default function ReviewsPage() {
         <GoogleRating />
       </PageIntro>
       <section className="wrap py-16 lg:py-24">
-        <ul className="grid lg:grid-cols-3 gap-4 lg:gap-6">
-          {['Sofa cleaning', 'Deep cleaning', 'Carpet cleaning'].map((service) => (
-            <li key={service} className="rounded-3xl border-2 border-dashed border-line p-6 lg:p-8">
-              <Quote className="w-8 h-8 text-leaf" />
-              <p className="mt-4 text-lg">Yahan customer ka asli Google review aayega, unhi ke alfaaz mein.</p>
-              <p className="mt-5 font-bold">Customer ka naam</p>
-              <p className="text-slate">{service}</p>
-            </li>
-          ))}
-        </ul>
-        <a href="https://g.page/r/CTyetcytCu0sEBM/review" target="_blank" rel="noopener noreferrer" className="btn mt-10 bg-navy text-white hover:bg-deep">
-          Write a review on Google
-        </a>
+        <h2 className="text-3xl lg:text-4xl">Read them on Google</h2>
+        <p className="mt-4 max-w-2xl text-lg text-slate">
+          Our reviews are on our Google Business Profile, written by our customers. If we have worked for you, please add yours.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-4">
+          <a href="https://g.page/r/CTyetcytCu0sEBM" target="_blank" rel="noopener noreferrer" className="btn bg-navy text-white hover:bg-deep">
+            Read reviews on Google
+          </a>
+          <a href="https://g.page/r/CTyetcytCu0sEBM/review" target="_blank" rel="noopener noreferrer" className="btn border border-line hover:border-leaf">
+            Write a review
+          </a>
+        </div>
       </section>
     </PageShell>
   );
