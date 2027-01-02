@@ -1,5 +1,5 @@
 import {
-  AirVent, BedDouble, Bug, Building2, Cctv, Gem, Hammer, HardHat, Lamp, PaintRoller, PanelsTopLeft, Refrigerator, ShowerHead, Sun, Trees, Truck, UtensilsCrossed, WashingMachine, Wrench,
+  AirVent, BedDouble, Bug, Building2, Cctv, CookingPot, Disc3, Droplets, Gem, Hammer, HardHat, Lamp, PaintRoller, PanelsTopLeft, PartyPopper, Refrigerator, ShowerHead, ShieldCheck, ShoppingBag, Sun, Trees, Truck, UtensilsCrossed, WashingMachine, Wrench,
 } from 'lucide-react';
 
 const ICONS: Record<string, typeof Wrench> = {
@@ -20,7 +20,13 @@ const ICONS: Record<string, typeof Wrench> = {
   'bed-bugs-treatment': BedDouble,
   'facility-management': Building2,
   'moving-services': Truck,
-  catering: UtensilsCrossed,
+  'floor-polishing': Disc3,
+  sanitization: ShieldCheck,
+  'water-filtration': Droplets,
+  'event-catering': PartyPopper,
+  'office-meals': UtensilsCrossed,
+  'pakistani-food': CookingPot,
+  'home-food-delivery': ShoppingBag,
 };
 
 /** Stands in for the photo of a service that does not have one yet. */

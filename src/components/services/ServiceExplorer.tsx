@@ -2,11 +2,11 @@
 
 import { useParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Building2, HardHat, SprayCan, Sun, Wrench } from 'lucide-react';
+import { Building2, HardHat, SprayCan, Sun, UtensilsCrossed, Wrench } from 'lucide-react';
 import { ServiceTile } from '@/components/services/ServiceTile';
 import { DIVISIONS } from '@/data/services';
 
-const ICONS = [SprayCan, Wrench, HardHat, Sun, Building2];
+const ICONS = [SprayCan, Wrench, HardHat, Sun, Building2, UtensilsCrossed];
 
 /** One button per service group. Only the chosen group's services show, and all of them stay in the HTML for search engines. */
 export const ServiceExplorer = () => {

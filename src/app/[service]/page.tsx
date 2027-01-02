@@ -22,9 +22,7 @@ export const generateStaticParams = () => SERVICES.map((s) => ({ service: s.slug
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = getService((await params).service);
-  if (!service) return {};
-  const metadata = pageMetadata(`/${service.slug}`, service.title, service.description, service.image);
-  return service.draft ? { ...metadata, robots: { index: false } } : metadata;
+  return service ? pageMetadata(`/${service.slug}`, service.title, service.description, service.image) : {};
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -33,7 +31,6 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <PageShell service={service.name}>
-      {!service.draft && (
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -46,7 +43,6 @@ export default async function ServicePage({ params }: Props) {
           provider: { '@id': `${SITE_URL}/#business` },
         }}
       />
-      )}
       <PhotoHero
         image={service.image}
         alt={service.alt}

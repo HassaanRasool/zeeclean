@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { HeartPulse, IdCard } from 'lucide-react';
 import { createWhatsAppLink } from '@/data/companyConfig';
 
@@ -18,7 +19,14 @@ export const ComingSoon = () => (
           <li key={name} className="rounded-3xl border-2 border-dashed border-white/30 p-6 lg:p-8">
             <Icon className="w-9 h-9 text-parrot" />
             <h3 className="mt-4 text-2xl">{name}</h3>
-            <p className="mt-2 text-lg text-white/80">{text}</p>
+            <p className="mt-2 text-lg text-white/80">
+              {text}{' '}
+              {name === 'Healthcare support' && (
+                <Link href="/healthcare-support" className="underline underline-offset-4 hover:text-parrot">
+                  See what we are planning
+                </Link>
+              )}
+            </p>
             <a
               href={createWhatsAppLink(`Hi Zee Services! Please tell me when ${name} starts.`)}
               target="_blank"

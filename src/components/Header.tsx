@@ -32,7 +32,7 @@ export const Header = () => {
               Services <ChevronDown className="w-4 h-4" />
             </Link>
             <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity absolute inset-x-0 top-full bg-white border-y border-line shadow-xl">
-              <div className="wrap py-8 grid grid-cols-[1.9fr_1fr_1fr] gap-x-8 gap-y-7">
+              <div className="wrap py-8 grid grid-cols-[1.8fr_1fr_1fr_1.1fr] gap-x-7 gap-y-7">
                 {DIVISIONS.map((d, i) => (
                   <div key={d.id} className={i === 0 ? 'row-span-2' : ''}>
                     <Link href={`/services#${d.id}`} className="text-slate font-medium hover:text-leaf">
