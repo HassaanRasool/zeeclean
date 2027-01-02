@@ -477,7 +477,7 @@ export const SERVICES: Service[] = [
     includesTitle: 'Our floor care services',
     intro: 'Bring back the shine on indoor floors and clear built-up dirt from outdoor areas.',
     image: '/images/polished-marble-floor.jpg',
-    alt: 'Bright hallway with a clean, shiny marble floor',
+    alt: 'Wide hallway with a polished, shiny stone floor',
     includes: [
       'Marble floor polishing',
       'Chips and terrazzo floor polishing',
@@ -933,7 +933,7 @@ export const SERVICES: Service[] = [
     includesTitle: 'Our solar services',
     intro: 'Solar systems planned around your electricity use, roof and budget.',
     image: '/images/solar-panel-installation.jpg',
-    alt: 'Man in safety glasses fitting a solar panel on a roof',
+    alt: 'Worker in a hard hat fixing solar panels with a drill',
     includes: [
       'Solar panel installation',
       'On-grid and hybrid solar systems',
