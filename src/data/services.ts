@@ -445,6 +445,8 @@ export const SERVICES: Service[] = [
     h1: 'Chandelier Cleaning in Lahore',
     includesTitle: 'Our chandelier cleaning services',
     intro: 'Careful, piece-by-piece cleaning for chandeliers and hanging lights in homes, halls and offices.',
+    image: '/images/crystal-chandelier.jpg',
+    alt: 'Gold and crystal chandelier hanging from a decorated ceiling',
     includes: [
       'Crystal chandeliers',
       'Glass and metal chandeliers',
@@ -474,6 +476,8 @@ export const SERVICES: Service[] = [
     h1: 'Floor Polishing and Pressure Washing in Lahore',
     includesTitle: 'Our floor care services',
     intro: 'Bring back the shine on indoor floors and clear built-up dirt from outdoor areas.',
+    image: '/images/polished-marble-floor.jpg',
+    alt: 'Bright hallway with a clean, shiny marble floor',
     includes: [
       'Marble floor polishing',
       'Chips and terrazzo floor polishing',
@@ -503,6 +507,8 @@ export const SERVICES: Service[] = [
     h1: 'Sanitization and Disinfection in Lahore',
     includesTitle: 'Our sanitization services',
     intro: 'Disinfection of rooms, washrooms and frequently touched surfaces for homes and workplaces.',
+    image: '/images/sanitizing-surface-spray.jpg',
+    alt: 'Gloved hands wiping a remote control beside a disinfectant spray bottle',
     includes: [
       'Homes and apartments',
       'Offices and meeting rooms',
@@ -532,6 +538,8 @@ export const SERVICES: Service[] = [
     h1: 'Laundry and Fabric Care in Lahore',
     includesTitle: 'Our laundry services',
     intro: 'Laundry, dry cleaning and pressing for households, offices and institutions.',
+    image: '/images/ironed-shirts-laundry.jpg',
+    alt: 'Iron and folded clothes on an ironing board with shirts hanging below',
     includes: [
       'Laundry services',
       'Dry cleaning',
@@ -595,6 +603,8 @@ export const SERVICES: Service[] = [
     h1: 'Plumbing and Sanitary Services in Lahore',
     includesTitle: 'Our plumbing services',
     intro: 'Plumbing repairs, sanitary fittings and water lines for homes and workplaces.',
+    image: '/images/plumbing-pipe-fitting.jpg',
+    alt: 'Hands fitting water pipes together',
     includes: [
       'Plumbing installation and repair',
       'Water supply and drainage systems',
@@ -627,6 +637,8 @@ export const SERVICES: Service[] = [
     h1: 'AC, HVAC and Refrigeration Services in Lahore',
     includesTitle: 'Our AC and cooling services',
     intro: 'Installation, servicing and repair of air conditioning, ventilation and refrigeration.',
+    image: '/images/split-air-conditioner.jpg',
+    alt: 'White split air conditioner on a wall',
     includes: [
       'AC installation and maintenance',
       'AC servicing and repair',
@@ -658,6 +670,8 @@ export const SERVICES: Service[] = [
     h1: 'Home Appliance Repair in Lahore',
     includesTitle: 'Our appliance services',
     intro: 'Repair, installation and care for the appliances your household depends on.',
+    image: '/images/home-appliance-repair.jpg',
+    alt: 'Repair technician holding the panel of a home appliance in a workshop',
     includes: [
       'Washing machine repair',
       'Refrigerator and freezer repair',
@@ -687,6 +701,8 @@ export const SERVICES: Service[] = [
     h1: 'Handyman and General Maintenance in Lahore',
     includesTitle: 'Our handyman services',
     intro: 'One visit for the small repairs and fittings that keep getting postponed.',
+    image: '/images/handyman-window-repair.jpg',
+    alt: 'Man using a cordless drill to fix a window frame',
     includes: [
       'Furniture assembly and repair',
       'Door and lock maintenance',
@@ -717,6 +733,8 @@ export const SERVICES: Service[] = [
     h1: 'Water Management Solutions in Lahore',
     includesTitle: 'Our water management services',
     intro: 'Filtration, RO plants, pumps and tank care for homes and businesses.',
+    image: '/images/tap-water-filter.jpg',
+    alt: 'Bottle being filled from a kitchen tap with a water filter attached',
     includes: [
       'Water filtration systems',
       'RO plant installation and maintenance',
@@ -746,6 +764,8 @@ export const SERVICES: Service[] = [
     h1: 'Painting and Decorative Solutions in Lahore',
     includesTitle: 'Our painting services',
     intro: 'Interior and exterior painting with the surface preparation that makes a finish last.',
+    image: '/images/wall-painting-roller.jpg',
+    alt: 'Painter using a roller to paint a wall white',
     includes: [
       'Interior and exterior painting',
       'Residential and commercial painting',
@@ -779,6 +799,8 @@ export const SERVICES: Service[] = [
     h1: 'Construction and Renovation in Lahore',
     includesTitle: 'Our construction services',
     intro: 'Building, renovation and finishing work for homes, offices and commercial property.',
+    image: '/images/house-under-construction.jpg',
+    alt: 'Concrete house under construction against a blue sky',
     includes: [
       'Residential and commercial construction',
       'Grey structure construction',
@@ -812,6 +834,8 @@ export const SERVICES: Service[] = [
     h1: 'Interior Design and Decoration in Lahore',
     includesTitle: 'Our interior design services',
     intro: 'Well-planned interiors for homes, offices and commercial spaces.',
+    image: '/images/modern-living-room-interior.jpg',
+    alt: 'Modern living room with sofas, plants and soft ceiling lights',
     includes: [
       'Residential interior design',
       'Commercial interior design',
@@ -844,6 +868,8 @@ export const SERVICES: Service[] = [
     h1: 'Glass, Aluminium and Fabrication in Lahore',
     includesTitle: 'Our glass, aluminium and steel services',
     intro: 'Made-to-measure glass, aluminium and steel work for homes and businesses.',
+    image: '/images/glass-office-doors.jpg',
+    alt: 'Glass doors opening into an office meeting room',
     includes: [
       'Aluminium doors and windows',
       'Glass partitions',
@@ -874,6 +900,8 @@ export const SERVICES: Service[] = [
     h1: 'Gardening and Landscaping in Lahore',
     includesTitle: 'Our gardening services',
     intro: 'Garden care and landscape design for homes, offices and housing projects.',
+    image: '/images/gardener-trimming-plants.jpg',
+    alt: 'Gardener trimming flowering plants in a garden',
     includes: [
       'Garden maintenance',
       'Lawn installation and mowing',
@@ -904,6 +932,8 @@ export const SERVICES: Service[] = [
     h1: 'Solar Energy and Power Solutions in Lahore',
     includesTitle: 'Our solar services',
     intro: 'Solar systems planned around your electricity use, roof and budget.',
+    image: '/images/solar-panel-installation.jpg',
+    alt: 'Man in safety glasses fitting a solar panel on a roof',
     includes: [
       'Solar panel installation',
       'On-grid and hybrid solar systems',
@@ -933,6 +963,8 @@ export const SERVICES: Service[] = [
     h1: 'Security and Smart Home Solutions in Lahore',
     includesTitle: 'Our security and smart home services',
     intro: 'Cameras, locks, alarms and automation for homes, shops and offices.',
+    image: '/images/cctv-security-cameras.jpg',
+    alt: 'Two CCTV security cameras on a dark wall',
     includes: [
       'CCTV installation',
       'Security camera maintenance',
@@ -963,6 +995,8 @@ export const SERVICES: Service[] = [
     h1: 'Pest Control Services in Lahore',
     includesTitle: 'Our pest control services',
     intro: 'Treatment and prevention for homes, restaurants, offices and warehouses.',
+    image: '/images/pest-control-fumigation.jpg',
+    alt: 'Worker in protective clothing fumigating a storage area',
     includes: [
       'Bed bug treatment',
       'Termite control',
@@ -994,6 +1028,8 @@ export const SERVICES: Service[] = [
     h1: 'Bed Bugs Treatment in Lahore',
     includesTitle: 'Our bed bugs (khatmal) services',
     intro: 'Treatment for beds, mattresses and the hidden places around them.',
+    image: '/images/clean-mattress-bedroom.jpg',
+    alt: 'Clean uncovered mattress in a bright bedroom',
     includes: [
       'Inspection of the room',
       'Beds and mattresses',
@@ -1023,6 +1059,8 @@ export const SERVICES: Service[] = [
     h1: 'Facility and Property Management in Lahore',
     includesTitle: 'Our facility management services',
     intro: 'One contact for the cleaning, maintenance and upkeep of your property.',
+    image: '/images/office-building-lobby.jpg',
+    alt: 'Clean, bright lobby of an office building',
     includes: [
       'Residential facility management',
       'Commercial facility management',
@@ -1053,6 +1091,8 @@ export const SERVICES: Service[] = [
     h1: 'Moving, Shifting and Relocation in Lahore',
     includesTitle: 'Our moving services',
     intro: 'Organised house shifting and office relocation, from packing to setting up again.',
+    image: '/images/moving-sofa-indoors.jpg',
+    alt: 'Mover carrying a green sofa through a doorway',
     includes: [
       'Residential shifting',
       'Office relocation',
@@ -1117,6 +1157,8 @@ export const SERVICES: Service[] = [
     h1: 'Wedding and Event Catering in Lahore',
     includesTitle: 'Our event catering services',
     intro: 'Pakistani cuisine and organised service for weddings, parties and family events.',
+    image: '/images/catering-buffet-dishes.jpg',
+    alt: 'Hot dishes being served at a catering buffet',
     includes: [
       'Wedding catering',
       'Birthday and family event catering',
@@ -1146,6 +1188,8 @@ export const SERVICES: Service[] = [
     h1: 'Corporate Catering and Office Meals in Lahore',
     includesTitle: 'Our corporate food services',
     intro: 'Regular meals and event catering for offices, schools and institutions.',
+    image: '/images/office-lunch-box.jpg',
+    alt: 'Packed rice and vegetable lunch on an office desk',
     includes: [
       'Corporate catering',
       'Office meal supply',
@@ -1175,6 +1219,8 @@ export const SERVICES: Service[] = [
     h1: 'Biryani, BBQ, Handi and Daig in Lahore',
     includesTitle: 'Our traditional food services',
     intro: 'Traditional Pakistani food cooked to order for gatherings large and small.',
+    image: '/images/biryani-with-raita.jpg',
+    alt: 'Plate of biryani with raita and fresh salad',
     includes: [
       'Biryani and pulao',
       'BBQ',
@@ -1204,6 +1250,8 @@ export const SERVICES: Service[] = [
     h1: 'Home Food Delivery in Lahore',
     includesTitle: 'Our home food services',
     intro: 'Home meals for busy families, working people and elderly parents.',
+    image: '/images/food-delivery-box.jpg',
+    alt: 'Hands holding a packed cardboard food box',
     includes: [
       'Breakfast, lunch and dinner arrangements',
       'Home food delivery',
