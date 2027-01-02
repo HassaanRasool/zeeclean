@@ -95,7 +95,6 @@ export const SERVICES: Service[] = [
       },
     ],
     faqs: [
-      { q: 'How much do house cleaning services cost in Lahore?', a: 'It depends on the size of the house, the number of washrooms and its condition. Send the number of rooms and your area on WhatsApp, and you get the price before you book.' },
       { q: 'How do I choose the best cleaning services in Lahore?', a: 'Ask for a clear price before the visit, check recent Google reviews, and confirm exactly what is included. With Zee Services, you can send photos on WhatsApp and get the price before you book.' },
       { q: 'Is there a house cleaning service near me in Lahore?', a: 'Our team comes to you, so you do not need to find a shop nearby. We visit homes and offices across Lahore, daily from 9 AM to 10 PM. Send your area on WhatsApp to check the next free time.' },
       { q: 'Do you clean apartments too?', a: 'Yes. We clean houses, portions and apartments. Send us the number of rooms and your area.' },
@@ -404,8 +403,8 @@ export const SERVICES: Service[] = [
       { heading: 'How often to clean your tank', text: 'Every six months is a sensible habit for most homes. Clean it sooner if you notice mud, smell or a change in colour.' },
     ],
     faqs: [
-      { q: 'What is the price of water tank cleaning in Lahore?', a: 'We quote by the type, size and condition of the tank, and how easy it is to reach. Send the size and a photo on WhatsApp to get your price.' },
       { q: 'Should I empty the tank first?', a: 'Turn off the motor and use up as much water as you can. It saves both water and time.' },
+      { q: 'How is the price decided?', a: 'By the type, size and condition of the tank, and how easy it is to reach.' },
     ],
     related: ['deep-cleaning', 'solar-panel-cleaning', 'home-cleaning'],
   },
