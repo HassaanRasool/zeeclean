@@ -1,7 +1,9 @@
+import Link from 'next/link';
 import { PhotoHero } from '@/components/PhotoHero';
 import { QuickQuote } from '@/components/home/QuickQuote';
-import { ServiceList } from '@/components/home/ServiceList';
+import { ServiceExplorer } from '@/components/services/ServiceExplorer';
 import { PageShell, quoteLink } from '@/components/layout/PageShell';
+import { GoogleRating } from '@/components/GoogleRating';
 import { COMPANY_CONFIG } from '@/data/companyConfig';
 
 export const HomePage = () => (
@@ -21,6 +23,19 @@ export const HomePage = () => (
       <p>{COMPANY_CONFIG.tagline}.</p>
     </PhotoHero>
     <QuickQuote />
-    <ServiceList />
+    <section className="wrap py-14 lg:py-20">
+      <h2 className="mb-6 lg:mb-8 text-3xl lg:text-4xl">
+        Our services <span className="text-leaf">in Lahore</span>
+      </h2>
+      <ServiceExplorer />
+    </section>
+    <section className="bg-fog">
+      <div className="wrap py-12 lg:py-16 flex flex-wrap items-center justify-between gap-6">
+        <GoogleRating />
+        <Link href="/reviews" className="btn bg-navy text-white hover:bg-deep">
+          Read our reviews
+        </Link>
+      </div>
+    </section>
   </PageShell>
 );

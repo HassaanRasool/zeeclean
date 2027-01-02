@@ -20,6 +20,6 @@ export const PageShell = ({ service, children }: { service?: string; children: R
 export const quoteLink = (service?: string) =>
   createWhatsAppLink(
     service
-      ? `Hi Zee Services! I need ${service.toLowerCase()}. Please share the price and available time.`
+      ? `Hi Zee Services! I need ${service.toLowerCase().replace(/^ac /, 'AC ')}. Please share the price and available time.`
       : 'Hi Zee Services! I visited your website and would like a price and available time.'
   );

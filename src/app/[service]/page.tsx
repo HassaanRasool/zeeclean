@@ -8,6 +8,7 @@ import { PhotoHero } from '@/components/PhotoHero';
 import { FaqSection } from '@/components/faq/FaqSection';
 import { PageShell, quoteLink } from '@/components/layout/PageShell';
 import { QuoteSection } from '@/components/lead/QuoteSection';
+import { ServiceIcon } from '@/components/services/ServiceIcon';
 import { ServiceCard } from '@/components/services/ServiceCard';
 import { SITE_URL } from '@/data/companyConfig';
 import { SERVICES, getService } from '@/data/services';
@@ -45,6 +46,7 @@ export default async function ServicePage({ params }: Props) {
       <PhotoHero
         image={service.image}
         alt={service.alt}
+        icon={<ServiceIcon slug={service.slug} className="w-32 h-32 lg:w-52 lg:h-52 text-parrot" />}
         whatsappUrl={quoteLink(service.name)}
         title={<LahoreTitle text={service.h1} />}
         breadcrumbs={
@@ -63,7 +65,7 @@ export default async function ServicePage({ params }: Props) {
       <div className="wrap relative -mt-12 lg:-mt-24">
         <section className="rounded-3xl bg-white border border-line p-6 lg:p-12 grid lg:grid-cols-2 gap-10 lg:gap-16 shadow-[0_10px_30px_-12px_rgb(6_23_53/0.25)]">
           <div>
-            <h2 className="text-3xl">What is included</h2>
+            <h2 className="text-3xl">{service.includesTitle ?? 'What is included'}</h2>
             <TickList items={service.includes} />
           </div>
           <div>

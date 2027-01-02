@@ -1,9 +1,7 @@
 import { PageIntro } from '@/components/PageIntro';
 import { PageShell } from '@/components/layout/PageShell';
 import { ComingSoon } from '@/components/services/ComingSoon';
-import { RepairServices } from '@/components/services/RepairServices';
-import { ServiceCard } from '@/components/services/ServiceCard';
-import { SERVICE_GROUPS } from '@/data/services';
+import { ServiceExplorer } from '@/components/services/ServiceExplorer';
 import { pageMetadata } from '@/lib/pageMetadata';
 
 export const metadata = pageMetadata(
@@ -16,23 +14,12 @@ export default function ServicesPage() {
   return (
     <PageShell>
       <PageIntro name="Services" path="/services" title="Home and Facility Services in Lahore">
-        <p>Pick a service to see what is included and how it works. Not sure which one you need? Send us a photo on WhatsApp.</p>
+        <p>Choose a group, then pick a service to see what is included and how it works. Not sure which one you need? Send us a photo on WhatsApp.</p>
       </PageIntro>
-      <div className="wrap py-16 lg:py-24 space-y-16">
-        {SERVICE_GROUPS.map(({ group, services }) => (
-          <section key={group}>
-            <h2 className="text-3xl lg:text-4xl">{group}</h2>
-            <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
-              {services.map((service) => (
-                <li key={service.slug}>
-                  <ServiceCard service={service} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-      <RepairServices />
+      <section className="wrap py-10 lg:py-16">
+        <h2 className="sr-only">Service groups</h2>
+        <ServiceExplorer />
+      </section>
       <ComingSoon />
     </PageShell>
   );

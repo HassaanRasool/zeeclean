@@ -1,7 +1,7 @@
 'use client';
 
 import { WHATSAPP_URL, createWhatsAppLink } from '@/data/companyConfig';
-import { REPAIR_SERVICES, SERVICES } from '@/data/services';
+import { ServiceOptions } from '@/components/services/ServiceOptions';
 import { readField } from '@/lib/formFields';
 import { trackLead } from '@/lib/tracking';
 
@@ -33,9 +33,7 @@ export const QuickQuote = () => {
         <label className="font-bold">
           What do you need?
           <select id="quote-service" defaultValue="Sofa cleaning" className={FIELD}>
-            {[...SERVICES.map((s) => s.name), ...REPAIR_SERVICES].map((name) => (
-              <option key={name}>{name}</option>
-            ))}
+            <ServiceOptions />
           </select>
         </label>
         <label className="font-bold">
