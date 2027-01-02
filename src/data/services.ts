@@ -36,7 +36,7 @@ type PortfolioEntry = Pick<Service, 'slug' | 'name' | 'title' | 'description' | 
 /** Pages from the owner's service portfolio of 2 January 2027. No rates are confirmed for them yet. */
 const portfolio = ({ label, about, priceDependsOn, ...service }: PortfolioEntry): Service => ({
   ...service,
-  benefits: ['Price agreed before the work starts', 'One number for all your home and office services', 'Open daily, 9 AM to 10 PM'],
+  benefits: ['Price agreed before the work starts', 'One number for all your home and office services', 'Bookings open 24 hours, every day'],
   process: [
     ['Send the details', 'Tell us what you need on WhatsApp, with photos and your area.'],
     ['Agree the price', 'We confirm the price, the day and the time.'],
@@ -50,7 +50,7 @@ const portfolio = ({ label, about, priceDependsOn, ...service }: PortfolioEntry)
   faqs: [
     ...service.faqs,
     { q: `How do I get a price for ${label}?`, a: 'Send the details and a few photos on WhatsApp, or fill in the form on this page. We confirm the price before the work starts.' },
-    { q: 'Which areas and hours do you cover?', a: 'We work across Lahore and answer messages and calls daily from 9 AM to 10 PM.' },
+    { q: 'Which areas and hours do you cover?', a: 'We work across Lahore and take bookings by message and call 24 hours a day.' },
   ],
 });
 
@@ -60,7 +60,7 @@ export const SERVICES: Service[] = [
     name: 'Home cleaning',
     title: 'Home & House Cleaning Services in Lahore | Zee Services',
     description:
-      'Home cleaning services in Lahore for houses and apartments. Send your home size and area on WhatsApp for a clear quote. Open 9 AM to 10 PM.',
+      'Home cleaning services in Lahore for houses and apartments. Send your home size and area on WhatsApp for a clear quote. Book 24 hours a day.',
     h1: 'Home Cleaning Services in Lahore',
     summary: 'Rooms, kitchen, washrooms and floors',
     intro: 'Our house cleaning team visits homes and apartments across Lahore. Tell us how many rooms you have and we will quote for the whole job.',
@@ -96,7 +96,7 @@ export const SERVICES: Service[] = [
     ],
     faqs: [
       { q: 'How do I choose the best cleaning services in Lahore?', a: 'Ask for a clear price before the visit, check recent Google reviews, and confirm exactly what is included. With Zee Services, you can send photos on WhatsApp and get the price before you book.' },
-      { q: 'Is there a house cleaning service near me in Lahore?', a: 'Our team comes to you, so you do not need to find a shop nearby. We visit homes and offices across Lahore, daily from 9 AM to 10 PM. Send your area on WhatsApp to check the next free time.' },
+      { q: 'Is there a house cleaning service near me in Lahore?', a: 'Our team comes to you, so you do not need to find a shop nearby. We visit homes and offices across Lahore, and you can book 24 hours a day. Send your area on WhatsApp to check the next free time.' },
       { q: 'Do you clean apartments too?', a: 'Yes. We clean houses, portions and apartments. Send us the number of rooms and your area.' },
       { q: 'Do I need to be at home?', a: 'Someone should be there to open the house, show the team around and check the work at the end.' },
       { q: 'Can I add sofa or carpet cleaning?', a: 'Yes. Sofa cleaning is Rs. 350 per seat and carpet cleaning is Rs. 25 per sq ft. Mention it when you book.' },
@@ -159,7 +159,7 @@ export const SERVICES: Service[] = [
       { q: 'How should I prepare my home?', a: 'Put away cash, jewellery and breakable items, and clear the kitchen counters if you can.' },
       { q: 'Are sofas and carpets included?', a: 'They are separate services with their own rates, and you can add them to the same visit.' },
       { q: 'Do you clean after construction or painting?', a: 'Yes. Send photos of the dust, paint and cement marks, because they affect the time and the price.' },
-      { q: 'Which areas and hours do you cover?', a: 'We work across Lahore and answer messages and calls daily from 9 AM to 10 PM.' },
+      { q: 'Which areas and hours do you cover?', a: 'We work across Lahore and take bookings by message and call 24 hours a day.' },
     ],
     related: ['home-cleaning', 'sofa-cleaning', 'carpet-cleaning', 'commercial-cleaning'],
   },
@@ -202,7 +202,7 @@ export const SERVICES: Service[] = [
       },
     ],
     faqs: [
-      { q: 'Is there a sofa cleaning service near me in Lahore?', a: 'Our team comes to you, so you do not need to find a shop nearby. We visit homes and offices across Lahore, daily from 9 AM to 10 PM. Send your area on WhatsApp to check the next free time.' },
+      { q: 'Is there a sofa cleaning service near me in Lahore?', a: 'Our team comes to you, so you do not need to find a shop nearby. We visit homes and offices across Lahore, and you can book 24 hours a day. Send your area on WhatsApp to check the next free time.' },
       { q: 'How long does the sofa take to dry?', a: 'It depends on the fabric, the weather and the airflow in the room. Keep a fan on and avoid sitting on it until it feels dry.' },
       { q: 'Will every stain come out?', a: 'Many marks lift or fade, but old dye, ink and burn marks may not. Send a photo and we will tell you honestly.' },
       { q: 'Do you also clean dining chairs?', a: 'Yes. Send us the number of chairs and a photo for a price.' },
@@ -240,7 +240,7 @@ export const SERVICES: Service[] = [
       },
     ],
     faqs: [
-      { q: 'Is there a carpet cleaning service near me in Lahore?', a: 'Our team comes to you, so you do not need to find a shop nearby. We visit homes and offices across Lahore, daily from 9 AM to 10 PM. Send your area on WhatsApp to check the next free time.' },
+      { q: 'Is there a carpet cleaning service near me in Lahore?', a: 'Our team comes to you, so you do not need to find a shop nearby. We visit homes and offices across Lahore, and you can book 24 hours a day. Send your area on WhatsApp to check the next free time.' },
       { q: 'How do I measure my carpet?', a: 'Measure the length and width in feet and multiply them. A rough size is enough for a first quote.' },
       { q: 'How long until I can use the room?', a: 'Drying time depends on carpet thickness and airflow. Keep fans on and avoid walking on it with shoes until it is dry.' },
       { q: 'Do you clean office carpets?', a: 'Yes. Share the total area and a time that suits your office.' },
@@ -273,7 +273,7 @@ export const SERVICES: Service[] = [
     ],
     faqs: [
       { q: 'Is there a minimum number of chairs?', a: 'Send us the number and your area on WhatsApp and we will confirm.' },
-      { q: 'Can you clean office chairs in the evening?', a: 'We work until 10 PM every day, so evening slots can be arranged.' },
+      { q: 'Can you clean office chairs in the evening?', a: 'Evening visits can be arranged. Tell us the time that suits you when you book.' },
     ],
     related: ['sofa-cleaning', 'commercial-cleaning'],
   },
@@ -373,7 +373,7 @@ export const SERVICES: Service[] = [
       },
     ],
     faqs: [
-      { q: 'Can you clean after office hours?', a: 'We are open until 10 PM every day, so evenings and weekends can be arranged.' },
+      { q: 'Can you clean after office hours?', a: 'Evening and weekend visits can be arranged. Tell us the time that suits you when you book.' },
       { q: 'Do you clean carpets and chairs as well?', a: 'Yes. Carpet cleaning is Rs. 25 per sq ft. Chairs are quoted by number.' },
     ],
     related: ['carpet-cleaning', 'chair-cleaning', 'deep-cleaning'],
@@ -444,7 +444,7 @@ export const SERVICES: Service[] = [
     label: 'chandelier cleaning',
     title: 'Chandelier Cleaning Service in Lahore | Zee Services',
     description:
-      'Crystal, glass and metal chandelier cleaning at your home or hall in Lahore. Send a photo on WhatsApp for a price. Open 9 AM to 10 PM.',
+      'Crystal, glass and metal chandelier cleaning at your home or hall in Lahore. Send a photo on WhatsApp for a price. Book 24 hours a day.',
     summary: 'Crystal, glass and metal chandeliers',
     h1: 'Chandelier Cleaning Service in Lahore',
     includesTitle: 'Our chandelier cleaning services',
@@ -568,7 +568,7 @@ export const SERVICES: Service[] = [
     label: 'electrical services',
     title: 'Electrician in Lahore for Home and Office | Zee Services',
     description:
-      'Need an electrician in Lahore? Wiring, repairs, breakers, lighting and UPS work. Send a photo on WhatsApp for a price. 9 AM to 10 PM.',
+      'Need an electrician in Lahore? Wiring, repairs, breakers, lighting and UPS work. Send a photo on WhatsApp for a price. Book 24 hours a day.',
     summary: 'Wiring, repairs, lighting and UPS',
     h1: 'Electrical Services in Lahore',
     includesTitle: 'Our electrical services',
