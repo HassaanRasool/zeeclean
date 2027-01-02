@@ -11,7 +11,7 @@ export const COMPANY_CONFIG = {
   // Confirmed by the owner. Keep identical to the Google Business Profile.
   streetAddress: 'House No. 152 C, Pak Arab Housing Society, Main Ferozepur Road',
   address: 'House No. 152 C, Pak Arab Housing Society, Main Ferozepur Road, Lahore',
-  hours: 'Open daily, 9 AM to 10 PM',
+  hours: 'Open 24 hours, every day',
 };
 
 /** Read from the main Google Business Profile on 2 January 2027. Update both numbers together. */

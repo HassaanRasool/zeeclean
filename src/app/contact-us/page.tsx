@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/pageMetadata';
 export const metadata = pageMetadata(
   '/contact-us',
   'Contact Zee Services Lahore | 0327 1770370',
-  'Call or WhatsApp Zee Services at 0327 1770370, 9 AM to 10 PM. Tell us the service, your area and a time that suits you.'
+  'Call or WhatsApp Zee Services at 0327 1770370, 24 hours a day. Tell us the service, your area and a time that suits you.'
 );
 
 export default function ContactPage() {

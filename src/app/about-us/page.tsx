@@ -10,7 +10,7 @@ import { pageMetadata } from '@/lib/pageMetadata';
 export const metadata = pageMetadata(
   '/about-us',
   'About Zee Services | Home & Facility Services Lahore',
-  'Meet Zee Services, a Lahore team for home cleaning, facility care and maintenance. See how we work and how to reach us, 9 AM to 10 PM.'
+  'Meet Zee Services, a Lahore team for home cleaning, facility care and maintenance. See how we work and how to reach us, 24 hours a day.'
 );
 
 export default function AboutPage() {
