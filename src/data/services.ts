@@ -1122,7 +1122,7 @@ export const SERVICES: Service[] = [
       'Birthday and family event catering',
       'Pakistani traditional cuisine',
       'Buffet arrangements',
-      'BBQ and live counters',
+      'BBQ, biryani, handi and daig',
       'Refreshments and snacks',
     ],
     about:
