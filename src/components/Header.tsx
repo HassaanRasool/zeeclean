@@ -95,10 +95,31 @@ export const Header = () => {
       {isMenuOpen && (
         <nav aria-label="Menu" className="lg:hidden absolute inset-x-0 top-full bg-white border-b border-line shadow-xl">
           <ul className="wrap py-3 pb-28 max-h-[calc(100dvh-4.75rem)] overflow-y-auto">
+            {DIVISIONS.map((d) => (
+              <li key={d.id} className="border-b border-line">
+                <details name="services" className="group/menu">
+                  <summary className="flex items-center justify-between py-3 text-lg font-bold cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    {d.name}
+                    <ChevronDown className="w-5 h-5 text-leaf transition-transform group-open/menu:rotate-180" />
+                  </summary>
+                  <ul className="pb-3 pl-4 border-l-3 border-parrot mb-3">
+                    {d.services.map((s) => (
+                      <li key={s.slug}>
+                        <Link href={`/${s.slug}`} onClick={closeMenu} className="block py-2.5 text-lg">
+                          {s.name}
+                        </Link>
+                      </li>
+                    ))}
+                    <li>
+                      <Link href={`/services#${d.id}`} onClick={closeMenu} className="block py-2.5 text-lg font-bold text-leaf">
+                        See all
+                      </Link>
+                    </li>
+                  </ul>
+                </details>
+              </li>
+            ))}
             {[
-              ...DIVISIONS[0].services.map((s) => ({ label: s.name, href: `/${s.slug}` })),
-              ...DIVISIONS.slice(1).map((d) => ({ label: d.name, href: `/services#${d.id}` })),
-              { label: 'All services', href: '/services' },
               ...NAV_LINKS,
               { label: 'Become a partner', href: '/become-a-partner' },
             ].map((link) => (

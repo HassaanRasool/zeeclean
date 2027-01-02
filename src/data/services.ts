@@ -479,16 +479,18 @@ const pages = (...slugs: string[]) => slugs.flatMap((slug) => getService(slug) ?
 export const DIVISIONS = [
   {
     id: 'cleaning',
+    short: 'Cleaning',
     name: 'Cleaning and hygiene',
     text: 'Our main work, for homes, offices and shops.',
     services: pages(
-      'deep-cleaning', 'sofa-cleaning', 'carpet-cleaning', 'home-cleaning', 'mattress-cleaning',
+      'sofa-cleaning', 'deep-cleaning', 'carpet-cleaning', 'home-cleaning', 'mattress-cleaning',
       'curtain-cleaning', 'chair-cleaning', 'commercial-cleaning', 'water-tank-cleaning'
     ),
     more: ['Laundry and fabric care'],
   },
   {
     id: 'technical',
+    short: 'Repairs',
     name: 'Technical maintenance',
     text: 'Repairs and upkeep for your home or building.',
     services: pages('electrician'),
@@ -496,6 +498,7 @@ export const DIVISIONS = [
   },
   {
     id: 'construction',
+    short: 'Construction',
     name: 'Construction and interiors',
     text: 'From a fresh coat of paint to a full renovation.',
     services: pages(),
@@ -503,6 +506,7 @@ export const DIVISIONS = [
   },
   {
     id: 'energy',
+    short: 'Solar and car',
     name: 'Solar, security and car care',
     text: 'Panels, cameras and your car.',
     services: pages('solar-panel-cleaning', 'car-detailing'),
@@ -510,6 +514,7 @@ export const DIVISIONS = [
   },
   {
     id: 'property',
+    short: 'Property',
     name: 'Property and business support',
     text: 'Help with the jobs around your property.',
     services: pages(),
