@@ -58,12 +58,12 @@ export const SERVICES: Service[] = [
   {
     slug: 'home-cleaning',
     name: 'Home cleaning',
-    title: 'House Cleaning Services in Lahore | Zee Services',
+    title: 'Home & House Cleaning Services in Lahore | Zee Services',
     description:
-      'Need your house cleaned in Lahore? Tell us your home size and area on WhatsApp and get a clear quote from Zee Services. Open 9 AM to 10 PM.',
-    h1: 'House Cleaning Services in Lahore',
+      'Home cleaning services in Lahore for houses and apartments. Send your home size and area on WhatsApp for a clear quote. Open 9 AM to 10 PM.',
+    h1: 'Home Cleaning Services in Lahore',
     summary: 'Rooms, kitchen, washrooms and floors',
-    intro: 'Get your house or apartment cleaned by a visiting team. Tell us how many rooms you have and we will quote for the whole job.',
+    intro: 'Our house cleaning team visits homes and apartments across Lahore. Tell us how many rooms you have and we will quote for the whole job.',
     image: '/images/house-window-cleaning.jpg',
     alt: 'Cleaner in gloves and a mask wiping window shutters in a house',
     includes: [
@@ -95,6 +95,9 @@ export const SERVICES: Service[] = [
       },
     ],
     faqs: [
+      { q: 'How much do house cleaning services cost in Lahore?', a: 'It depends on the size of the house, the number of washrooms and its condition. Send the number of rooms and your area on WhatsApp, and you get the price before you book.' },
+      { q: 'How do I choose the best cleaning services in Lahore?', a: 'Ask for a clear price before the visit, check recent Google reviews, and confirm exactly what is included. With Zee Services, you can send photos on WhatsApp and get the price before you book.' },
+      { q: 'Is there a house cleaning service near me in Lahore?', a: 'Our team comes to you, so you do not need to find a shop nearby. We visit homes and offices across Lahore, daily from 9 AM to 10 PM. Send your area on WhatsApp to check the next free time.' },
       { q: 'Do you clean apartments too?', a: 'Yes. We clean houses, portions and apartments. Send us the number of rooms and your area.' },
       { q: 'Do I need to be at home?', a: 'Someone should be there to open the house, show the team around and check the work at the end.' },
       { q: 'Can I add sofa or carpet cleaning?', a: 'Yes. Sofa cleaning is Rs. 350 per seat and carpet cleaning is Rs. 25 per sq ft. Mention it when you book.' },
@@ -110,7 +113,7 @@ export const SERVICES: Service[] = [
     h1: 'Deep Cleaning Services in Lahore',
     price: 'From Rs. 8,000',
     summary: 'Kitchen, washrooms, floors, windows and fans',
-    intro: 'A full clean of your house from ceiling fans to floor corners, including the greasy and scaled spots that daily cleaning leaves behind.',
+    intro: 'A full house deep cleaning service, from ceiling fans to floor corners, including the greasy and scaled spots that daily cleaning leaves behind.',
     image: '/images/washroom-deep-cleaning.jpg',
     alt: 'Clean modern washroom with a glass shower and polished counter',
     includes: [
@@ -166,11 +169,11 @@ export const SERVICES: Service[] = [
     name: 'Sofa cleaning',
     title: 'Sofa Cleaning Services in Lahore | Rs. 350 Per Seat',
     description:
-      'Sofa cleaning at your home in Lahore for Rs. 350 per seat. Fabric and leather sofas. Send a photo on WhatsApp and book Zee Services today.',
+      'Sofa cleaning service at your home in Lahore for Rs. 350 per seat. Fabric and leather sofas. Send a photo on WhatsApp and book Zee Services today.',
     h1: 'Sofa Cleaning Services in Lahore',
     price: 'Rs. 350 per seat',
     summary: 'Fabric and leather sofas',
-    intro: 'We shampoo, scrub and vacuum your sofa at your home, so you do not have to move it anywhere.',
+    intro: 'Our sofa cleaning service comes to you. We shampoo, scrub and vacuum your sofa at home, so you do not have to move it anywhere.',
     image: '/images/green-sofa-living-room.jpg',
     alt: 'Clean green velvet sofa in a bright living room',
     includes: ['Seats and seat cushions', 'Backrest and armrests', 'Front, sides and corners', 'Loose cushions that belong to the sofa'],
@@ -187,7 +190,7 @@ export const SERVICES: Service[] = [
     ],
     sections: [
       {
-        heading: 'Sofa cleaning price: Rs. 350 per seat',
+        heading: 'Sofa cleaning price in Lahore: Rs. 350 per seat',
         text: `A 5-seater comes to Rs. 1,750 and a 7-seater to Rs. 2,450 at this rate. ${PRICE_NOTE}`,
       },
       {
@@ -200,6 +203,7 @@ export const SERVICES: Service[] = [
       },
     ],
     faqs: [
+      { q: 'Is there a sofa cleaning service near me in Lahore?', a: 'Our team comes to you, so you do not need to find a shop nearby. We visit homes and offices across Lahore, daily from 9 AM to 10 PM. Send your area on WhatsApp to check the next free time.' },
       { q: 'How long does the sofa take to dry?', a: 'It depends on the fabric, the weather and the airflow in the room. Keep a fan on and avoid sitting on it until it feels dry.' },
       { q: 'Will every stain come out?', a: 'Many marks lift or fade, but old dye, ink and burn marks may not. Send a photo and we will tell you honestly.' },
       { q: 'Do you also clean dining chairs?', a: 'Yes. Send us the number of chairs and a photo for a price.' },
@@ -209,13 +213,13 @@ export const SERVICES: Service[] = [
   {
     slug: 'carpet-cleaning',
     name: 'Carpet cleaning',
-    title: 'Carpet Cleaning in Lahore | Rs. 25 Per Sq Ft',
+    title: 'Carpet Cleaning Services in Lahore | Rs. 25 Per Sq Ft',
     description:
       'Carpet and rug cleaning at your home or office in Lahore for Rs. 25 per sq ft. Send the carpet size on WhatsApp and get your total price.',
-    h1: 'Carpet Cleaning in Lahore',
+    h1: 'Carpet Cleaning Services in Lahore',
     price: 'Rs. 25 per sq ft',
     summary: 'Rugs, wall-to-wall and office carpets',
-    intro: 'Carpets hold dust long after you sweep them. We vacuum, shampoo and extract the dirt at your home or office.',
+    intro: 'Carpets hold dust long after you sweep them. Our carpet cleaning service vacuums, shampoos and extracts the dirt at your home or office.',
     image: '/images/living-room-carpet-cleaning.jpg',
     alt: 'Living room with grey sofas and a light carpet',
     includes: ['Full surface vacuuming', 'Treatment of visible spots', 'Shampoo and scrubbing', 'Extraction of dirty water', 'Edges and corners'],
@@ -228,7 +232,7 @@ export const SERVICES: Service[] = [
     ],
     sections: [
       {
-        heading: 'Carpet cleaning price: Rs. 25 per sq ft',
+        heading: 'Carpet cleaning price in Lahore: Rs. 25 per sq ft',
         text: `Multiply length by width in feet. A 10 x 12 ft carpet is 120 sq ft, which comes to Rs. 3,000. ${PRICE_NOTE}`,
       },
       {
@@ -237,6 +241,7 @@ export const SERVICES: Service[] = [
       },
     ],
     faqs: [
+      { q: 'Is there a carpet cleaning service near me in Lahore?', a: 'Our team comes to you, so you do not need to find a shop nearby. We visit homes and offices across Lahore, daily from 9 AM to 10 PM. Send your area on WhatsApp to check the next free time.' },
       { q: 'How do I measure my carpet?', a: 'Measure the length and width in feet and multiply them. A rough size is enough for a first quote.' },
       { q: 'How long until I can use the room?', a: 'Drying time depends on carpet thickness and airflow. Keep fans on and avoid walking on it with shoes until it is dry.' },
       { q: 'Do you clean office carpets?', a: 'Yes. Share the total area and a time that suits your office.' },
@@ -249,7 +254,7 @@ export const SERVICES: Service[] = [
     title: 'Chair Cleaning in Lahore: Office & Dining | Zee Services',
     description:
       'Office, dining and recliner chair cleaning at your place in Lahore. Send photos and the number of chairs on WhatsApp for a quote.',
-    h1: 'Office and Dining Chair Cleaning in Lahore',
+    h1: 'Office and Dining Chair Cleaning Services in Lahore',
     summary: 'Office, dining and recliner chairs',
     intro: 'Dining chairs collect food marks and office chairs collect sweat and dust. We clean them at your place, one chair or a full office.',
     image: '/images/armchair-cleaning.jpg',
@@ -276,12 +281,12 @@ export const SERVICES: Service[] = [
   {
     slug: 'mattress-cleaning',
     name: 'Mattress cleaning',
-    title: 'Mattress Cleaning in Lahore at Home | Zee Services',
+    title: 'Mattress Cleaning Service in Lahore | Zee Services',
     description:
       'Mattress and bed cleaning at your home in Lahore for dust, sweat marks and stains. Send a photo and the size on WhatsApp for a quick quote.',
-    h1: 'Mattress Cleaning in Lahore',
+    h1: 'Mattress Cleaning Service in Lahore',
     summary: 'Single, double and king size',
-    intro: 'Sweat, dust and spills settle inside a mattress over time. We clean it in your bedroom, along with the bed frame and headboard if you need.',
+    intro: 'Sweat, dust and spills settle inside a mattress over time. Our mattress cleaning service works in your bedroom, along with the bed frame and headboard if you need.',
     image: '/images/bedroom-mattress-cleaning.jpg',
     alt: 'Bedroom with a neatly made double bed',
     includes: ['Vacuuming of the top and sides', 'Treatment of visible stains', 'Surface shampoo and extraction', 'Seams and edges', 'Fabric headboard on request'],
@@ -311,10 +316,10 @@ export const SERVICES: Service[] = [
   {
     slug: 'curtain-cleaning',
     name: 'Curtain cleaning',
-    title: 'Curtain Cleaning in Lahore | Zee Services',
+    title: 'Curtain Cleaning Service in Lahore | Zee Services',
     description:
       'Curtain and blind cleaning in Lahore for homes and offices. Send photos and the number of curtains on WhatsApp to get a price from Zee Services.',
-    h1: 'Curtain Cleaning in Lahore',
+    h1: 'Curtain Cleaning Service in Lahore',
     summary: 'Curtains, drapes and blinds',
     intro: 'Lahore dust settles on curtains quickly. We clean curtains and blinds for homes and offices, with the method chosen for your fabric.',
     image: '/images/living-room-curtain-cleaning.jpg',
@@ -343,10 +348,10 @@ export const SERVICES: Service[] = [
     name: 'Commercial cleaning',
     title: 'Commercial & Office Cleaning Services Lahore',
     description:
-      'Office and commercial cleaning in Lahore for offices, shops, schools and restaurants. Share your location and size on WhatsApp for a custom quote.',
+      'Office cleaning and janitorial services in Lahore for offices, shops, schools and restaurants. Share your location and size on WhatsApp for a custom quote.',
     h1: 'Commercial and Office Cleaning Services in Lahore',
     summary: 'Offices, shops, schools and restaurants',
-    intro: 'We clean workplaces around your working hours. Tell us the size of your site and what matters most, and we will prepare a quote.',
+    intro: 'We provide commercial cleaning and janitorial services around your working hours. Tell us the size of your site and what matters most, and we will prepare a quote.',
     image: '/images/office-commercial-cleaning.jpg',
     alt: 'Large clean office floor with glass partitions',
     includes: ['Desks, workstations and meeting rooms', 'Reception and common areas', 'Washrooms and pantry', 'Glass partitions and inside windows', 'Floors, carpets and office chairs'],
@@ -360,7 +365,7 @@ export const SERVICES: Service[] = [
     sections: [
       { heading: 'Places we clean', text: 'Offices, shops, schools, restaurants and residential building common areas.' },
       {
-        heading: 'Office cleaning',
+        heading: 'Office cleaning and janitorial services',
         text: 'Most offices need regular floors, washrooms and pantry cleaning, and a deeper clean of carpets and chairs from time to time. Tell us how often you need us.',
       },
       {
@@ -399,18 +404,18 @@ export const SERVICES: Service[] = [
       { heading: 'How often to clean your tank', text: 'Every six months is a sensible habit for most homes. Clean it sooner if you notice mud, smell or a change in colour.' },
     ],
     faqs: [
+      { q: 'What is the price of water tank cleaning in Lahore?', a: 'We quote by the type, size and condition of the tank, and how easy it is to reach. Send the size and a photo on WhatsApp to get your price.' },
       { q: 'Should I empty the tank first?', a: 'Turn off the motor and use up as much water as you can. It saves both water and time.' },
-      { q: 'How is the price decided?', a: 'By the type, size and condition of the tank, and how easy it is to reach.' },
     ],
     related: ['deep-cleaning', 'solar-panel-cleaning', 'home-cleaning'],
   },
   {
     slug: 'solar-panel-cleaning',
     name: 'Solar panel cleaning',
-    title: 'Solar Panel Cleaning in Lahore | Zee Services',
+    title: 'Solar Panel Cleaning Services in Lahore | Zee Services',
     description:
       'Solar panel cleaning for homes and offices in Lahore. Tell us the number of panels and your area on WhatsApp for a quote from Zee Services.',
-    h1: 'Solar Panel Cleaning in Lahore',
+    h1: 'Solar Panel Cleaning Services in Lahore',
     summary: 'Homes and offices',
     intro: 'Dust and bird droppings block sunlight from your panels. We wash them with soft brushes and water.',
     image: '/images/solar-panel-cleaning.jpg',
@@ -438,11 +443,11 @@ export const SERVICES: Service[] = [
     slug: 'chandelier-cleaning',
     name: 'Chandelier cleaning',
     label: 'chandelier cleaning',
-    title: 'Chandelier Cleaning in Lahore | Zee Services',
+    title: 'Chandelier Cleaning Service in Lahore | Zee Services',
     description:
       'Crystal, glass and metal chandelier cleaning at your home or hall in Lahore. Send a photo on WhatsApp for a price. Open 9 AM to 10 PM.',
     summary: 'Crystal, glass and metal chandeliers',
-    h1: 'Chandelier Cleaning in Lahore',
+    h1: 'Chandelier Cleaning Service in Lahore',
     includesTitle: 'Our chandelier cleaning services',
     intro: 'Careful, piece-by-piece cleaning for chandeliers and hanging lights in homes, halls and offices.',
     image: '/images/crystal-chandelier.jpg',
@@ -471,11 +476,11 @@ export const SERVICES: Service[] = [
     label: 'floor polishing',
     title: 'Floor Polishing and Pressure Washing Lahore | Zee Services',
     description:
-      'Marble and floor polishing, driveway and terrace pressure washing in Lahore. Send photos and the area size on WhatsApp for a price.',
+      'Marble polish, floor cleaning, driveway and terrace pressure washing in Lahore. Send photos and the area size on WhatsApp for a price.',
     summary: 'Marble, tiles, driveways and terraces',
     h1: 'Floor Polishing and Pressure Washing in Lahore',
     includesTitle: 'Our floor care services',
-    intro: 'Bring back the shine on indoor floors and clear built-up dirt from outdoor areas.',
+    intro: 'Marble polish and machine floor cleaning bring back the shine indoors, and pressure washing clears built-up dirt outdoors.',
     image: '/images/polished-marble-floor.jpg',
     alt: 'Wide hallway with a polished, shiny stone floor',
     includes: [
@@ -502,9 +507,9 @@ export const SERVICES: Service[] = [
     label: 'disinfection services',
     title: 'Disinfection and Sanitization Lahore | Zee Services',
     description:
-      'Disinfection for homes, offices, schools and shops in Lahore. Share your area size on WhatsApp and Zee Services will send a price.',
+      'Disinfection and sanitization services for homes, offices, schools and shops in Lahore. Share your area size on WhatsApp and Zee Services will send a price.',
     summary: 'Homes, offices, schools and shops',
-    h1: 'Sanitization and Disinfection in Lahore',
+    h1: 'Sanitization and Disinfection Services in Lahore',
     includesTitle: 'Our sanitization services',
     intro: 'Disinfection of rooms, washrooms and frequently touched surfaces for homes and workplaces.',
     image: '/images/sanitizing-surface-spray.jpg',
